@@ -28,7 +28,7 @@
   summary { cursor: pointer; }
 }
 @layer components {
-  .app-shell { @apply flex min-h-svh flex-col; height: 100svh; }
+  .app-shell { @apply flex min-h-svh flex-col; height: 100svh; padding-bottom: 64px; }
   .app-header { @apply flex shrink-0 items-center justify-between border-b border-line; height: 88px; padding: 0 32px; gap: 28px; }
   .brand { @apply flex items-center; gap: 14px; }
   .brand div { @apply flex flex-col; gap: 0; line-height: 1.2; }
@@ -154,7 +154,7 @@
   .claims li span { display: block; color: #a1ae9b; font-size: .75rem; margin-top: 6px; }
   .group-picker { display: block; font-size: .8125rem; color: #afbaaa; margin-bottom: 28px; }
   .group-picker select { appearance: none; display: block; width: 100%; border: 1px solid #59634f; border-radius: 6px; margin-top: 8px; padding: 10px 32px 10px 10px; color: #e2e7da; background: #232b26 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23c6d0ba'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center; font-size: .875rem; }
-  .app-footer { @apply flex shrink-0 items-center justify-between border-t border-line; min-height: 64px; padding: 12px 26px; gap: 20px; background: #111416; }
+  .app-footer { @apply flex shrink-0 items-center justify-between border-t border-line; position: fixed; bottom: 0; left: 0; right: 0; z-index: 8; min-height: 64px; padding: 12px 26px; gap: 20px; background: #111416; }
   .app-footer > span { font-size: .6875rem; color: #8b9690; }
   .ai-badge { font-size: .6875rem; color: #a5ada4; line-height: 1.55; text-align: right; flex-shrink: 0; opacity: .8; }
   .loading-state { @apply flex flex-1 flex-col items-center justify-center; padding: 40px; text-align: center; min-height: 400px; gap: 20px; }
@@ -193,6 +193,7 @@
   .timeline-viewport { min-height: 330px; }
 }
 @media (max-width: 760px) {
+  .app-shell { padding-bottom: 55px; }
   .app-header { height: 72px; padding: 0 18px; gap: 12px; }
   .brand { gap: 10px; }
   .brand img { width: 32px; height: 32px; }

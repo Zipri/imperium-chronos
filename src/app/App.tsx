@@ -10,14 +10,13 @@ import { Icon } from '../components/common/Icon';
 export function App() {
   const [chronology, setChronology] = useState<Chronology | null>(null);
   const [error, setError] = useState(false);
-  const [attempt, setAttempt] = useState(0);
   const [orientation, setOrientation] = useOrientation();
   useEffect(() => {
     let alive = true;
     setError(false);
     loadChronology().then(data => { if (alive) setChronology(data); }).catch(() => { if (alive) setError(true); });
     return () => { alive = false; };
-  }, [attempt]);
+  }, []);
   return <div className="app-shell">
     <a className="skip-link" href="#main">К хронологии</a>
     <header className="app-header">
@@ -26,7 +25,7 @@ export function App() {
       <div className="header-tools"><span className="universe-label">WARHAMMER 40,000</span><Settings orientation={orientation} onChange={setOrientation} /></div>
     </header>
     {chronology ? <Explorer chronology={chronology} orientation={orientation} /> : <main id="main" className="loading-state" aria-live="polite">
-      {error ? <><h1>Не удалось открыть хронологию</h1><p>Данные недоступны или не прошли проверку. Попробуйте загрузить их ещё раз.</p><button className="primary-button" onClick={() => setAttempt(a => a + 1)}>Повторить загрузку</button></> : <><span className="loading-symbol" aria-hidden="true" /><h1>Открываем хронологию…</h1><p>События и официальные источники</p></>}
+      {error ? <><h1>Не удалось открыть хронологию</h1><p>Данные недоступны или не прошли проверку. Попробуйте загрузить их ещё раз.</p><button className="primary-button" onClick={() => window.location.reload()}>Повторить загрузку</button></> : <><span className="loading-symbol" aria-hidden="true" /><h1>Открываем хронологию…</h1><p>События и официальные источники</p></>}
     </main>}
     <footer className="app-footer"><span>Неофициальный фанатский проект · Warhammer 40,000 © Games Workshop</span><div className="ai-badge">сделано с помощью ИИ,<br />под руководством человека</div></footer>
   </div>;

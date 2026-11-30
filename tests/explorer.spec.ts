@@ -41,7 +41,18 @@ test('no page overflow; badge remains visible; reduced motion is respected', asy
   await expect(page.getByTestId('timeline')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await expect(page.getByText('сделано с помощью ИИ,', { exact: false })).toBeVisible();
+  const badge = await page.locator('.ai-badge').boundingBox();
+  expect(badge!.y + badge!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
   expect(await page.locator('.explorer').evaluate(el => getComputedStyle(el).animationName)).toBe('none');
+});
+
+test('a failed data request has a working reload action', async ({ page }) => {
+  await page.route('**/src/lib/data/dataset.ts', route => route.abort());
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Не удалось открыть хронологию' })).toBeVisible();
+  await page.unroute('**/src/lib/data/dataset.ts');
+  await page.getByRole('button', { name: 'Повторить загрузку' }).click();
+  await expect(page.getByTestId('timeline')).toBeVisible();
 });
 
 test('blocked storage does not prevent reading the timeline', async ({ page }) => {
