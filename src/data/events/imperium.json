@@ -1,0 +1,260 @@
+[
+  {
+    "id": "second-founding",
+    "kind": "event",
+    "order": 240,
+    "title": {
+      "ru": "Второе Основание орденов космодесанта",
+      "en": "Second Founding"
+    },
+    "description": {
+      "ru": "После Ереси единые легионы лоялистов разделяют на меньшие ордены; реформы определяют устройство космодесанта на тысячелетия вперёд."
+    },
+    "era": "imperium",
+    "date": {
+      "type": "relative",
+      "label": "После Ереси Хоруса; M31",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "horus-heresy",
+        "anchorContext": null,
+        "relation": "after",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Точный год реформы не подтверждён прочитанной статьёй; положение относительно Железной Клетки не объявляется точной датировкой.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "crusades",
+        "locator": "The Black Templars: разделение Имперских Кулаков после введения Кодекса Астартес.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "crusades"
+    ]
+  },
+  {
+    "id": "age-of-apostasy",
+    "kind": "period",
+    "order": 250,
+    "title": {
+      "ru": "Эпоха Отступничества",
+      "en": "Age of Apostasy"
+    },
+    "description": {
+      "ru": "Правление Гога Вандира и его кровавый режим вызывают масштабные потрясения и гражданские конфликты внутри Империума."
+    },
+    "era": "imperium",
+    "date": {
+      "type": "period",
+      "label": "M36; точные границы не закреплены в этом наборе",
+      "precision": "millennium",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": {
+        "fromMillennium": 36,
+        "toMillennium": 36,
+        "part": null,
+        "meaning": "occurrence_window"
+      },
+      "relative": null,
+      "duration": null,
+      "status": "explicit_period",
+      "note": "Основная запись сохраняет точность до тысячелетия. Интервал из старого Rogue Trader приведён отдельно как версия источника.",
+      "claims": [
+        {
+          "sourceId": "epoch_koronus",
+          "label": "100–600.M36",
+          "status": "source_specific_range_not_adopted"
+        }
+      ]
+    },
+    "references": [
+      {
+        "sourceId": "siege_final",
+        "locator": "The Age of Apostasy: правление Вандира.",
+        "supports": [
+          "fact"
+        ]
+      },
+      {
+        "sourceId": "sororitas_penitence",
+        "locator": "Абзац о первоначальных четырёх орденах после Эпохи Отступничества.",
+        "supports": [
+          "date_context"
+        ]
+      },
+      {
+        "sourceId": "epoch_koronus",
+        "locator": "PDF, страница 3. Вводные хронологические вехи: Эпоха Отступничества.",
+        "supports": [
+          "date_claim"
+        ],
+        "pdfPage": 3
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_period",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "siege_final",
+      "sororitas_penitence",
+      "epoch_koronus"
+    ]
+  },
+  {
+    "id": "sororitas-founding",
+    "kind": "event",
+    "order": 260,
+    "title": {
+      "ru": "Становление Адепта Сороритас",
+      "en": "Adepta Sororitas Established"
+    },
+    "description": {
+      "ru": "После свержения Вандира верные Императору воительницы становятся основой Адепта Сороритас — военной силы имперской церкви."
+    },
+    "era": "imperium",
+    "date": {
+      "type": "period",
+      "label": "M36; после свержения Вандира",
+      "precision": "millennium",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": {
+        "fromMillennium": 36,
+        "toMillennium": 36,
+        "part": null,
+        "meaning": "occurrence_window"
+      },
+      "relative": null,
+      "duration": null,
+      "status": "explicit_period",
+      "note": "Речь о становлении организации и первых орденов, а не об одновременном основании всех шести крупных орденов.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "sororitas",
+        "locator": "Adepta Sororitas Explained: преобразование сестринства после Вандира.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      },
+      {
+        "sourceId": "sororitas_penitence",
+        "locator": "Абзац об основании первых четырёх орденов в M36.",
+        "supports": [
+          "date"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_period",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "sororitas",
+      "sororitas_penitence"
+    ]
+  },
+  {
+    "id": "macharian-crusade",
+    "kind": "campaign",
+    "order": 270,
+    "title": {
+      "ru": "Махарианский крестовый поход",
+      "en": "Macharian Crusade"
+    },
+    "description": {
+      "ru": "Лорд Солар Махарий проводит один из самых успешных походов Империума, за семь лет подчинив почти тысячу миров."
+    },
+    "era": "imperium",
+    "date": {
+      "type": "disputed",
+      "label": "Поздняя история Империума; абсолютная датировка спорна",
+      "precision": "unknown",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": {
+        "years": 7,
+        "precision": "rounded"
+      },
+      "status": "conflicting_sources",
+      "note": "Длительность подтверждена, но доступные хронологические ориентиры не согласованы. Никакой точный год не выбран автоматически.",
+      "claims": [
+        {
+          "sourceId": "epoch_koronus",
+          "label": "995.M40 — Macharian Conquests",
+          "status": "reported_not_adopted"
+        },
+        {
+          "sourceId": "macharian_bl_listing",
+          "label": "Начало M41 в аннотации издателя",
+          "status": "indexed_only_direct_access_blocked"
+        }
+      ]
+    },
+    "references": [
+      {
+        "sourceId": "crusades",
+        "locator": "The Macharian Crusade: семилетний поход.",
+        "supports": [
+          "fact",
+          "duration"
+        ]
+      },
+      {
+        "sourceId": "epoch_koronus",
+        "locator": "PDF, страница 4. Хронологическая веха о завоеваниях Махария.",
+        "supports": [
+          "date_claim"
+        ],
+        "pdfPage": 4
+      },
+      {
+        "sourceId": "macharian_bl_listing",
+        "locator": "THE STORY в индексированной аннотации.",
+        "supports": [
+          "date_claim"
+        ],
+        "note": "Прямое открытие заблокировано; не используется как основание точной даты."
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "conflicting_sources",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "crusades",
+      "epoch_koronus",
+      "macharian_bl_listing"
+    ]
+  }
+]

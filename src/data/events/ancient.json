@@ -1,0 +1,264 @@
+[
+  {
+    "id": "war-in-heaven",
+    "kind": "period",
+    "order": 10,
+    "title": {
+      "ru": "Война в Небесах",
+      "en": "War in Heaven"
+    },
+    "description": {
+      "ru": "Древняя война некронов с Древними меняет галактику задолго до появления человеческой цивилизации."
+    },
+    "era": "ancient",
+    "date": {
+      "type": "relative",
+      "label": "Древняя история; миллионы лет до человечества",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": null,
+        "anchorContext": "pre_human_history",
+        "relation": "within",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Год начала войны не установлен. Число 60 млн в другом источнике относится к древности механических некронов, а не к подтверждённому началу войны.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "necrons",
+        "locator": "Вступление: война некронов и Древних.",
+        "supports": [
+          "fact",
+          "date"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "necrons"
+    ]
+  },
+  {
+    "id": "biotransference",
+    "kind": "event",
+    "order": 20,
+    "title": {
+      "ru": "Биоперенос некронтир",
+      "en": "Necrontyr Biotransference"
+    },
+    "description": {
+      "ru": "Сделка с К’тан превращает некронтир в механических некронов: их сознания переносят в живой металл, а души поглощаются звёздными богами."
+    },
+    "era": "ancient",
+    "date": {
+      "type": "relative",
+      "label": "Приблизительно 60 млн лет до современной эпохи",
+      "precision": "relative_approximate",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": null,
+        "anchorContext": "setting_present",
+        "relation": "before",
+        "offsetYears": 60000000,
+        "approximate": true
+      },
+      "duration": null,
+      "status": "explicit_relative",
+      "note": "Округлённая глубина времени из комментария дизайнера; не точный имперский год.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "necrons",
+        "locator": "Necrons Explained: сделка Безмолвного Короля и перенос сознаний.",
+        "supports": [
+          "fact"
+        ]
+      },
+      {
+        "sourceId": "ancient60m",
+        "locator": "Комментарий Aly Morrison о древности тел некронских воинов.",
+        "supports": [
+          "date"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "necrons",
+      "ancient60m"
+    ]
+  },
+  {
+    "id": "necrons-turn-on-ctan",
+    "kind": "event",
+    "order": 30,
+    "title": {
+      "ru": "Восстание некронов против К’тан",
+      "en": "Necrons Turn Against the C’tan"
+    },
+    "description": {
+      "ru": "После победоносных кампаний некроны выступают против самих К’тан, которым обязаны своим превращением, и низвергают прежних повелителей."
+    },
+    "era": "ancient",
+    "date": {
+      "type": "relative",
+      "label": "После биопереноса, до Великого сна",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "biotransference",
+        "anchorContext": null,
+        "relation": "after",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": null,
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "necrons",
+        "locator": "Вступление: восстание против звёздных богов перед уходом в гробницы.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "necrons"
+    ]
+  },
+  {
+    "id": "great-sleep",
+    "kind": "period",
+    "order": 40,
+    "title": {
+      "ru": "Великий сон некронов",
+      "en": "The Great Sleep"
+    },
+    "description": {
+      "ru": "Некронские династии укрываются в комплексах миров-гробниц и погружаются в долгий сон, ожидая возвращения к власти над галактикой."
+    },
+    "era": "ancient",
+    "date": {
+      "type": "relative",
+      "label": "После древних войн; задолго до современной эпохи",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "necrons-turn-on-ctan",
+        "anchorContext": null,
+        "relation": "after",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Точное начало сна и общая длительность не вычисляются из даты биопереноса.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "necrons",
+        "locator": "Вступление: уход династий в гробницы и долгий сон.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "necrons"
+    ]
+  },
+  {
+    "id": "aeldari-empire",
+    "kind": "period",
+    "order": 50,
+    "title": {
+      "ru": "Эпоха могущества эльдар",
+      "en": "Aeldari Dominion"
+    },
+    "description": {
+      "ru": "Цивилизация эльдар становится одной из величайших сил галактики; намного позже её упадок приведёт к катастрофе Падения."
+    },
+    "era": "ancient",
+    "date": {
+      "type": "relative",
+      "label": "Древняя эпоха до Падения эльдар",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "fall-of-aeldari",
+        "anchorContext": null,
+        "relation": "before",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Начало и продолжительность господства не установлены.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "aeldari",
+        "locator": "Вступление и Aeldari Explained: древняя империя и её гибель.",
+        "supports": [
+          "fact",
+          "date"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "aeldari"
+    ]
+  }
+]

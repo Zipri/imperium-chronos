@@ -1,0 +1,490 @@
+[
+  {
+    "id": "necrons",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "Starting a Necron Army in Warhammer 40,000 – Everything You Need To Know From Painting to Lore",
+    "publishedAt": "2023-12-08",
+    "url": "https://www.warhammer-community.com/en-gb/articles/h2NwHfnF/starting-a-necron-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "ancient60m",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "White Dwarf 456 – Designing Indomitus",
+    "publishedAt": "2020-09-10",
+    "url": "https://www.warhammer-community.com/en-gb/articles/1aw3tyDt/white-dwarf-456-designing-indomitus/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "aeldari",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "Starting an Aeldari Army in Warhammer 40,000 – Everything you need to know, from painting to lore",
+    "publishedAt": "2025-02-06",
+    "url": "https://www.warhammer-community.com/en-gb/articles/s9vyktok/starting-an-aeldari-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "exodites",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "Lore of the Exodites: Reject Decadence and Ride Dragons",
+    "publishedAt": "2026-07-23",
+    "url": "https://www.warhammer-community.com/en-gb/articles/nx7ifif4/reject-decadence-and-ride-dragons/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "heresy_overview",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "The Horus Heresy explained – A short history of the Warmaster’s betrayal",
+    "publishedAt": "2025-06-10",
+    "url": "https://www.warhammer-community.com/en-gb/articles/y7oihj6s/the-horus-heresy-explained-a-short-history-of-the-warmasters-betrayal/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "heresy_battles",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "Traitor lore – How the trap was set",
+    "publishedAt": "2025-06-27",
+    "url": "https://www.warhammer-community.com/en-gb/articles/w3jmtzfv/traitor-lore-how-the-trap-was-set/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "siege_final",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "Is a Genestealer Cult on Terra the Death Knell of the Imperium?",
+    "publishedAt": "2021-11-16",
+    "url": "https://www.warhammer-community.com/en-gb/articles/hv8uLsT8/is-a-genestealer-cult-on-terra-the-death-knell-of-the-imperium/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    },
+    "aliases": [
+      "apostasy"
+    ]
+  },
+  {
+    "id": "scouring",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "The Scouring timeline – How the Warhammer Studio worked with Black Library authors on the new series",
+    "publishedAt": "2026-03-12",
+    "url": "https://www.warhammer-community.com/en-gb/articles/xmlkha5o/the-scouring-timeline-how-the-warhammer-studio-worked-with-black-library-authors-on-the-new-series/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "crusades",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "Warhammer 40,000: Famous Crusades",
+    "publishedAt": "2020-09-10",
+    "url": "https://www.warhammer-community.com/en-gb/articles/rxFKQljI/warhammer-40000-famous-crusades/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "sororitas",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "Starting an Adepta Sororitas Army in Warhammer 40,000 – Everything You Need To Know, From Painting to Lore",
+    "publishedAt": "2024-06-19",
+    "url": "https://www.warhammer-community.com/en-gb/articles/PFyXcQCJ/starting-an-adepta-sororitas-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "tyrannic",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "A Brief and Bloody History of the Tyrannic Wars",
+    "publishedAt": "2023-03-31",
+    "url": "https://www.warhammer-community.com/en-gb/articles/gsgP4Jht/a-brief-and-bloody-history-of-the-tyrannic-wars/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "tau",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "Starting a T’au Empire Army in Warhammer 40,000 – Everything You Need To Know, From Painting to Lore",
+    "publishedAt": "2024-05-08",
+    "url": "https://www.warhammer-community.com/en-gb/articles/qx7ln8cU/starting-a-tau-empire-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "armageddon_wars",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "Ghazghkull Thraka’s Krumpiest Scraps Rated by the Warboss Himself",
+    "publishedAt": null,
+    "url": "https://www.warhammer-community.com/en-gb/articles/bvqWza8G/ghazghkull-thrakas-krumpiest-scraps-rated-by-the-warboss-himself/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "armageddon_first",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "Warhammer 40,000 Faction Focus: Grey Knights",
+    "publishedAt": "2023-05-26",
+    "url": "https://www.warhammer-community.com/en-gb/articles/sGFfbagf/warhammer-40000-faction-focus-grey-knights/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "cadia",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "Return to Cadia: Watch the trailer and catch up on the story of a broken world",
+    "publishedAt": "2025-01-15",
+    "url": "https://www.warhammer-community.com/en-gb/articles/wvxehbcj/return-to-cadia-watch-the-trailer-and-catch-up-on-the-story-of-a-broken-world/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "guilliman",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "5 Times The Imperium Would Have Been Doomed Without Roboute Guilliman",
+    "publishedAt": "2021-07-28",
+    "url": "https://www.warhammer-community.com/en-gb/articles/1BHx3iuB/5-times-the-imperium-would-have-been-doomed-without-roboute-guilliman/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "plague",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "Dark Imperium: Godblight Sees Guilliman and Mortarion Clash at Last, and We Got the Author to Spill the Beans",
+    "publishedAt": "2021-05-12",
+    "url": "https://www.warhammer-community.com/en-gb/articles/51Co0AvV/dark-imperium-godblight-sees-guilliman-and-mortarion-clash-at-last-and-we-got-the-author-to-spill-the-beans/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "silentking",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "The Silent King – Guy Haley on closing out the epic Dawn of Fire saga",
+    "publishedAt": "2025-06-25",
+    "url": "https://www.warhammer-community.com/en-gb/articles/3cpmyspp/the-silent-king-guy-haley-on-closing-out-the-epic-dawn-of-fire-saga/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "lion",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "Mike Brooks Interview – Heretics and Aliens are Out, Lion El’Jonson is In",
+    "publishedAt": "2023-04-12",
+    "url": "https://www.warhammer-community.com/en-gb/articles/OqbMl7vc/mike-brooks-interview-heretics-and-aliens-are-out-lion-eljonson-is-in/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "fourth",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "Starting a Tyranids Army in Warhammer 40,000 – Everything You Need To Know From Painting to Lore",
+    "publishedAt": "2023-09-08",
+    "url": "https://www.warhammer-community.com/en-gb/articles/QtNy2Xp2/starting-a-tyranids-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "armageddon_return",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "Lore of Armageddon Part 3 – Ghazghkull’s grand plan",
+    "publishedAt": "2026-04-21",
+    "url": "https://www.warhammer-community.com/en-gb/articles/0gmcnp9x/lore-of-armageddon-part-3-ghazghkulls-grand-plan/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "operation",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "Warhammer 40,000 Lore – What is Operation Imperator?",
+    "publishedAt": "2026-05-05",
+    "url": "https://www.warhammer-community.com/en-gb/articles/hfd3qxcr/warhammer-40000-lore-what-is-operation-imperator/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "fivehundred",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "Sunday Preview – Captain Titus prepares to unify the 500 Worlds",
+    "publishedAt": "2026-01-04",
+    "url": "https://www.warhammer-community.com/en-gb/articles/ubw3jaeg/sunday-preview-captain-titus-prepares-to-unify-the-500-worlds/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "newedition",
+    "publisher": "Warhammer Community / Games Workshop",
+    "title": "Warhammer 40,000: The new edition is revealed at Adepticon Preview 2026",
+    "publishedAt": "2026-03-26",
+    "url": "https://www.warhammer-community.com/en-gb/articles/ctdexme4/warhammer-40000-the-new-edition-is-revealed-at-adepticon-preview-2026/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader",
+      "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+    }
+  },
+  {
+    "id": "prospero_inferno_extract",
+    "publisher": "Games Workshop / Warhammer Community",
+    "title": "The Horus Heresy Book Seven: Inferno — Space Wolves (official extract)",
+    "publishedAt": null,
+    "url": "https://assets.warhammer-community.com/eng_16-04_the_horus_heresy_black_book_extract_space_wolves-jq29gh13xg-9fkohhmtpj.pdf",
+    "type": "official_book_extract_pdf",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader_and_downloaded_official_pdf",
+      "contentSha256": "4271e2e57264c047ae270b4d0991eb1f77d35f1d7f4755e61f1a4a4f1a604b2c"
+    },
+    "edition": "Официальная свободная выдержка из Book Seven: Inferno; нумерация страниц относится к PDF-выдержке."
+  },
+  {
+    "id": "conquest_hour_extract",
+    "publisher": "Games Workshop / Warhammer Community",
+    "title": "The Horus Heresy Book Four: Conquest — The Hour of the Warmaster (official extract)",
+    "publishedAt": null,
+    "url": "https://assets.warhammer-community.com/eng-14-05_the_horus_heresy_black_book_extract_hour_of_the_warmaster-zipfe5fh5v-wbvp92wbal.pdf",
+    "type": "official_book_extract_pdf",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader_and_downloaded_official_pdf",
+      "contentSha256": "66160055b7316477c8095e61a4ac08694de7df88d80cb199356f200bc48f5773"
+    },
+    "edition": "Официальная свободная выдержка из Book Four: Conquest (2014); нумерация страниц относится к PDF-выдержке."
+  },
+  {
+    "id": "sororitas_penitence",
+    "publisher": "Games Workshop / Warhammer Community",
+    "title": "New animation Adepta Sororitas: Penitence arrives on Warhammer+ along with a host of special content",
+    "publishedAt": "2026-02-25",
+    "url": "https://www.warhammer-community.com/en-gb/articles/mb5z0ebi/new-animation-adepta-sororitas-penitence-arrives-on-warhammer-along-with-a-host-of-special-content/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader"
+    }
+  },
+  {
+    "id": "epoch_koronus",
+    "publisher": "Fantasy Flight Games, по лицензии Games Workshop",
+    "title": "Rogue Trader: Epoch Koronus — A History of the Koronus Expanse",
+    "publishedAt": null,
+    "url": "https://images-cdn.fantasyflightgames.com/ffg_content/rogue-trader/news/timeline/rogue-trader-epoch-koronus-low%20res.pdf",
+    "type": "licensed_official_pdf",
+    "authority": "licensed_games_workshop_publication",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader_and_downloaded_official_pdf",
+      "contentSha256": "1cd2a567f2b0e86537682f5890b4ecff0e83c83d0e2b6cd1fdc8e72ce507c145"
+    },
+    "publicationYear": 2009,
+    "edition": "RTP4, 2009; официальный PDF издателя, с указанием лицензии GW в выходных данных.",
+    "editorialCaution": "Старый лицензированный материал: каждую дату оцениваем отдельно; противоречивую запись о Махарии не принимаем за окончательную."
+  },
+  {
+    "id": "dropsite_history",
+    "publisher": "Games Workshop / Warhammer Community",
+    "title": "The Horus Heresy: The tragic tale of the Dropsite Massacre",
+    "publishedAt": "2025-06-12",
+    "url": "https://www.warhammer-community.com/en-gb/articles/5b3wkzet/the-horus-heresy-the-tragic-tale-of-the-dropsite-massacre/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "content_retrieved",
+      "method": "web_reader"
+    }
+  },
+  {
+    "id": "macharian_bl_listing",
+    "publisher": "Black Library / Games Workshop",
+    "title": "The Macharian Crusade Omnibus",
+    "publishedAt": null,
+    "url": "https://www.blacklibrary.com/warhammer-40000/novels/macharian-crusade.html",
+    "type": "official_publisher_listing",
+    "authority": "games_workshop_official",
+    "linkType": "edition_listing",
+    "access": {
+      "checkedAt": "2026-11-30",
+      "status": "direct_fetch_blocked",
+      "method": "official_page_search_index",
+      "httpStatus": 403,
+      "scope": "Прочитана индексированная аннотация THE STORY; прямое открытие не удалось. Текст романов и книжные страницы не проверены."
+    },
+    "author": "William King"
+  }
+]

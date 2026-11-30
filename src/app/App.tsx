@@ -1,0 +1,99 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { loadChronology, type Chronology } from '../lib/data/repository';
+import { calendarAnchor, makeTimeline, ZOOM_LABELS, type TimelineNode, type Zoom } from '../lib/chronology/timeline';
+import { useOrientation } from '../hooks/useOrientation';
+import { Settings } from '../components/settings/Settings';
+import { Timeline } from '../components/timeline/Timeline';
+import { EventPanel } from '../components/event/EventPanel';
+import { Icon } from '../components/common/Icon';
+
+export function App() {
+  const [chronology, setChronology] = useState<Chronology | null>(null);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [orientation, setOrientation] = useOrientation();
+  useEffect(() => {
+    let alive = true;
+    setError(false);
+    loadChronology().then(data => { if (alive) setChronology(data); }).catch(() => { if (alive) setError(true); });
+    return () => { alive = false; };
+  }, [attempt]);
+  return <div className="app-shell">
+    <a className="skip-link" href="#main">К хронологии</a>
+    <header className="app-header">
+      <div className="brand"><img src="/favicon.svg" width="38" height="38" alt="" /><div><span>IMPERIUM</span><strong>CHRONOS</strong></div></div>
+      <span className="header-description">Хроника далёкого будущего</span>
+      <div className="header-tools"><span className="universe-label">WARHAMMER 40,000</span><Settings orientation={orientation} onChange={setOrientation} /></div>
+    </header>
+    {chronology ? <Explorer chronology={chronology} orientation={orientation} /> : <main id="main" className="loading-state" aria-live="polite">
+      {error ? <><h1>Не удалось открыть хронологию</h1><p>Данные недоступны или не прошли проверку. Попробуйте загрузить их ещё раз.</p><button className="primary-button" onClick={() => setAttempt(a => a + 1)}>Повторить загрузку</button></> : <><span className="loading-symbol" aria-hidden="true" /><h1>Открываем хронологию…</h1><p>События и официальные источники</p></>}
+    </main>}
+    <footer className="app-footer"><span>Неофициальный фанатский проект · Warhammer 40,000 © Games Workshop</span><div className="ai-badge">сделано с помощью ИИ,<br />под руководством человека</div></footer>
+  </div>;
+}
+
+function Explorer({ chronology, orientation }: { chronology: Chronology; orientation: 'horizontal' | 'vertical' }) {
+  const { data } = chronology;
+  const [eraId, setEraId] = useState('all');
+  const [zoom, setZoom] = useState<Zoom>(0);
+  const [selectedId, setSelectedId] = useState(data.events[0].id);
+  const [focusId, setFocusId] = useState(selectedId);
+  const [groupIds, setGroupIds] = useState([selectedId]);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const selectedEvent = chronology.eventById.get(selectedId)!;
+  const currentEra = data.eras.find(e => e.id === eraId);
+  const activeEra = eraId === 'all' ? selectedEvent.era : eraId;
+  const hasCalendar = data.events.some(e => e.era === activeEra && calendarAnchor(e));
+  const events = useMemo(() => eraId === 'all' ? data.events : data.events.filter(e => e.era === eraId), [data.events, eraId]);
+  const model = useMemo(() => makeTimeline(events, data.eras, zoom, orientation), [events, data.eras, zoom, orientation]);
+  const closeMobile = useCallback(() => setMobileOpen(false), []);
+  const selectEra = (id: string) => {
+    setEraId(id); setZoom(id === 'all' ? 0 : 1);
+    const event = id === 'all' ? data.events[0] : chronology.eventsInEra(id)[0];
+    setSelectedId(event.id); setFocusId(event.id); setGroupIds([event.id]);
+  };
+  const changeZoom = (value: Zoom) => {
+    if (value >= 2 && !hasCalendar) return;
+    if (value >= 2 && eraId === 'all') setEraId(activeEra);
+    if (value === 0) setEraId('all');
+    setZoom(value); setFocusId(selectedId);
+  };
+  const selectNode = (node: TimelineNode) => {
+    if (node.kind === 'era') { selectEra(node.eraId); return; }
+    const id = node.eventIds.includes(selectedId) ? selectedId : node.eventIds[0];
+    setSelectedId(id); setGroupIds(node.eventIds); setMobileOpen(true);
+  };
+  const step = (direction: number) => {
+    const index = events.findIndex(e => e.id === selectedId);
+    const next = events[index + direction];
+    if (next) { setSelectedId(next.id); setFocusId(next.id); setGroupIds([next.id]); }
+  };
+  const selectedIndex = events.findIndex(e => e.id === selectedId);
+  return <main id="main" className="explorer">
+    <nav className="era-nav" aria-label="Эпохи истории">
+      <p className="eyebrow nav-heading">Навигация по эпохам</p>
+      <button className={`era-link all-eras ${eraId === 'all' ? 'active' : ''}`} aria-current={eraId === 'all' ? 'true' : undefined} onClick={() => selectEra('all')}><Icon name="layers" size={18} /><span>Вся история</span><span className="era-count">{data.events.length}</span></button>
+      <div className="era-list">{data.eras.map((era, i) => <button key={era.id} className={`era-link ${era.id === eraId ? 'active' : ''}`} aria-current={era.id === eraId ? 'true' : undefined} onClick={() => selectEra(era.id)}>
+        <span className="era-line" aria-hidden="true" /><span>{era.title.ru}</span><span className="era-count">{chronology.eventsInEra(era.id).length}</span><span className="sr-only">Эпоха {i + 1}</span>
+      </button>)}</div>
+      <div className="nav-note"><Icon name="clock" size={19} /><p>Миллионы лет.<br />Одна хронология.</p><span>От древних цивилизаций<br />до Эры Индомитус</span></div>
+    </nav>
+    <section className="timeline-section" aria-labelledby="timeline-title">
+      <div className="section-heading"><p className="eyebrow">Архив событий <span>/ {eraId === 'all' ? 'вся история' : 'выбранная эпоха'}</span></p><h1 id="timeline-title">{currentEra?.title.ru ?? 'История далёкого будущего'}</h1>
+        <p className="section-description">{eraId === 'all' ? 'Проследите путь галактики — от древних войн до непроглядной тьмы 41-го тысячелетия.' : `${events.length} событий · Выберите событие, чтобы узнать его историю и проверить источники.`}</p>
+      </div>
+      <div className="timeline-toolbar"><div className="zoom-control" role="group" aria-label="Масштаб хронологии">
+        <button className="icon-button" aria-label="Уменьшить масштаб" disabled={zoom === 0} onClick={() => changeZoom((zoom - 1) as Zoom)}><Icon name="minus" size={17} /></button>
+        <span className="zoom-value">{ZOOM_LABELS[zoom]}</span>
+        <button className="icon-button" aria-label="Увеличить масштаб" disabled={zoom === 3 || (zoom === 1 && !hasCalendar)} onClick={() => changeZoom((zoom + 1) as Zoom)}><Icon name="plus" size={17} /></button>
+      </div><span className="scale-caption">{zoom >= 2 ? 'Календарная шкала' : 'Условная шкала времени'}</span><span className="orientation-hint"><Icon name={orientation} size={18} />{orientation === 'horizontal' ? 'Слева направо' : 'Сверху вниз'}</span></div>
+      <Timeline model={model} orientation={orientation} selectedId={selectedId} focusId={focusId} onSelect={selectNode} />
+      <div className="timeline-bottom"><div className="timeline-legend"><span className="legend-dot" />{zoom === 0 ? 'Выберите эпоху для приближения' : zoom === 1 ? 'Порядок условный · промежутки не пропорциональны времени' : 'На шкале — известные годы и границы событий'}</div>
+        <div className="event-navigation"><button className="icon-button" aria-label="Предыдущее событие" disabled={selectedIndex <= 0} onClick={() => step(-1)}><Icon name="chevron-left" /></button><span>{String(selectedIndex + 1).padStart(2, '0')} / {events.length}</span><button className="icon-button" aria-label="Следующее событие" disabled={selectedIndex >= events.length - 1} onClick={() => step(1)}><Icon name="chevron-right" /></button></div>
+      </div>
+      <div className="timeline-footnote"><span>{zoom === 1 && !hasCalendar ? 'Для этой эпохи нет подтверждённых абсолютных годов: дальнейшее приближение недоступно.' : 'Перемещайтесь прокруткой или перетаскиванием фона. С клавиатуры — стрелки, Home и End.'}</span><span>{data.events.length} событий · {data.sources.length} источников</span></div>
+      <button className="mobile-current-event" onClick={() => setMobileOpen(true)}><Icon name="book" size={18} /><span>{selectedEvent.title.ru}</span><span>Читать</span></button>
+    </section>
+    <EventPanel chronology={chronology} selectedId={selectedId} groupIds={groupIds} mobileOpen={mobileOpen} onClose={closeMobile} onSelect={setSelectedId} />
+  </main>;
+}

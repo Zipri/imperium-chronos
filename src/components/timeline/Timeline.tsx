@@ -1,0 +1,101 @@
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { visibleNodes, type Orientation, type TimelineModel, type TimelineNode } from '../../lib/chronology/timeline';
+
+type Props = { model: TimelineModel; orientation: Orientation; selectedId: string; focusId: string; onSelect: (node: TimelineNode) => void };
+export function Timeline({ model, orientation, selectedId, focusId, onSelect }: Props) {
+  const viewport = useRef<HTMLDivElement>(null);
+  const [view, setView] = useState({ offset: 0, size: 1000 });
+  const [activeIndex, setActiveIndex] = useState(0);
+  const horizontal = orientation === 'horizontal';
+  const drag = useRef<{ start: number; offset: number } | null>(null);
+  const pendingFocus = useRef<string | null>(null);
+  const rendered = useMemo(() => visibleNodes(model.nodes, view.offset, view.size), [model.nodes, view]);
+  const ticks = useMemo(() => visibleNodes(model.ticks, view.offset, view.size), [model.ticks, view]);
+
+  useLayoutEffect(() => {
+    const el = viewport.current;
+    if (!el) return;
+    const measure = () => setView({ offset: horizontal ? el.scrollLeft : el.scrollTop, size: horizontal ? el.clientWidth : el.clientHeight });
+    const observer = new ResizeObserver(measure);
+    observer.observe(el); measure();
+    el.addEventListener('scroll', measure, { passive: true });
+    const wheel = (event: WheelEvent) => {
+      if (!horizontal || event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? el.clientWidth : 1);
+      const next = Math.max(0, Math.min(el.scrollWidth - el.clientWidth, el.scrollLeft + delta));
+      if (next !== el.scrollLeft) { event.preventDefault(); el.scrollLeft = next; }
+    };
+    el.addEventListener('wheel', wheel, { passive: false });
+    return () => { observer.disconnect(); el.removeEventListener('scroll', measure); el.removeEventListener('wheel', wheel); };
+  }, [horizontal]);
+
+  // Preserve the selected event when changing orientation or scale.
+  useLayoutEffect(() => {
+    const index = Math.max(0, model.nodes.findIndex(n => n.eventIds.includes(focusId)));
+    setActiveIndex(index);
+    const node = model.nodes[index];
+    if (node && viewport.current) {
+      viewport.current.scrollTo({ left: horizontal ? Math.max(0, node.position - 170) : 0,
+        top: horizontal ? 0 : Math.max(0, node.position - 130), behavior: 'instant' });
+    }
+  }, [model, horizontal, focusId]);
+
+  useEffect(() => {
+    if (pendingFocus.current) {
+      const target = viewport.current?.querySelector<HTMLButtonElement>(`[data-node-id="${pendingFocus.current}"]`);
+      if (target) { target.focus({ preventScroll: true }); pendingFocus.current = null; }
+    }
+  }, [rendered]);
+
+  const moveFocus = (index: number) => {
+    const node = model.nodes[index];
+    if (!node || !viewport.current) return;
+    setActiveIndex(index); pendingFocus.current = node.id;
+    const size = horizontal ? viewport.current.clientWidth : viewport.current.clientHeight;
+    viewport.current.scrollTo({ left: horizontal ? Math.max(0, node.position - size / 2) : 0,
+      top: horizontal ? 0 : Math.max(0, node.position - size / 2), behavior: 'instant' });
+    viewport.current.querySelector<HTMLButtonElement>(`[data-node-id="${node.id}"]`)?.focus({ preventScroll: true });
+  };
+  return <div className={`timeline-viewport ${orientation}`} ref={viewport} role="region" aria-label="Интерактивная хронология" tabIndex={0}
+    data-testid="timeline" data-orientation={orientation}
+    onKeyDown={e => {
+      let next: number | null = null;
+      if (e.key === 'Home') next = 0;
+      if (e.key === 'End') next = model.nodes.length - 1;
+      if (e.key === (horizontal ? 'ArrowRight' : 'ArrowDown')) next = Math.min(model.nodes.length - 1, activeIndex + 1);
+      if (e.key === (horizontal ? 'ArrowLeft' : 'ArrowUp')) next = Math.max(0, activeIndex - 1);
+      if (next !== null) { e.preventDefault(); moveFocus(next); }
+    }}
+    onPointerDown={e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || (e.target as HTMLElement).closest('button')) return;
+      drag.current = { start: horizontal ? e.clientX : e.clientY, offset: horizontal ? e.currentTarget.scrollLeft : e.currentTarget.scrollTop };
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }}
+    onPointerMove={e => {
+      if (!drag.current) return;
+      const next = drag.current.offset - ((horizontal ? e.clientX : e.clientY) - drag.current.start);
+      if (horizontal) e.currentTarget.scrollLeft = next; else e.currentTarget.scrollTop = next;
+    }}
+    onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}>
+    <div className="timeline-canvas" style={horizontal ? { width: model.extent } : { height: model.extent }}>
+      <div className={`timeline-axis ${model.calendar ? 'calendar-axis' : ''}`} aria-hidden="true" />
+      {ticks.map(tick => <div key={tick.position} className="calendar-tick" style={horizontal ? { left: tick.position } : { top: tick.position }} aria-hidden="true"><span>{tick.label}</span></div>)}
+      {rendered.map(node => {
+        const index = model.nodes.indexOf(node);
+        const selected = node.eventIds.includes(selectedId);
+        return <div key={node.id} className={`timeline-node ${index % 2 ? 'below' : 'above'} ${selected ? 'selected' : ''} ${node.kind}`}
+          style={horizontal ? { left: node.position } : { top: node.position }}>
+          <span className="node-stem" aria-hidden="true" /><span className="node-dot" aria-hidden="true" />
+          <button className="event-tile" data-node-id={node.id} tabIndex={index === activeIndex ? 0 : -1}
+            aria-pressed={selected} aria-label={`${node.title}. ${node.label}`}
+            onFocus={() => setActiveIndex(index)} onClick={() => onSelect(node)}>
+            <span className="tile-date">{node.label}</span>
+            <span className="tile-title">{node.title}</span>
+            <span className="tile-subtitle">{node.subtitle}</span>
+            <span className="tile-action">{node.kind === 'era' ? 'Рассмотреть эпоху' : node.eventIds.length > 1 ? 'Выбрать событие' : 'О событии'}<span aria-hidden="true">＋</span></span>
+          </button>
+        </div>;
+      })}
+    </div>
+  </div>;
+}

@@ -1,0 +1,262 @@
+[
+  {
+    "id": "age-of-terra",
+    "kind": "period",
+    "order": 60,
+    "title": {
+      "ru": "Эра Терры",
+      "en": "Age of Terra"
+    },
+    "description": {
+      "ru": "Человечество развивается на Терре и заселяет Солнечную систему."
+    },
+    "era": "humanity",
+    "date": {
+      "type": "period",
+      "label": "Приблизительно M1–M15",
+      "precision": "millennium",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": {
+        "fromMillennium": 1,
+        "toMillennium": 15,
+        "part": null,
+        "meaning": "approximate_extent"
+      },
+      "relative": null,
+      "duration": null,
+      "status": "explicit_period",
+      "note": null,
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "heresy_overview",
+        "locator": "Обзор истории человечества, блок M1–M15.",
+        "supports": [
+          "fact",
+          "date"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_period",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "heresy_overview"
+    ]
+  },
+  {
+    "id": "dark-age-technology",
+    "kind": "period",
+    "order": 70,
+    "title": {
+      "ru": "Тёмная эра технологий",
+      "en": "Dark Age of Technology"
+    },
+    "description": {
+      "ru": "Человечество расселяется по галактике и достигает технологического могущества, которое позднее утратит."
+    },
+    "era": "humanity",
+    "date": {
+      "type": "period",
+      "label": "Приблизительно M15–M25",
+      "precision": "millennium",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": {
+        "fromMillennium": 15,
+        "toMillennium": 25,
+        "part": null,
+        "meaning": "approximate_extent"
+      },
+      "relative": null,
+      "duration": null,
+      "status": "explicit_period",
+      "note": null,
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "heresy_overview",
+        "locator": "Обзор истории человечества, блок M15–M25.",
+        "supports": [
+          "fact",
+          "date"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_period",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "heresy_overview"
+    ]
+  },
+  {
+    "id": "age-of-strife",
+    "kind": "period",
+    "order": 80,
+    "title": {
+      "ru": "Эра Раздора",
+      "en": "Age of Strife"
+    },
+    "description": {
+      "ru": "Психические катастрофы, восстания машин и распад связей разрушают человеческую межзвёздную цивилизацию."
+    },
+    "era": "humanity",
+    "date": {
+      "type": "disputed",
+      "label": "Эра Раздора; точные границы требуют сверки",
+      "precision": "millennia",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "unresolved_source_ambiguity",
+      "note": "Диапазон обзорной статьи пересекается с предыдущей эпохой. Без дополнительного первоисточника не заменяем M15 на M25 и не задаём числовые границы.",
+      "claims": [
+        {
+          "sourceId": "heresy_overview",
+          "label": "M15–M30",
+          "status": "reported_not_adopted"
+        }
+      ]
+    },
+    "references": [
+      {
+        "sourceId": "heresy_overview",
+        "locator": "Обзор истории человечества, блок об Эре Раздора.",
+        "supports": [
+          "fact",
+          "date_claim"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "unresolved_source_ambiguity",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "heresy_overview"
+    ]
+  },
+  {
+    "id": "unification-wars",
+    "kind": "campaign",
+    "order": 90,
+    "title": {
+      "ru": "Объединительные войны Терры",
+      "en": "Unification Wars"
+    },
+    "description": {
+      "ru": "Император с Громовыми Воинами объединяет разрозненные государства Терры."
+    },
+    "era": "humanity",
+    "date": {
+      "type": "period",
+      "label": "M30; конец Эры Раздора",
+      "precision": "millennium",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": {
+        "fromMillennium": 30,
+        "toMillennium": 30,
+        "part": null,
+        "meaning": "occurrence_window"
+      },
+      "relative": null,
+      "duration": null,
+      "status": "explicit_period",
+      "note": "Многовековая война; точные начало и конец в проверенном обзоре не приведены.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "heresy_overview",
+        "locator": "Последний абзац об Эре Раздора, перед Великим крестовым походом.",
+        "supports": [
+          "fact",
+          "date"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_period",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "heresy_overview"
+    ]
+  },
+  {
+    "id": "fall-of-aeldari",
+    "kind": "event",
+    "order": 100,
+    "title": {
+      "ru": "Падение эльдар и рождение Слаанеш",
+      "en": "Fall of the Aeldari / Birth of Slaanesh"
+    },
+    "description": {
+      "ru": "Крайности и упадок империи эльдар вызывают рождение бога Хаоса Слаанеш и возникновение Ока Ужаса."
+    },
+    "era": "humanity",
+    "date": {
+      "type": "relative",
+      "label": "Немногим более 10 тысяч лет до современной эпохи",
+      "precision": "relative_approximate",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": null,
+        "anchorContext": "setting_present",
+        "relation": "before",
+        "offsetYears": 10000,
+        "approximate": true
+      },
+      "duration": null,
+      "status": "explicit_relative",
+      "note": "Сохранена приблизительная формулировка источника. Точный год и прежняя подпись «конец M30» не подтверждены этими статьями.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "aeldari",
+        "locator": "Вступление: давность Падения; Aeldari Explained: рождение Слаанеш.",
+        "supports": [
+          "fact",
+          "date"
+        ]
+      },
+      {
+        "sourceId": "exodites",
+        "locator": "The Fall of the Aeldari: возникновение Ока Ужаса.",
+        "supports": [
+          "fact"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "aeldari",
+      "exodites"
+    ]
+  }
+]

@@ -1,0 +1,111 @@
+[
+  {
+    "id": "great-crusade",
+    "kind": "campaign",
+    "order": 110,
+    "title": {
+      "ru": "Великий крестовый поход",
+      "en": "Great Crusade"
+    },
+    "description": {
+      "ru": "Император и легионы космодесанта начинают объединять разрозненные человеческие миры, расширяя новый Империум по галактике."
+    },
+    "era": "m30_m31",
+    "date": {
+      "type": "period",
+      "label": "M30 — начало M31",
+      "precision": "millennium",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": {
+        "fromMillennium": 30,
+        "toMillennium": 31,
+        "part": null,
+        "meaning": "approximate_extent"
+      },
+      "relative": null,
+      "duration": null,
+      "status": "explicit_period",
+      "note": "Период указан обзорно; точные границы не присваиваются.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "crusades",
+        "locator": "The Great Crusade.",
+        "supports": [
+          "fact"
+        ]
+      },
+      {
+        "sourceId": "epoch_koronus",
+        "locator": "PDF, страница 3. Вводные хронологические вехи: Великий крестовый поход.",
+        "supports": [
+          "date"
+        ],
+        "pdfPage": 3
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_period",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "crusades",
+      "epoch_koronus"
+    ]
+  },
+  {
+    "id": "horus-named-warmaster",
+    "kind": "event",
+    "order": 120,
+    "title": {
+      "ru": "Хорус становится Воителем",
+      "en": "Horus Named Warmaster"
+    },
+    "description": {
+      "ru": "Император передаёт Хорусу руководство Великим крестовым походом, а сам возвращается на Терру для работы над собственными планами."
+    },
+    "era": "m30_m31",
+    "date": {
+      "type": "relative",
+      "label": "После победы на Улланоре, во время Великого крестового похода",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "great-crusade",
+        "anchorContext": null,
+        "relation": "during",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": null,
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "crusades",
+        "locator": "The Great Crusade: Улланор и назначение Воителя.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "crusades"
+    ]
+  }
+]

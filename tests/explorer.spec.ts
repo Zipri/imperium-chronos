@@ -1,0 +1,54 @@
+import { expect, test } from '@playwright/test';
+
+test('overview, event details and precise official source links', async ({ page, isMobile }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('История далёкого будущего');
+  await page.getByRole('navigation', { name: 'Эпохи истории' }).getByRole('button', { name: /Ересь Хоруса и Очищение/ }).click();
+  await page.getByTestId('timeline').getByRole('button', { name: /^Сожжение Просперо|^Разорение Просперо/ }).click();
+  const panel = isMobile ? page.getByRole('dialog') : page.getByRole('complementary');
+  await expect(panel.getByText('004.M31', { exact: true })).toBeVisible();
+  await expect(panel.getByRole('link').first()).toHaveAttribute('href', /#page=7$/);
+  if (isMobile) { await page.getByRole('button', { name: 'Закрыть событие' }).click(); await expect(page.getByRole('dialog')).not.toBeVisible(); }
+});
+
+test('orientation persists after reload; keyboard settings work', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Настройки', exact: true }).click();
+  await page.getByRole('radio', { name: 'Вертикальная', exact: true }).check();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'Настройки', exact: true })).toBeFocused();
+  await expect(page.getByTestId('timeline')).toHaveAttribute('data-orientation', 'vertical');
+  await page.reload();
+  await expect(page.getByTestId('timeline')).toHaveAttribute('data-orientation', 'vertical');
+});
+
+test('zoom groups events without making up unknown dates', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('navigation', { name: 'Эпохи истории' }).getByRole('button', { name: /Ересь Хоруса и Очищение/ }).click();
+  await page.getByRole('button', { name: 'Увеличить масштаб' }).click();
+  await expect(page.getByText('Календарная шкала', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Увеличить масштаб' }).click();
+  const timeline = page.getByTestId('timeline');
+  await timeline.focus(); await page.keyboard.press('End');
+  await expect(timeline.getByRole('button', { name: /Без точного года/ })).toBeFocused();
+  await page.getByRole('navigation', { name: 'Эпохи истории' }).getByRole('button', { name: /Древняя галактическая история/ }).click();
+  await expect(page.getByRole('button', { name: 'Увеличить масштаб' })).toBeDisabled();
+});
+
+test('no page overflow; badge remains visible; reduced motion is respected', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.getByTestId('timeline')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await expect(page.getByText('сделано с помощью ИИ,', { exact: false })).toBeVisible();
+  expect(await page.locator('.explorer').evaluate(el => getComputedStyle(el).animationName)).toBe('none');
+});
+
+test('blocked storage does not prevent reading the timeline', async ({ page }) => {
+  await page.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get: () => { throw new Error('Storage unavailable'); } }); });
+  await page.goto('/');
+  await expect(page.getByTestId('timeline')).toBeVisible();
+  await page.getByRole('button', { name: 'Настройки', exact: true }).click();
+  await page.getByRole('radio', { name: 'Вертикальная', exact: true }).check();
+  await expect(page.getByTestId('timeline')).toHaveAttribute('data-orientation', 'vertical');
+});

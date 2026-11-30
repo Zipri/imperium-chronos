@@ -1,0 +1,594 @@
+[
+  {
+    "id": "fall-of-cadia",
+    "kind": "event",
+    "order": 360,
+    "title": {
+      "ru": "Падение Кадии",
+      "en": "Fall of Cadia"
+    },
+    "description": {
+      "ru": "Тринадцатый Чёрный крестовый поход Абаддона приводит к разрушению крепостного мира Кадия и прорыву обороны Кадийских врат."
+    },
+    "era": "era-indomitus",
+    "date": {
+      "type": "period",
+      "label": "Последние годы M41",
+      "precision": "millennium",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": {
+        "fromMillennium": 41,
+        "toMillennium": 41,
+        "part": "late",
+        "meaning": "occurrence_window"
+      },
+      "relative": null,
+      "duration": null,
+      "status": "explicit_period",
+      "note": null,
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "cadia",
+        "locator": "Cadia, the story so far: последние годы M41 и Тринадцатый Чёрный крестовый поход.",
+        "supports": [
+          "fact",
+          "date"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_period",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "cadia"
+    ]
+  },
+  {
+    "id": "great-rift",
+    "kind": "event",
+    "order": 370,
+    "title": {
+      "ru": "Открытие Великого Разлома",
+      "en": "Opening of the Great Rift"
+    },
+    "description": {
+      "ru": "Открытие Цикатрикс Маледиктум раскалывает галактику; множество имперских миров оказывается отрезано от её остальной части."
+    },
+    "era": "era-indomitus",
+    "date": {
+      "type": "relative",
+      "label": "После Падения Кадии; начало Эры Индомитус",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "fall-of-cadia",
+        "anchorContext": null,
+        "relation": "after",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Не назначаем универсальный год M42 на основании публикационной даты или редакционного порядка.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "cadia",
+        "locator": "Cadia, the story so far: разрушение пилонов и возникновение Разлома.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      },
+      {
+        "sourceId": "guilliman",
+        "locator": "The Great Crusade 2.0: последствия катастрофы.",
+        "supports": [
+          "fact"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "cadia",
+      "guilliman"
+    ]
+  },
+  {
+    "id": "guilliman-return",
+    "kind": "event",
+    "order": 380,
+    "title": {
+      "ru": "Возвращение Робаута Жиллимана",
+      "en": "Return of Roboute Guilliman"
+    },
+    "description": {
+      "ru": "Белизарий Коул и Иврайна помогают вернуть к жизни примарха Ультрамаринов; Жиллиман принимает руководство обороной Империума."
+    },
+    "era": "era-indomitus",
+    "date": {
+      "type": "relative",
+      "label": "Кризис Gathering Storm; начало Эры Индомитус",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": null,
+        "anchorContext": "gathering_storm",
+        "relation": "during",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Не устанавливается точный год и единая последовательность для всех одновременных фронтов.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "guilliman",
+        "locator": "No Time to Rest: Коул, Иврайна и пробуждение примарха.",
+        "supports": [
+          "fact",
+          "date_context"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "guilliman"
+    ]
+  },
+  {
+    "id": "indomitus-crusade",
+    "kind": "event",
+    "order": 390,
+    "title": {
+      "ru": "Начало Крестового похода Индомитус",
+      "en": "Indomitus Crusade Begins"
+    },
+    "description": {
+      "ru": "Жиллиман организует грандиозную военную кампанию, пытаясь вернуть утраченную связь между мирами и стабилизировать расколотый Империум."
+    },
+    "era": "era-indomitus",
+    "date": {
+      "type": "relative",
+      "label": "После открытия Великого Разлома и возвращения Жиллимана",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "great-rift",
+        "anchorContext": null,
+        "relation": "after",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": null,
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "guilliman",
+        "locator": "The Great Crusade 2.0: начало похода.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      },
+      {
+        "sourceId": "silentking",
+        "locator": "Вступление: начало Dawn of Fire.",
+        "supports": [
+          "context"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "guilliman",
+      "silentking"
+    ]
+  },
+  {
+    "id": "pariah-nexus",
+    "kind": "period",
+    "order": 400,
+    "title": {
+      "ru": "Кризис в Нексусе Парий",
+      "en": "Pariah Nexus Crisis"
+    },
+    "description": {
+      "ru": "Некронские планы в Нексусе Парий создают тяжёлую угрозу для войск Империума и связаны с возвращением Безмолвного Короля."
+    },
+    "era": "era-indomitus",
+    "date": {
+      "type": "relative",
+      "label": "Эра Индомитус; кризис развивается во время похода",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "indomitus-crusade",
+        "anchorContext": null,
+        "relation": "after_or_concurrent",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Не утверждается, что весь кризис начался после Чумных войн. Разные эпизоды могут пересекаться.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "silentking",
+        "locator": "Вступление: растущая угроза Нексуса Парий к финалу Dawn of Fire.",
+        "supports": [
+          "fact",
+          "date_context"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "silentking"
+    ]
+  },
+  {
+    "id": "plague-wars",
+    "kind": "campaign",
+    "order": 410,
+    "title": {
+      "ru": "Чумные войны Ультрамара",
+      "en": "Plague Wars"
+    },
+    "description": {
+      "ru": "Силы Нургла и Мортариона вторгаются в Ультрамар, вынуждая Жиллимана защищать его миры в начале Эры Индомитус."
+    },
+    "era": "era-indomitus",
+    "date": {
+      "type": "relative",
+      "label": "Около 12 лет после открытия Великого Разлома",
+      "precision": "relative_approximate",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "great-rift",
+        "anchorContext": null,
+        "relation": "after",
+        "offsetYears": 12,
+        "approximate": true
+      },
+      "duration": null,
+      "status": "explicit_relative",
+      "note": "Ориентир для пересмотренной трилогии Dark Imperium, не точная дата начала всех боёв. Прежний ориентир около 120 лет заменён автором.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "plague",
+        "locator": "Ответ Гая Хейли на вопрос о пересмотре хронологии; описание вторжения в Ультрамар.",
+        "supports": [
+          "fact",
+          "date"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "plague"
+    ]
+  },
+  {
+    "id": "lion-return",
+    "kind": "event",
+    "order": 420,
+    "title": {
+      "ru": "Возвращение Льва Эль’Джонсона",
+      "en": "Return of Lion El’Jonson"
+    },
+    "description": {
+      "ru": "Примарх Тёмных Ангелов возвращается в изменившуюся галактику и вновь вступает в борьбу за судьбу Империума."
+    },
+    "era": "era-indomitus",
+    "date": {
+      "type": "relative",
+      "label": "Эра Индомитус; сюжет Arks of Omen",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": null,
+        "anchorContext": "era_indomitus",
+        "relation": "during",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": null,
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "lion",
+        "locator": "Вступление: возвращение Льва, Arks of Omen и Son of the Forest.",
+        "supports": [
+          "fact",
+          "date_context"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "lion"
+    ]
+  },
+  {
+    "id": "fourth-tyrannic-war",
+    "kind": "campaign",
+    "order": 430,
+    "title": {
+      "ru": "Четвёртая тираническая война",
+      "en": "Fourth Tyrannic War"
+    },
+    "description": {
+      "ru": "Левиафан атакует Империум с нового направления, развязывая очередную крупную войну против человечества."
+    },
+    "era": "era-indomitus",
+    "date": {
+      "type": "relative",
+      "label": "Современная эпоха; новая волна Левиафана",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": null,
+        "anchorContext": "era_indomitus",
+        "relation": "during",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": null,
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "tyrannic",
+        "locator": "Финальный раздел о новой тиранической войне.",
+        "supports": [
+          "fact"
+        ]
+      },
+      {
+        "sourceId": "fourth",
+        "locator": "Tyranids Explained: новое наступление с западной окраины.",
+        "supports": [
+          "fact",
+          "date_context"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "tyrannic",
+      "fourth"
+    ]
+  },
+  {
+    "id": "ultramarian-reclamation",
+    "kind": "campaign",
+    "order": 440,
+    "title": {
+      "ru": "Начало кампании за пятьсот миров Ультрамара",
+      "en": "The Ultramarian Reclamation / 500 Worlds: Titus"
+    },
+    "description": {
+      "ru": "По поручению Жиллимана капитан Тит ведёт кампанию по возвращению пятисот миров Ультрамара, сталкиваясь с новой угрозой некронов."
+    },
+    "era": "era-indomitus",
+    "date": {
+      "type": "relative",
+      "label": "Эра Индомитус; кампания 500 Worlds: Titus",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": null,
+        "anchorContext": "era_indomitus",
+        "relation": "during",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Публикация 2026 года не задаёт имперский год. Название обозначает начало кампании, а не завершённое возвращение всех миров.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "fivehundred",
+        "locator": "500 Worlds: Titus – The Battle for Unity Begins.",
+        "supports": [
+          "fact",
+          "date_context"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "fivehundred"
+    ]
+  },
+  {
+    "id": "ghazghkull-armageddon-return",
+    "kind": "campaign",
+    "order": 450,
+    "title": {
+      "ru": "Новое вторжение Газгкулла на Армагеддон",
+      "en": "Ghazghkull Returns to Armageddon"
+    },
+    "description": {
+      "ru": "Газгкулл возвращает орочьи армии на Армагеддон с помощью гигантской телепортационной системы, усиливая угрозу планете."
+    },
+    "era": "era-indomitus",
+    "date": {
+      "type": "relative",
+      "label": "Новое вторжение после прежних войн за Армагеддон",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "third-armageddon",
+        "anchorContext": null,
+        "relation": "after",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": null,
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "armageddon_return",
+        "locator": "Вступление: переброска флота в систему Армагеддон.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "armageddon_return"
+    ]
+  },
+  {
+    "id": "operation-imperator",
+    "kind": "campaign",
+    "order": 460,
+    "title": {
+      "ru": "Операция «Император»",
+      "en": "Operation Imperator"
+    },
+    "description": {
+      "ru": "После сигнала Яррика Марней Калгар собирает коалицию орденов космодесанта для контрудара на Армагеддоне."
+    },
+    "era": "era-indomitus",
+    "date": {
+      "type": "relative",
+      "label": "Ответ на новое орочье вторжение на Армагеддон",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "ghazghkull-armageddon-return",
+        "anchorContext": null,
+        "relation": "after_or_concurrent",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Реакция на начавшееся наступление; не подразумевает, что все силы Газгкулла уже высадились до начала операции.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "operation",
+        "locator": "Вступление: сигнал Яррика, план Калгара и сбор коалиции.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      },
+      {
+        "sourceId": "newedition",
+        "locator": "The Lore: орочий авангард и имперская помощь.",
+        "supports": [
+          "sequence"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "operation",
+      "newedition"
+    ]
+  }
+]

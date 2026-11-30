@@ -1,0 +1,425 @@
+[
+  {
+    "id": "first-armageddon",
+    "kind": "campaign",
+    "order": 280,
+    "title": {
+      "ru": "Первая война за Армагеддон",
+      "en": "First War for Armageddon"
+    },
+    "description": {
+      "ru": "Серые Рыцари противостоят Ангрону во время крупного вторжения сил Хаоса на Армагеддон."
+    },
+    "era": "m41",
+    "date": {
+      "type": "point",
+      "label": "444.M41",
+      "precision": "year",
+      "point": {
+        "millennium": 41,
+        "yearWithinMillennium": 444,
+        "partOfYear": null,
+        "coordinate": 40444
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "explicit_year",
+      "note": null,
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "armageddon_first",
+        "locator": "Black Library: The Emperor’s Gift и война против Ангрона.",
+        "supports": [
+          "fact"
+        ]
+      },
+      {
+        "sourceId": "epoch_koronus",
+        "locator": "PDF, страница 7. Хронологическая веха Первой войны за Армагеддон.",
+        "supports": [
+          "date"
+        ],
+        "pdfPage": 7
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_year",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "armageddon_first",
+      "epoch_koronus"
+    ]
+  },
+  {
+    "id": "ymgarl",
+    "kind": "event",
+    "order": 290,
+    "title": {
+      "ru": "Ранний контакт с генокрадами на Имгарле",
+      "en": "Ymgarl Genestealer Encounter"
+    },
+    "description": {
+      "ru": "Имперские корабли сталкиваются с генокрадами на лунах Имгарла — задолго до первых полномасштабных нашествий флотов-ульев."
+    },
+    "era": "m41",
+    "date": {
+      "type": "point",
+      "label": "500.M41",
+      "precision": "year",
+      "point": {
+        "millennium": 41,
+        "yearWithinMillennium": 500,
+        "partOfYear": null,
+        "coordinate": 40500
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "explicit_year",
+      "note": null,
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "tyrannic",
+        "locator": "Раздел об Имгарле, заголовок с датой.",
+        "supports": [
+          "fact",
+          "date"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_year",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "tyrannic"
+    ]
+  },
+  {
+    "id": "damocles-crusade",
+    "kind": "campaign",
+    "order": 300,
+    "title": {
+      "ru": "Дамоклов крестовый поход",
+      "en": "Damocles Crusade"
+    },
+    "description": {
+      "ru": "Империум вступает в крупное военное столкновение с растущей державой Тау на восточных окраинах галактики."
+    },
+    "era": "m41",
+    "date": {
+      "type": "point",
+      "label": "742.M41; год, указанный для похода",
+      "precision": "year",
+      "point": {
+        "millennium": 41,
+        "yearWithinMillennium": 742,
+        "partOfYear": null,
+        "coordinate": 40742
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "explicit_year",
+      "note": "Шкала Rogue Trader даёт год похода, но не его полную длительность. Конечный год не назначен.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "tau",
+        "locator": "Fiction: Farsight: Crisis of Faith и Дамоклов поход.",
+        "supports": [
+          "fact"
+        ]
+      },
+      {
+        "sourceId": "epoch_koronus",
+        "locator": "PDF, страница 9. Хронологическая веха Дамоклова похода.",
+        "supports": [
+          "date"
+        ],
+        "pdfPage": 9
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_year",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "tau",
+      "epoch_koronus"
+    ]
+  },
+  {
+    "id": "first-tyrannic-war",
+    "kind": "campaign",
+    "order": 310,
+    "title": {
+      "ru": "Первая тираническая война",
+      "en": "First Tyrannic War"
+    },
+    "description": {
+      "ru": "Флот-улей Бегемот вторгается в Империум; Ультрамарины останавливают его у Макрагга, понеся огромные потери."
+    },
+    "era": "m41",
+    "date": {
+      "type": "point",
+      "label": "745.M41",
+      "precision": "year",
+      "point": {
+        "millennium": 41,
+        "yearWithinMillennium": 745,
+        "partOfYear": null,
+        "coordinate": 40745
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "explicit_year",
+      "note": null,
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "tyrannic",
+        "locator": "Раздел о Первой тиранической войне, заголовок и итог битвы за Макрагг.",
+        "supports": [
+          "fact",
+          "date"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_year",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "tyrannic"
+    ]
+  },
+  {
+    "id": "second-armageddon",
+    "kind": "campaign",
+    "order": 320,
+    "title": {
+      "ru": "Вторая война за Армагеддон",
+      "en": "Second War for Armageddon"
+    },
+    "description": {
+      "ru": "Газгкулл Трака атакует Армагеддон, но сталкивается с упорной обороной Империума и комиссара Яррика."
+    },
+    "era": "m41",
+    "date": {
+      "type": "relative",
+      "label": "До Третьей войны за Армагеддон; точный год требует подтверждения",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "third-armageddon",
+        "anchorContext": null,
+        "relation": "before",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Прочитанная официальная статья подтверждает событие и последовательность, но не числовую дату.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "armageddon_wars",
+        "locator": "The Second War For Armageddon; переход к третьей войне.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "armageddon_wars"
+    ]
+  },
+  {
+    "id": "second-tyrannic-war",
+    "kind": "campaign",
+    "order": 330,
+    "title": {
+      "ru": "Вторая тираническая война",
+      "en": "Second Tyrannic War"
+    },
+    "description": {
+      "ru": "Флот-улей Кракен атакует множество систем; среди тяжело пострадавших — мир-корабль Иянден."
+    },
+    "era": "m41",
+    "date": {
+      "type": "interval",
+      "label": "990–993.M41",
+      "precision": "year",
+      "point": null,
+      "start": {
+        "millennium": 41,
+        "yearWithinMillennium": 990,
+        "partOfYear": null,
+        "coordinate": 40990
+      },
+      "end": {
+        "millennium": 41,
+        "yearWithinMillennium": 993,
+        "partOfYear": null,
+        "coordinate": 40993
+      },
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "explicit_interval",
+      "note": null,
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "tyrannic",
+        "locator": "Раздел о Второй тиранической войне, заголовок с диапазоном.",
+        "supports": [
+          "fact",
+          "date"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_interval",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "tyrannic"
+    ]
+  },
+  {
+    "id": "third-tyrannic-war",
+    "kind": "campaign",
+    "order": 340,
+    "title": {
+      "ru": "Третья тираническая война",
+      "en": "Third Tyrannic War"
+    },
+    "description": {
+      "ru": "Вторжение флота-улья Левиафан приводит к длительной войне с Империумом, орками и другими силами галактики."
+    },
+    "era": "m41",
+    "date": {
+      "type": "interval",
+      "label": "С 997.M41; завершение не установлено",
+      "precision": "partial_interval",
+      "point": null,
+      "start": {
+        "millennium": 41,
+        "yearWithinMillennium": 997,
+        "partOfYear": null,
+        "coordinate": 40997
+      },
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "start_verified_end_not_fixed",
+      "note": "Источник 2023 года описывает продолжающийся конфликт; отсутствие конечной даты не является отдельной проверкой всех фронтов на 2026 год.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "tyrannic",
+        "locator": "Раздел о Третьей тиранической войне, заголовок и описание.",
+        "supports": [
+          "fact",
+          "date"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "start_verified_end_not_fixed",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "tyrannic"
+    ]
+  },
+  {
+    "id": "third-armageddon",
+    "kind": "campaign",
+    "order": 350,
+    "title": {
+      "ru": "Третья война за Армагеддон",
+      "en": "Third War for Armageddon"
+    },
+    "description": {
+      "ru": "Газгкулл возвращается с ещё более мощной ордой; ожесточённые бои с имперскими армиями заканчиваются затяжным противостоянием."
+    },
+    "era": "m41",
+    "date": {
+      "type": "relative",
+      "label": "После Второй войны за Армагеддон",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "second-armageddon",
+        "anchorContext": null,
+        "relation": "after",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Точный год в прочитанной статье не дан. Положение среди поздних событий M41 остаётся редакционным.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "armageddon_wars",
+        "locator": "The Third War for Armageddon.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "armageddon_wars"
+    ]
+  }
+]

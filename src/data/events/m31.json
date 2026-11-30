@@ -1,0 +1,630 @@
+[
+  {
+    "id": "horus-heresy",
+    "kind": "period",
+    "order": 130,
+    "title": {
+      "ru": "Ересь Хоруса",
+      "en": "Horus Heresy"
+    },
+    "description": {
+      "ru": "Мятеж Хоруса и союзных ему легионов превращается в гражданскую войну, завершающуюся катастрофой на Терре."
+    },
+    "era": "m31",
+    "date": {
+      "type": "interval",
+      "label": "Начало M31; завершение — середина 014.M31",
+      "precision": "partial_interval",
+      "point": null,
+      "start": null,
+      "end": {
+        "millennium": 31,
+        "yearWithinMillennium": 14,
+        "partOfYear": "middle",
+        "coordinate": 30014
+      },
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "end_verified_start_unresolved",
+      "note": "Начало открытой войны не вычисляется вычитанием семи лет. Обзор 2026 года и более ранние датированные выдержки не дают единой однозначной начальной границы.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "heresy_overview",
+        "locator": "What was the Horus Heresy?: мятеж Хоруса.",
+        "supports": [
+          "fact"
+        ]
+      },
+      {
+        "sourceId": "epoch_koronus",
+        "locator": "PDF, страница 3. Вводные хронологические вехи: Ересь Хоруса в начале M31.",
+        "supports": [
+          "date"
+        ],
+        "pdfPage": 3
+      },
+      {
+        "sourceId": "scouring",
+        "locator": "Timeline of The Scouring: завершение Осады Терры.",
+        "supports": [
+          "date"
+        ]
+      },
+      {
+        "sourceId": "conquest_hour_extract",
+        "locator": "PDF, страница 1. Начало The Hour of the Warmaster: положение Империума в 006.M31.",
+        "supports": [
+          "date_claim"
+        ],
+        "pdfPage": 1
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "end_verified_start_unresolved",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "heresy_overview",
+      "epoch_koronus",
+      "scouring",
+      "conquest_hour_extract"
+    ]
+  },
+  {
+    "id": "burning-prospero",
+    "kind": "event",
+    "order": 140,
+    "title": {
+      "ru": "Сожжение Просперо",
+      "en": "Burning of Prospero"
+    },
+    "description": {
+      "ru": "Карательное войско во главе с Космическими Волками разоряет Просперо; уцелевшие Тысяча Сынов уходят в варп."
+    },
+    "era": "m31",
+    "date": {
+      "type": "point",
+      "label": "004.M31",
+      "precision": "year",
+      "point": {
+        "millennium": 31,
+        "yearWithinMillennium": 4,
+        "partOfYear": null,
+        "coordinate": 30004
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "explicit_year",
+      "note": "Дата из официальной выдержки Inferno. Просперо предшествует открытой войне на Истваане.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "prospero_inferno_extract",
+        "locator": "PDF, страница 7. Подпись Legionary Hruga: Prosperine Censure Host, 004.M31.",
+        "supports": [
+          "fact",
+          "date"
+        ],
+        "pdfPage": 7
+      },
+      {
+        "sourceId": "prospero_inferno_extract",
+        "locator": "PDF, страница 6. Роль легиона в Ереси: Просперо предшествует открытой гражданской войне.",
+        "supports": [
+          "sequence"
+        ],
+        "pdfPage": 6
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_year",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "prospero_inferno_extract"
+    ]
+  },
+  {
+    "id": "istvaan-iii",
+    "kind": "event",
+    "order": 150,
+    "title": {
+      "ru": "Резня на Истваане III",
+      "en": "Isstvan III Atrocity"
+    },
+    "description": {
+      "ru": "Мятежные легионы уничтожают значительную часть собственных воинов, оставшихся верными Императору, чтобы очистить свои ряды от лоялистов."
+    },
+    "era": "m31",
+    "date": {
+      "type": "relative",
+      "label": "Ранний этап открытой Ереси; до Истваана V",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "istvaan-v",
+        "anchorContext": null,
+        "relation": "before",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Точный год в принятом основном описании не указан.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "dropsite_history",
+        "locator": "Вступление: уничтожение лоялистов на Истваане III и предупреждение Гарро.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "dropsite_history"
+    ]
+  },
+  {
+    "id": "istvaan-v",
+    "kind": "event",
+    "order": 160,
+    "title": {
+      "ru": "Резня в Зоне Высадки на Истваане V",
+      "en": "Dropsite Massacre / Isstvan V"
+    },
+    "description": {
+      "ru": "Легионы, отправленные остановить восстание, попадают в масштабную ловушку: часть подкреплений оказывается на стороне Хоруса."
+    },
+    "era": "m31",
+    "date": {
+      "type": "relative",
+      "label": "После Истваана III; ранний этап открытой Ереси",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "istvaan-iii",
+        "anchorContext": null,
+        "relation": "after",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "В Conquest сообщения о резне достигают Короновых Глубин к концу 006.M31; дата получения известий не превращена в дату самой битвы.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "dropsite_history",
+        "locator": "Вступление и этапы резни в Зоне Высадки.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      },
+      {
+        "sourceId": "conquest_hour_extract",
+        "locator": "PDF, страница 4. Сообщения о поражении на Истваане V в конце 006.M31.",
+        "supports": [
+          "date_constraint"
+        ],
+        "pdfPage": 4
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "dropsite_history",
+      "conquest_hour_extract"
+    ]
+  },
+  {
+    "id": "betrayal-calth",
+    "kind": "event",
+    "order": 170,
+    "title": {
+      "ru": "Предательство на Калте",
+      "en": "Battle of Calth / Betrayal at Calth"
+    },
+    "description": {
+      "ru": "Несущие Слово нападают на силы Ультрамаринов в системе Калта, открывая масштабную кампанию против владений Ультрамара."
+    },
+    "era": "m31",
+    "date": {
+      "type": "point",
+      "label": "007.M31",
+      "precision": "year",
+      "point": {
+        "millennium": 31,
+        "yearWithinMillennium": 7,
+        "partOfYear": null,
+        "coordinate": 30007
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "explicit_year",
+      "note": "Это датировка начального предательства. Подземная война на Калте продолжалась до 017.M31 и не приравнивается к одногодичной битве.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "heresy_battles",
+        "locator": "The Word Bearers: предательство на Калте.",
+        "supports": [
+          "fact"
+        ]
+      },
+      {
+        "sourceId": "conquest_hour_extract",
+        "locator": "PDF, страница 4. The Talon Closes around Manachea: Калт и последующий Гибельный Шторм.",
+        "supports": [
+          "date"
+        ],
+        "pdfPage": 4
+      },
+      {
+        "sourceId": "scouring",
+        "locator": "Timeline of The Scouring: окончание подземной войны в начале 017.M31.",
+        "supports": [
+          "context"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_year",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "heresy_battles",
+      "conquest_hour_extract",
+      "scouring"
+    ]
+  },
+  {
+    "id": "siege-of-terra",
+    "kind": "campaign",
+    "order": 180,
+    "title": {
+      "ru": "Осада Терры",
+      "en": "Siege of Terra"
+    },
+    "description": {
+      "ru": "Силы предателей достигают Солнечной системы и штурмуют Императорский дворец, пытаясь уничтожить центр Империума."
+    },
+    "era": "m31",
+    "date": {
+      "type": "interval",
+      "label": "Завершилась в середине 014.M31",
+      "precision": "partial_interval",
+      "point": null,
+      "start": null,
+      "end": {
+        "millennium": 31,
+        "yearWithinMillennium": 14,
+        "partOfYear": "middle",
+        "coordinate": 30014
+      },
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "end_verified_start_unresolved",
+      "note": null,
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "siege_final",
+        "locator": "The Horus Heresy: нападение на Терру.",
+        "supports": [
+          "fact"
+        ]
+      },
+      {
+        "sourceId": "scouring",
+        "locator": "Timeline of The Scouring: середина 014.M31.",
+        "supports": [
+          "date"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "end_verified_start_unresolved",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "siege_final",
+      "scouring"
+    ]
+  },
+  {
+    "id": "emperor-golden-throne",
+    "kind": "event",
+    "order": 190,
+    "title": {
+      "ru": "Гибель Хоруса и Золотой Трон",
+      "en": "Horus Defeated / Emperor Enthroned"
+    },
+    "description": {
+      "ru": "Император побеждает Хоруса, но получает смертельные раны; Сангуиний погибает, а Императора помещают на Золотой Трон."
+    },
+    "era": "m31",
+    "date": {
+      "type": "point",
+      "label": "014.M31, финал Осады Терры",
+      "precision": "year",
+      "point": {
+        "millennium": 31,
+        "yearWithinMillennium": 14,
+        "partOfYear": null,
+        "coordinate": 30014
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "year_from_dated_context",
+      "note": "Год связан с концом осады; отдельный день помещения на Трон не устанавливается.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "siege_final",
+        "locator": "The Horus Heresy: гибель Сангуиния, поражение Хоруса и ранение Императора.",
+        "supports": [
+          "fact"
+        ]
+      },
+      {
+        "sourceId": "scouring",
+        "locator": "Timeline of The Scouring: окончание осады.",
+        "supports": [
+          "date_context"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "year_from_dated_context",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "siege_final",
+      "scouring"
+    ]
+  },
+  {
+    "id": "the-scouring",
+    "kind": "period",
+    "order": 200,
+    "title": {
+      "ru": "Очищение",
+      "en": "The Scouring"
+    },
+    "description": {
+      "ru": "Империум переходит в наступление, преследуя разбитые армии предателей и постепенно оттесняя их к Оку Ужаса."
+    },
+    "era": "m31",
+    "date": {
+      "type": "interval",
+      "label": "После Осады Терры в 014.M31; около семи лет",
+      "precision": "partial_interval",
+      "point": null,
+      "start": {
+        "millennium": 31,
+        "yearWithinMillennium": 14,
+        "partOfYear": "middle",
+        "coordinate": 30014
+      },
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": {
+        "years": 7,
+        "precision": "rounded"
+      },
+      "status": "start_verified_end_not_fixed",
+      "note": "Широкая послевоенная эпоха. Приказ Дорна о наступлении датирован началом 016.M31; это не дата начала всей эпохи.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "scouring",
+        "locator": "Вступление о семилетней эпохе и шкала 014–016.M31.",
+        "supports": [
+          "fact",
+          "date"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "start_verified_end_not_fixed",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "scouring"
+    ]
+  },
+  {
+    "id": "battle-of-luna",
+    "kind": "event",
+    "order": 210,
+    "title": {
+      "ru": "Битва за Луну в эпоху Очищения",
+      "en": "Battle of Luna"
+    },
+    "description": {
+      "ru": "Лоялисты сражаются за Луну после завершения Осады Терры."
+    },
+    "era": "m31",
+    "date": {
+      "type": "point",
+      "label": "Конец 014.M31",
+      "precision": "year_part",
+      "point": {
+        "millennium": 31,
+        "yearWithinMillennium": 14,
+        "partOfYear": "late",
+        "coordinate": 30014
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "explicit_year",
+      "note": null,
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "scouring",
+        "locator": "Timeline of The Scouring: конец 014.M31.",
+        "supports": [
+          "fact",
+          "date"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_year",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "scouring"
+    ]
+  },
+  {
+    "id": "liberation-of-mars",
+    "kind": "campaign",
+    "order": 220,
+    "title": {
+      "ru": "Освобождение Марса",
+      "en": "Liberation of Mars"
+    },
+    "description": {
+      "ru": "После Ереси лоялисты освобождают Марс от сил предателей."
+    },
+    "era": "m31",
+    "date": {
+      "type": "point",
+      "label": "Начало — середина 015.M31",
+      "precision": "year_part",
+      "point": {
+        "millennium": 31,
+        "yearWithinMillennium": 15,
+        "partOfYear": "early_to_middle",
+        "coordinate": 30015
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "explicit_year",
+      "note": null,
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "scouring",
+        "locator": "Timeline of The Scouring: начало — середина 015.M31.",
+        "supports": [
+          "fact",
+          "date"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_year",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "scouring"
+    ]
+  },
+  {
+    "id": "iron-cage",
+    "kind": "event",
+    "order": 230,
+    "title": {
+      "ru": "Железная Клетка",
+      "en": "The Iron Cage"
+    },
+    "description": {
+      "ru": "Железная Клетка становится одним из крупных столкновений эпохи Очищения."
+    },
+    "era": "m31",
+    "date": {
+      "type": "point",
+      "label": "Середина 019.M31",
+      "precision": "year_part",
+      "point": {
+        "millennium": 31,
+        "yearWithinMillennium": 19,
+        "partOfYear": "middle",
+        "coordinate": 30019
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "explicit_year",
+      "note": null,
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "scouring",
+        "locator": "Timeline of The Scouring: середина 019.M31.",
+        "supports": [
+          "fact",
+          "date"
+        ]
+      }
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_year",
+      "reviewedAt": "2026-11-30"
+    },
+    "sourceIds": [
+      "scouring"
+    ]
+  }
+]

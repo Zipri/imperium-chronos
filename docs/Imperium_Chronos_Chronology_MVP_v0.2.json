@@ -1,0 +1,3249 @@
+{
+  "schemaVersion": "2.0.0",
+  "datasetVersion": "0.2.0",
+  "project": "Imperium Chronos",
+  "dataset": "mvp-key-events",
+  "researchAsOf": "2026-11-30",
+  "language": "ru",
+  "status": "reviewed_with_explicit_uncertainties",
+  "scope": "Проверка и исправление исходных 46 событий Warhammer 40,000 без расширения набора.",
+  "readerNotice": "Краткие авторские пересказы. Подтверждение события не означает точной датировки. Порядок записей редакционный; он не доказывает, что события не пересекались.",
+  "originOfUniverse": {
+    "displayLabel": "Происхождение вселенной",
+    "date": "Не установлена в проверенных официальных источниках",
+    "timelineTreatment": "Не показывать выдуманный год Большого взрыва. Отдельный вступительный маркер без координаты допустим только с отметкой «дата не известна».",
+    "isHistoricalEventInDataset": false
+  },
+  "chronologyPolicy": {
+    "calendar": "Имперские даты сохранены в форме год внутри тысячелетия + номер тысячелетия. Это не даты публикации.",
+    "numericCoordinates": "Для подтверждённых годов 001–999: coordinate = (millennium - 1) * 1000 + yearWithinMillennium. Например, 014.M31 = 30014. Это служебная координата, а не дополнительное свидетельство.",
+    "millenniumBoundaries": "Для данных только с номером тысячелетия числовые границы не выдумываются. Неоднозначный год 000 и правила его преобразования в этой версии не используются.",
+    "point": "point — год/часть года, к которому источник относит событие. Не утверждает нулевую или одногодичную длительность войны.",
+    "interval": "start/end — известные границы длительности события. null означает неизвестную границу, а не автоматически бесконечность или настоящее время.",
+    "period": "period.meaning=occurrence_window — окно, в котором произошло событие; approximate_extent — обзорные границы самой эпохи. Ни одно не задаёт точные годы.",
+    "relative": "relative.offsetYears хранит смещение от события либо явно названного контекста. Округлённые миллионы лет и +12 лет не переводятся в точный абсолютный год.",
+    "unknownAndDisputed": "Неустановленные или конфликтующие даты не получают числовой точки. claims сохраняет версии источников, которые не стали принятой датой.",
+    "ordering": "order служит для последовательного чтения. Для недатированных событий и пересекающихся эпох это не канонический полный порядок.",
+    "publicationDates": "sources.publishedAt и researchAsOf относятся к реальному миру; их запрещено использовать как даты событий лора.",
+    "modernEra": "После Великого Разлома нельзя автоматически приписывать каждому событию единый год M42. Порядок выхода книг не равен порядку событий.",
+    "sourceResolution": "URL берётся из sources по sourceId. locator указывает проверенный раздел. pdfPage, если указан, — номер страницы PDF с единицы. edition_listing ведёт к карточке издания, а не к тексту книги.",
+    "verification": "checked_against_official_content означает проверку краткого факта в указанном открытом материале; не означает чтение всех кодексов и романов или отсутствие ретконов."
+  },
+  "dateModel": {
+    "types": [
+      "point",
+      "interval",
+      "period",
+      "relative",
+      "unknown",
+      "disputed"
+    ],
+    "pointFields": [
+      "millennium",
+      "yearWithinMillennium",
+      "partOfYear",
+      "coordinate"
+    ],
+    "partOfYearValues": [
+      null,
+      "early",
+      "middle",
+      "late",
+      "early_to_middle"
+    ],
+    "relativeContexts": {
+      "setting_present": "Условная современная эпоха сеттинга без единого абсолютного года",
+      "pre_human_history": "Древняя галактическая история до человеческой цивилизации",
+      "gathering_storm": "Сюжетный комплекс Gathering Storm",
+      "era_indomitus": "Эра Индомитус"
+    },
+    "relativeRelations": [
+      "before",
+      "after",
+      "during",
+      "within",
+      "after_or_concurrent"
+    ],
+    "referenceSupportValues": [
+      "fact",
+      "date",
+      "sequence",
+      "context",
+      "date_context",
+      "date_claim",
+      "date_constraint",
+      "duration"
+    ]
+  },
+  "eras": [
+    {
+      "id": "ancient",
+      "title": {
+        "ru": "Древняя галактическая история",
+        "en": "Ancient Galactic History"
+      }
+    },
+    {
+      "id": "humanity",
+      "title": {
+        "ru": "Человечество до Великого крестового похода",
+        "en": "Humanity before the Great Crusade"
+      }
+    },
+    {
+      "id": "m30_m31",
+      "title": {
+        "ru": "Великий крестовый поход",
+        "en": "Great Crusade"
+      }
+    },
+    {
+      "id": "m31",
+      "title": {
+        "ru": "Ересь Хоруса и Очищение",
+        "en": "Horus Heresy and the Scouring"
+      }
+    },
+    {
+      "id": "imperium",
+      "title": {
+        "ru": "История Империума после Ереси",
+        "en": "Post-Heresy Imperium"
+      }
+    },
+    {
+      "id": "m41",
+      "title": {
+        "ru": "События M41",
+        "en": "Events of M41"
+      }
+    },
+    {
+      "id": "era-indomitus",
+      "title": {
+        "ru": "Великий Разлом и Эра Индомитус",
+        "en": "Great Rift and Era Indomitus"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "necrons",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "Starting a Necron Army in Warhammer 40,000 – Everything You Need To Know From Painting to Lore",
+      "publishedAt": "2023-12-08",
+      "url": "https://www.warhammer-community.com/en-gb/articles/h2NwHfnF/starting-a-necron-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "ancient60m",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "White Dwarf 456 – Designing Indomitus",
+      "publishedAt": "2020-09-10",
+      "url": "https://www.warhammer-community.com/en-gb/articles/1aw3tyDt/white-dwarf-456-designing-indomitus/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "aeldari",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "Starting an Aeldari Army in Warhammer 40,000 – Everything you need to know, from painting to lore",
+      "publishedAt": "2025-02-06",
+      "url": "https://www.warhammer-community.com/en-gb/articles/s9vyktok/starting-an-aeldari-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "exodites",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "Lore of the Exodites: Reject Decadence and Ride Dragons",
+      "publishedAt": "2026-07-23",
+      "url": "https://www.warhammer-community.com/en-gb/articles/nx7ifif4/reject-decadence-and-ride-dragons/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "heresy_overview",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "The Horus Heresy explained – A short history of the Warmaster’s betrayal",
+      "publishedAt": "2025-06-10",
+      "url": "https://www.warhammer-community.com/en-gb/articles/y7oihj6s/the-horus-heresy-explained-a-short-history-of-the-warmasters-betrayal/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "heresy_battles",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "Traitor lore – How the trap was set",
+      "publishedAt": "2025-06-27",
+      "url": "https://www.warhammer-community.com/en-gb/articles/w3jmtzfv/traitor-lore-how-the-trap-was-set/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "siege_final",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "Is a Genestealer Cult on Terra the Death Knell of the Imperium?",
+      "publishedAt": "2021-11-16",
+      "url": "https://www.warhammer-community.com/en-gb/articles/hv8uLsT8/is-a-genestealer-cult-on-terra-the-death-knell-of-the-imperium/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      },
+      "aliases": [
+        "apostasy"
+      ]
+    },
+    {
+      "id": "scouring",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "The Scouring timeline – How the Warhammer Studio worked with Black Library authors on the new series",
+      "publishedAt": "2026-03-12",
+      "url": "https://www.warhammer-community.com/en-gb/articles/xmlkha5o/the-scouring-timeline-how-the-warhammer-studio-worked-with-black-library-authors-on-the-new-series/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "crusades",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "Warhammer 40,000: Famous Crusades",
+      "publishedAt": "2020-09-10",
+      "url": "https://www.warhammer-community.com/en-gb/articles/rxFKQljI/warhammer-40000-famous-crusades/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "sororitas",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "Starting an Adepta Sororitas Army in Warhammer 40,000 – Everything You Need To Know, From Painting to Lore",
+      "publishedAt": "2024-06-19",
+      "url": "https://www.warhammer-community.com/en-gb/articles/PFyXcQCJ/starting-an-adepta-sororitas-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "tyrannic",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "A Brief and Bloody History of the Tyrannic Wars",
+      "publishedAt": "2023-03-31",
+      "url": "https://www.warhammer-community.com/en-gb/articles/gsgP4Jht/a-brief-and-bloody-history-of-the-tyrannic-wars/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "tau",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "Starting a T’au Empire Army in Warhammer 40,000 – Everything You Need To Know, From Painting to Lore",
+      "publishedAt": "2024-05-08",
+      "url": "https://www.warhammer-community.com/en-gb/articles/qx7ln8cU/starting-a-tau-empire-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "armageddon_wars",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "Ghazghkull Thraka’s Krumpiest Scraps Rated by the Warboss Himself",
+      "publishedAt": null,
+      "url": "https://www.warhammer-community.com/en-gb/articles/bvqWza8G/ghazghkull-thrakas-krumpiest-scraps-rated-by-the-warboss-himself/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "armageddon_first",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "Warhammer 40,000 Faction Focus: Grey Knights",
+      "publishedAt": "2023-05-26",
+      "url": "https://www.warhammer-community.com/en-gb/articles/sGFfbagf/warhammer-40000-faction-focus-grey-knights/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "cadia",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "Return to Cadia: Watch the trailer and catch up on the story of a broken world",
+      "publishedAt": "2025-01-15",
+      "url": "https://www.warhammer-community.com/en-gb/articles/wvxehbcj/return-to-cadia-watch-the-trailer-and-catch-up-on-the-story-of-a-broken-world/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "guilliman",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "5 Times The Imperium Would Have Been Doomed Without Roboute Guilliman",
+      "publishedAt": "2021-07-28",
+      "url": "https://www.warhammer-community.com/en-gb/articles/1BHx3iuB/5-times-the-imperium-would-have-been-doomed-without-roboute-guilliman/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "plague",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "Dark Imperium: Godblight Sees Guilliman and Mortarion Clash at Last, and We Got the Author to Spill the Beans",
+      "publishedAt": "2021-05-12",
+      "url": "https://www.warhammer-community.com/en-gb/articles/51Co0AvV/dark-imperium-godblight-sees-guilliman-and-mortarion-clash-at-last-and-we-got-the-author-to-spill-the-beans/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "silentking",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "The Silent King – Guy Haley on closing out the epic Dawn of Fire saga",
+      "publishedAt": "2025-06-25",
+      "url": "https://www.warhammer-community.com/en-gb/articles/3cpmyspp/the-silent-king-guy-haley-on-closing-out-the-epic-dawn-of-fire-saga/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "lion",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "Mike Brooks Interview – Heretics and Aliens are Out, Lion El’Jonson is In",
+      "publishedAt": "2023-04-12",
+      "url": "https://www.warhammer-community.com/en-gb/articles/OqbMl7vc/mike-brooks-interview-heretics-and-aliens-are-out-lion-eljonson-is-in/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "fourth",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "Starting a Tyranids Army in Warhammer 40,000 – Everything You Need To Know From Painting to Lore",
+      "publishedAt": "2023-09-08",
+      "url": "https://www.warhammer-community.com/en-gb/articles/QtNy2Xp2/starting-a-tyranids-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "armageddon_return",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "Lore of Armageddon Part 3 – Ghazghkull’s grand plan",
+      "publishedAt": "2026-04-21",
+      "url": "https://www.warhammer-community.com/en-gb/articles/0gmcnp9x/lore-of-armageddon-part-3-ghazghkulls-grand-plan/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "operation",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "Warhammer 40,000 Lore – What is Operation Imperator?",
+      "publishedAt": "2026-05-05",
+      "url": "https://www.warhammer-community.com/en-gb/articles/hfd3qxcr/warhammer-40000-lore-what-is-operation-imperator/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "fivehundred",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "Sunday Preview – Captain Titus prepares to unify the 500 Worlds",
+      "publishedAt": "2026-01-04",
+      "url": "https://www.warhammer-community.com/en-gb/articles/ubw3jaeg/sunday-preview-captain-titus-prepares-to-unify-the-500-worlds/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "newedition",
+      "publisher": "Warhammer Community / Games Workshop",
+      "title": "Warhammer 40,000: The new edition is revealed at Adepticon Preview 2026",
+      "publishedAt": "2026-03-26",
+      "url": "https://www.warhammer-community.com/en-gb/articles/ctdexme4/warhammer-40000-the-new-edition-is-revealed-at-adepticon-preview-2026/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader",
+        "scope": "Проверены содержание статьи и указанные в ссылках фрагменты; это не проверка всех упомянутых в статье книг."
+      }
+    },
+    {
+      "id": "prospero_inferno_extract",
+      "publisher": "Games Workshop / Warhammer Community",
+      "title": "The Horus Heresy Book Seven: Inferno — Space Wolves (official extract)",
+      "publishedAt": null,
+      "url": "https://assets.warhammer-community.com/eng_16-04_the_horus_heresy_black_book_extract_space_wolves-jq29gh13xg-9fkohhmtpj.pdf",
+      "type": "official_book_extract_pdf",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader_and_downloaded_official_pdf",
+        "contentSha256": "4271e2e57264c047ae270b4d0991eb1f77d35f1d7f4755e61f1a4a4f1a604b2c"
+      },
+      "edition": "Официальная свободная выдержка из Book Seven: Inferno; нумерация страниц относится к PDF-выдержке."
+    },
+    {
+      "id": "conquest_hour_extract",
+      "publisher": "Games Workshop / Warhammer Community",
+      "title": "The Horus Heresy Book Four: Conquest — The Hour of the Warmaster (official extract)",
+      "publishedAt": null,
+      "url": "https://assets.warhammer-community.com/eng-14-05_the_horus_heresy_black_book_extract_hour_of_the_warmaster-zipfe5fh5v-wbvp92wbal.pdf",
+      "type": "official_book_extract_pdf",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader_and_downloaded_official_pdf",
+        "contentSha256": "66160055b7316477c8095e61a4ac08694de7df88d80cb199356f200bc48f5773"
+      },
+      "edition": "Официальная свободная выдержка из Book Four: Conquest (2014); нумерация страниц относится к PDF-выдержке."
+    },
+    {
+      "id": "sororitas_penitence",
+      "publisher": "Games Workshop / Warhammer Community",
+      "title": "New animation Adepta Sororitas: Penitence arrives on Warhammer+ along with a host of special content",
+      "publishedAt": "2026-02-25",
+      "url": "https://www.warhammer-community.com/en-gb/articles/mb5z0ebi/new-animation-adepta-sororitas-penitence-arrives-on-warhammer-along-with-a-host-of-special-content/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader"
+      }
+    },
+    {
+      "id": "epoch_koronus",
+      "publisher": "Fantasy Flight Games, по лицензии Games Workshop",
+      "title": "Rogue Trader: Epoch Koronus — A History of the Koronus Expanse",
+      "publishedAt": null,
+      "url": "https://images-cdn.fantasyflightgames.com/ffg_content/rogue-trader/news/timeline/rogue-trader-epoch-koronus-low%20res.pdf",
+      "type": "licensed_official_pdf",
+      "authority": "licensed_games_workshop_publication",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader_and_downloaded_official_pdf",
+        "contentSha256": "1cd2a567f2b0e86537682f5890b4ecff0e83c83d0e2b6cd1fdc8e72ce507c145"
+      },
+      "publicationYear": 2009,
+      "edition": "RTP4, 2009; официальный PDF издателя, с указанием лицензии GW в выходных данных.",
+      "editorialCaution": "Старый лицензированный материал: каждую дату оцениваем отдельно; противоречивую запись о Махарии не принимаем за окончательную."
+    },
+    {
+      "id": "dropsite_history",
+      "publisher": "Games Workshop / Warhammer Community",
+      "title": "The Horus Heresy: The tragic tale of the Dropsite Massacre",
+      "publishedAt": "2025-06-12",
+      "url": "https://www.warhammer-community.com/en-gb/articles/5b3wkzet/the-horus-heresy-the-tragic-tale-of-the-dropsite-massacre/",
+      "type": "official_web_article",
+      "authority": "games_workshop_official",
+      "linkType": "public_evidence",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "content_retrieved",
+        "method": "web_reader"
+      }
+    },
+    {
+      "id": "macharian_bl_listing",
+      "publisher": "Black Library / Games Workshop",
+      "title": "The Macharian Crusade Omnibus",
+      "publishedAt": null,
+      "url": "https://www.blacklibrary.com/warhammer-40000/novels/macharian-crusade.html",
+      "type": "official_publisher_listing",
+      "authority": "games_workshop_official",
+      "linkType": "edition_listing",
+      "access": {
+        "checkedAt": "2026-11-30",
+        "status": "direct_fetch_blocked",
+        "method": "official_page_search_index",
+        "httpStatus": 403,
+        "scope": "Прочитана индексированная аннотация THE STORY; прямое открытие не удалось. Текст романов и книжные страницы не проверены."
+      },
+      "author": "William King"
+    }
+  ],
+  "events": [
+    {
+      "id": "war-in-heaven",
+      "kind": "period",
+      "order": 10,
+      "title": {
+        "ru": "Война в Небесах",
+        "en": "War in Heaven"
+      },
+      "description": {
+        "ru": "Древняя война некронов с Древними меняет галактику задолго до появления человеческой цивилизации."
+      },
+      "era": "ancient",
+      "date": {
+        "type": "relative",
+        "label": "Древняя история; миллионы лет до человечества",
+        "precision": "relative",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": null,
+          "anchorContext": "pre_human_history",
+          "relation": "within",
+          "offsetYears": null,
+          "approximate": false
+        },
+        "duration": null,
+        "status": "qualitative_relative",
+        "note": "Год начала войны не установлен. Число 60 млн в другом источнике относится к древности механических некронов, а не к подтверждённому началу войны.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "necrons",
+          "locator": "Вступление: война некронов и Древних.",
+          "supports": [
+            "fact",
+            "date"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "qualitative_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "necrons"
+      ]
+    },
+    {
+      "id": "biotransference",
+      "kind": "event",
+      "order": 20,
+      "title": {
+        "ru": "Биоперенос некронтир",
+        "en": "Necrontyr Biotransference"
+      },
+      "description": {
+        "ru": "Сделка с К’тан превращает некронтир в механических некронов: их сознания переносят в живой металл, а души поглощаются звёздными богами."
+      },
+      "era": "ancient",
+      "date": {
+        "type": "relative",
+        "label": "Приблизительно 60 млн лет до современной эпохи",
+        "precision": "relative_approximate",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": null,
+          "anchorContext": "setting_present",
+          "relation": "before",
+          "offsetYears": 60000000,
+          "approximate": true
+        },
+        "duration": null,
+        "status": "explicit_relative",
+        "note": "Округлённая глубина времени из комментария дизайнера; не точный имперский год.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "necrons",
+          "locator": "Necrons Explained: сделка Безмолвного Короля и перенос сознаний.",
+          "supports": [
+            "fact"
+          ]
+        },
+        {
+          "sourceId": "ancient60m",
+          "locator": "Комментарий Aly Morrison о древности тел некронских воинов.",
+          "supports": [
+            "date"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "explicit_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "necrons",
+        "ancient60m"
+      ]
+    },
+    {
+      "id": "necrons-turn-on-ctan",
+      "kind": "event",
+      "order": 30,
+      "title": {
+        "ru": "Восстание некронов против К’тан",
+        "en": "Necrons Turn Against the C’tan"
+      },
+      "description": {
+        "ru": "После победоносных кампаний некроны выступают против самих К’тан, которым обязаны своим превращением, и низвергают прежних повелителей."
+      },
+      "era": "ancient",
+      "date": {
+        "type": "relative",
+        "label": "После биопереноса, до Великого сна",
+        "precision": "relative",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": "biotransference",
+          "anchorContext": null,
+          "relation": "after",
+          "offsetYears": null,
+          "approximate": false
+        },
+        "duration": null,
+        "status": "qualitative_relative",
+        "note": null,
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "necrons",
+          "locator": "Вступление: восстание против звёздных богов перед уходом в гробницы.",
+          "supports": [
+            "fact",
+            "sequence"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "qualitative_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "necrons"
+      ]
+    },
+    {
+      "id": "great-sleep",
+      "kind": "period",
+      "order": 40,
+      "title": {
+        "ru": "Великий сон некронов",
+        "en": "The Great Sleep"
+      },
+      "description": {
+        "ru": "Некронские династии укрываются в комплексах миров-гробниц и погружаются в долгий сон, ожидая возвращения к власти над галактикой."
+      },
+      "era": "ancient",
+      "date": {
+        "type": "relative",
+        "label": "После древних войн; задолго до современной эпохи",
+        "precision": "relative",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": "necrons-turn-on-ctan",
+          "anchorContext": null,
+          "relation": "after",
+          "offsetYears": null,
+          "approximate": false
+        },
+        "duration": null,
+        "status": "qualitative_relative",
+        "note": "Точное начало сна и общая длительность не вычисляются из даты биопереноса.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "necrons",
+          "locator": "Вступление: уход династий в гробницы и долгий сон.",
+          "supports": [
+            "fact",
+            "sequence"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "qualitative_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "necrons"
+      ]
+    },
+    {
+      "id": "aeldari-empire",
+      "kind": "period",
+      "order": 50,
+      "title": {
+        "ru": "Эпоха могущества эльдар",
+        "en": "Aeldari Dominion"
+      },
+      "description": {
+        "ru": "Цивилизация эльдар становится одной из величайших сил галактики; намного позже её упадок приведёт к катастрофе Падения."
+      },
+      "era": "ancient",
+      "date": {
+        "type": "relative",
+        "label": "Древняя эпоха до Падения эльдар",
+        "precision": "relative",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": "fall-of-aeldari",
+          "anchorContext": null,
+          "relation": "before",
+          "offsetYears": null,
+          "approximate": false
+        },
+        "duration": null,
+        "status": "qualitative_relative",
+        "note": "Начало и продолжительность господства не установлены.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "aeldari",
+          "locator": "Вступление и Aeldari Explained: древняя империя и её гибель.",
+          "supports": [
+            "fact",
+            "date"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "qualitative_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "aeldari"
+      ]
+    },
+    {
+      "id": "age-of-terra",
+      "kind": "period",
+      "order": 60,
+      "title": {
+        "ru": "Эра Терры",
+        "en": "Age of Terra"
+      },
+      "description": {
+        "ru": "Человечество развивается на Терре и заселяет Солнечную систему."
+      },
+      "era": "humanity",
+      "date": {
+        "type": "period",
+        "label": "Приблизительно M1–M15",
+        "precision": "millennium",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": {
+          "fromMillennium": 1,
+          "toMillennium": 15,
+          "part": null,
+          "meaning": "approximate_extent"
+        },
+        "relative": null,
+        "duration": null,
+        "status": "explicit_period",
+        "note": null,
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "heresy_overview",
+          "locator": "Обзор истории человечества, блок M1–M15.",
+          "supports": [
+            "fact",
+            "date"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "explicit_period",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "heresy_overview"
+      ]
+    },
+    {
+      "id": "dark-age-technology",
+      "kind": "period",
+      "order": 70,
+      "title": {
+        "ru": "Тёмная эра технологий",
+        "en": "Dark Age of Technology"
+      },
+      "description": {
+        "ru": "Человечество расселяется по галактике и достигает технологического могущества, которое позднее утратит."
+      },
+      "era": "humanity",
+      "date": {
+        "type": "period",
+        "label": "Приблизительно M15–M25",
+        "precision": "millennium",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": {
+          "fromMillennium": 15,
+          "toMillennium": 25,
+          "part": null,
+          "meaning": "approximate_extent"
+        },
+        "relative": null,
+        "duration": null,
+        "status": "explicit_period",
+        "note": null,
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "heresy_overview",
+          "locator": "Обзор истории человечества, блок M15–M25.",
+          "supports": [
+            "fact",
+            "date"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "explicit_period",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "heresy_overview"
+      ]
+    },
+    {
+      "id": "age-of-strife",
+      "kind": "period",
+      "order": 80,
+      "title": {
+        "ru": "Эра Раздора",
+        "en": "Age of Strife"
+      },
+      "description": {
+        "ru": "Психические катастрофы, восстания машин и распад связей разрушают человеческую межзвёздную цивилизацию."
+      },
+      "era": "humanity",
+      "date": {
+        "type": "disputed",
+        "label": "Эра Раздора; точные границы требуют сверки",
+        "precision": "millennia",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": null,
+        "duration": null,
+        "status": "unresolved_source_ambiguity",
+        "note": "Диапазон обзорной статьи пересекается с предыдущей эпохой. Без дополнительного первоисточника не заменяем M15 на M25 и не задаём числовые границы.",
+        "claims": [
+          {
+            "sourceId": "heresy_overview",
+            "label": "M15–M30",
+            "status": "reported_not_adopted"
+          }
+        ]
+      },
+      "references": [
+        {
+          "sourceId": "heresy_overview",
+          "locator": "Обзор истории человечества, блок об Эре Раздора.",
+          "supports": [
+            "fact",
+            "date_claim"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "unresolved_source_ambiguity",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "heresy_overview"
+      ]
+    },
+    {
+      "id": "unification-wars",
+      "kind": "campaign",
+      "order": 90,
+      "title": {
+        "ru": "Объединительные войны Терры",
+        "en": "Unification Wars"
+      },
+      "description": {
+        "ru": "Император с Громовыми Воинами объединяет разрозненные государства Терры."
+      },
+      "era": "humanity",
+      "date": {
+        "type": "period",
+        "label": "M30; конец Эры Раздора",
+        "precision": "millennium",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": {
+          "fromMillennium": 30,
+          "toMillennium": 30,
+          "part": null,
+          "meaning": "occurrence_window"
+        },
+        "relative": null,
+        "duration": null,
+        "status": "explicit_period",
+        "note": "Многовековая война; точные начало и конец в проверенном обзоре не приведены.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "heresy_overview",
+          "locator": "Последний абзац об Эре Раздора, перед Великим крестовым походом.",
+          "supports": [
+            "fact",
+            "date"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "explicit_period",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "heresy_overview"
+      ]
+    },
+    {
+      "id": "fall-of-aeldari",
+      "kind": "event",
+      "order": 100,
+      "title": {
+        "ru": "Падение эльдар и рождение Слаанеш",
+        "en": "Fall of the Aeldari / Birth of Slaanesh"
+      },
+      "description": {
+        "ru": "Крайности и упадок империи эльдар вызывают рождение бога Хаоса Слаанеш и возникновение Ока Ужаса."
+      },
+      "era": "humanity",
+      "date": {
+        "type": "relative",
+        "label": "Немногим более 10 тысяч лет до современной эпохи",
+        "precision": "relative_approximate",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": null,
+          "anchorContext": "setting_present",
+          "relation": "before",
+          "offsetYears": 10000,
+          "approximate": true
+        },
+        "duration": null,
+        "status": "explicit_relative",
+        "note": "Сохранена приблизительная формулировка источника. Точный год и прежняя подпись «конец M30» не подтверждены этими статьями.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "aeldari",
+          "locator": "Вступление: давность Падения; Aeldari Explained: рождение Слаанеш.",
+          "supports": [
+            "fact",
+            "date"
+          ]
+        },
+        {
+          "sourceId": "exodites",
+          "locator": "The Fall of the Aeldari: возникновение Ока Ужаса.",
+          "supports": [
+            "fact"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "explicit_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "aeldari",
+        "exodites"
+      ]
+    },
+    {
+      "id": "great-crusade",
+      "kind": "campaign",
+      "order": 110,
+      "title": {
+        "ru": "Великий крестовый поход",
+        "en": "Great Crusade"
+      },
+      "description": {
+        "ru": "Император и легионы космодесанта начинают объединять разрозненные человеческие миры, расширяя новый Империум по галактике."
+      },
+      "era": "m30_m31",
+      "date": {
+        "type": "period",
+        "label": "M30 — начало M31",
+        "precision": "millennium",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": {
+          "fromMillennium": 30,
+          "toMillennium": 31,
+          "part": null,
+          "meaning": "approximate_extent"
+        },
+        "relative": null,
+        "duration": null,
+        "status": "explicit_period",
+        "note": "Период указан обзорно; точные границы не присваиваются.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "crusades",
+          "locator": "The Great Crusade.",
+          "supports": [
+            "fact"
+          ]
+        },
+        {
+          "sourceId": "epoch_koronus",
+          "locator": "PDF, страница 3. Вводные хронологические вехи: Великий крестовый поход.",
+          "supports": [
+            "date"
+          ],
+          "pdfPage": 3
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "explicit_period",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "crusades",
+        "epoch_koronus"
+      ]
+    },
+    {
+      "id": "horus-named-warmaster",
+      "kind": "event",
+      "order": 120,
+      "title": {
+        "ru": "Хорус становится Воителем",
+        "en": "Horus Named Warmaster"
+      },
+      "description": {
+        "ru": "Император передаёт Хорусу руководство Великим крестовым походом, а сам возвращается на Терру для работы над собственными планами."
+      },
+      "era": "m30_m31",
+      "date": {
+        "type": "relative",
+        "label": "После победы на Улланоре, во время Великого крестового похода",
+        "precision": "relative",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": "great-crusade",
+          "anchorContext": null,
+          "relation": "during",
+          "offsetYears": null,
+          "approximate": false
+        },
+        "duration": null,
+        "status": "qualitative_relative",
+        "note": null,
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "crusades",
+          "locator": "The Great Crusade: Улланор и назначение Воителя.",
+          "supports": [
+            "fact",
+            "sequence"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "qualitative_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "crusades"
+      ]
+    },
+    {
+      "id": "horus-heresy",
+      "kind": "period",
+      "order": 130,
+      "title": {
+        "ru": "Ересь Хоруса",
+        "en": "Horus Heresy"
+      },
+      "description": {
+        "ru": "Мятеж Хоруса и союзных ему легионов превращается в гражданскую войну, завершающуюся катастрофой на Терре."
+      },
+      "era": "m31",
+      "date": {
+        "type": "interval",
+        "label": "Начало M31; завершение — середина 014.M31",
+        "precision": "partial_interval",
+        "point": null,
+        "start": null,
+        "end": {
+          "millennium": 31,
+          "yearWithinMillennium": 14,
+          "partOfYear": "middle",
+          "coordinate": 30014
+        },
+        "period": null,
+        "relative": null,
+        "duration": null,
+        "status": "end_verified_start_unresolved",
+        "note": "Начало открытой войны не вычисляется вычитанием семи лет. Обзор 2026 года и более ранние датированные выдержки не дают единой однозначной начальной границы.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "heresy_overview",
+          "locator": "What was the Horus Heresy?: мятеж Хоруса.",
+          "supports": [
+            "fact"
+          ]
+        },
+        {
+          "sourceId": "epoch_koronus",
+          "locator": "PDF, страница 3. Вводные хронологические вехи: Ересь Хоруса в начале M31.",
+          "supports": [
+            "date"
+          ],
+          "pdfPage": 3
+        },
+        {
+          "sourceId": "scouring",
+          "locator": "Timeline of The Scouring: завершение Осады Терры.",
+          "supports": [
+            "date"
+          ]
+        },
+        {
+          "sourceId": "conquest_hour_extract",
+          "locator": "PDF, страница 1. Начало The Hour of the Warmaster: положение Империума в 006.M31.",
+          "supports": [
+            "date_claim"
+          ],
+          "pdfPage": 1
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "end_verified_start_unresolved",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "heresy_overview",
+        "epoch_koronus",
+        "scouring",
+        "conquest_hour_extract"
+      ]
+    },
+    {
+      "id": "burning-prospero",
+      "kind": "event",
+      "order": 140,
+      "title": {
+        "ru": "Сожжение Просперо",
+        "en": "Burning of Prospero"
+      },
+      "description": {
+        "ru": "Карательное войско во главе с Космическими Волками разоряет Просперо; уцелевшие Тысяча Сынов уходят в варп."
+      },
+      "era": "m31",
+      "date": {
+        "type": "point",
+        "label": "004.M31",
+        "precision": "year",
+        "point": {
+          "millennium": 31,
+          "yearWithinMillennium": 4,
+          "partOfYear": null,
+          "coordinate": 30004
+        },
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": null,
+        "duration": null,
+        "status": "explicit_year",
+        "note": "Дата из официальной выдержки Inferno. Просперо предшествует открытой войне на Истваане.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "prospero_inferno_extract",
+          "locator": "PDF, страница 7. Подпись Legionary Hruga: Prosperine Censure Host, 004.M31.",
+          "supports": [
+            "fact",
+            "date"
+          ],
+          "pdfPage": 7
+        },
+        {
+          "sourceId": "prospero_inferno_extract",
+          "locator": "PDF, страница 6. Роль легиона в Ереси: Просперо предшествует открытой гражданской войне.",
+          "supports": [
+            "sequence"
+          ],
+          "pdfPage": 6
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "explicit_year",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "prospero_inferno_extract"
+      ]
+    },
+    {
+      "id": "istvaan-iii",
+      "kind": "event",
+      "order": 150,
+      "title": {
+        "ru": "Резня на Истваане III",
+        "en": "Isstvan III Atrocity"
+      },
+      "description": {
+        "ru": "Мятежные легионы уничтожают значительную часть собственных воинов, оставшихся верными Императору, чтобы очистить свои ряды от лоялистов."
+      },
+      "era": "m31",
+      "date": {
+        "type": "relative",
+        "label": "Ранний этап открытой Ереси; до Истваана V",
+        "precision": "relative",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": "istvaan-v",
+          "anchorContext": null,
+          "relation": "before",
+          "offsetYears": null,
+          "approximate": false
+        },
+        "duration": null,
+        "status": "qualitative_relative",
+        "note": "Точный год в принятом основном описании не указан.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "dropsite_history",
+          "locator": "Вступление: уничтожение лоялистов на Истваане III и предупреждение Гарро.",
+          "supports": [
+            "fact",
+            "sequence"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "qualitative_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "dropsite_history"
+      ]
+    },
+    {
+      "id": "istvaan-v",
+      "kind": "event",
+      "order": 160,
+      "title": {
+        "ru": "Резня в Зоне Высадки на Истваане V",
+        "en": "Dropsite Massacre / Isstvan V"
+      },
+      "description": {
+        "ru": "Легионы, отправленные остановить восстание, попадают в масштабную ловушку: часть подкреплений оказывается на стороне Хоруса."
+      },
+      "era": "m31",
+      "date": {
+        "type": "relative",
+        "label": "После Истваана III; ранний этап открытой Ереси",
+        "precision": "relative",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": "istvaan-iii",
+          "anchorContext": null,
+          "relation": "after",
+          "offsetYears": null,
+          "approximate": false
+        },
+        "duration": null,
+        "status": "qualitative_relative",
+        "note": "В Conquest сообщения о резне достигают Короновых Глубин к концу 006.M31; дата получения известий не превращена в дату самой битвы.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "dropsite_history",
+          "locator": "Вступление и этапы резни в Зоне Высадки.",
+          "supports": [
+            "fact",
+            "sequence"
+          ]
+        },
+        {
+          "sourceId": "conquest_hour_extract",
+          "locator": "PDF, страница 4. Сообщения о поражении на Истваане V в конце 006.M31.",
+          "supports": [
+            "date_constraint"
+          ],
+          "pdfPage": 4
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "qualitative_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "dropsite_history",
+        "conquest_hour_extract"
+      ]
+    },
+    {
+      "id": "betrayal-calth",
+      "kind": "event",
+      "order": 170,
+      "title": {
+        "ru": "Предательство на Калте",
+        "en": "Battle of Calth / Betrayal at Calth"
+      },
+      "description": {
+        "ru": "Несущие Слово нападают на силы Ультрамаринов в системе Калта, открывая масштабную кампанию против владений Ультрамара."
+      },
+      "era": "m31",
+      "date": {
+        "type": "point",
+        "label": "007.M31",
+        "precision": "year",
+        "point": {
+          "millennium": 31,
+          "yearWithinMillennium": 7,
+          "partOfYear": null,
+          "coordinate": 30007
+        },
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": null,
+        "duration": null,
+        "status": "explicit_year",
+        "note": "Это датировка начального предательства. Подземная война на Калте продолжалась до 017.M31 и не приравнивается к одногодичной битве.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "heresy_battles",
+          "locator": "The Word Bearers: предательство на Калте.",
+          "supports": [
+            "fact"
+          ]
+        },
+        {
+          "sourceId": "conquest_hour_extract",
+          "locator": "PDF, страница 4. The Talon Closes around Manachea: Калт и последующий Гибельный Шторм.",
+          "supports": [
+            "date"
+          ],
+          "pdfPage": 4
+        },
+        {
+          "sourceId": "scouring",
+          "locator": "Timeline of The Scouring: окончание подземной войны в начале 017.M31.",
+          "supports": [
+            "context"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "explicit_year",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "heresy_battles",
+        "conquest_hour_extract",
+        "scouring"
+      ]
+    },
+    {
+      "id": "siege-of-terra",
+      "kind": "campaign",
+      "order": 180,
+      "title": {
+        "ru": "Осада Терры",
+        "en": "Siege of Terra"
+      },
+      "description": {
+        "ru": "Силы предателей достигают Солнечной системы и штурмуют Императорский дворец, пытаясь уничтожить центр Империума."
+      },
+      "era": "m31",
+      "date": {
+        "type": "interval",
+        "label": "Завершилась в середине 014.M31",
+        "precision": "partial_interval",
+        "point": null,
+        "start": null,
+        "end": {
+          "millennium": 31,
+          "yearWithinMillennium": 14,
+          "partOfYear": "middle",
+          "coordinate": 30014
+        },
+        "period": null,
+        "relative": null,
+        "duration": null,
+        "status": "end_verified_start_unresolved",
+        "note": null,
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "siege_final",
+          "locator": "The Horus Heresy: нападение на Терру.",
+          "supports": [
+            "fact"
+          ]
+        },
+        {
+          "sourceId": "scouring",
+          "locator": "Timeline of The Scouring: середина 014.M31.",
+          "supports": [
+            "date"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "end_verified_start_unresolved",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "siege_final",
+        "scouring"
+      ]
+    },
+    {
+      "id": "emperor-golden-throne",
+      "kind": "event",
+      "order": 190,
+      "title": {
+        "ru": "Гибель Хоруса и Золотой Трон",
+        "en": "Horus Defeated / Emperor Enthroned"
+      },
+      "description": {
+        "ru": "Император побеждает Хоруса, но получает смертельные раны; Сангуиний погибает, а Императора помещают на Золотой Трон."
+      },
+      "era": "m31",
+      "date": {
+        "type": "point",
+        "label": "014.M31, финал Осады Терры",
+        "precision": "year",
+        "point": {
+          "millennium": 31,
+          "yearWithinMillennium": 14,
+          "partOfYear": null,
+          "coordinate": 30014
+        },
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": null,
+        "duration": null,
+        "status": "year_from_dated_context",
+        "note": "Год связан с концом осады; отдельный день помещения на Трон не устанавливается.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "siege_final",
+          "locator": "The Horus Heresy: гибель Сангуиния, поражение Хоруса и ранение Императора.",
+          "supports": [
+            "fact"
+          ]
+        },
+        {
+          "sourceId": "scouring",
+          "locator": "Timeline of The Scouring: окончание осады.",
+          "supports": [
+            "date_context"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "year_from_dated_context",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "siege_final",
+        "scouring"
+      ]
+    },
+    {
+      "id": "the-scouring",
+      "kind": "period",
+      "order": 200,
+      "title": {
+        "ru": "Очищение",
+        "en": "The Scouring"
+      },
+      "description": {
+        "ru": "Империум переходит в наступление, преследуя разбитые армии предателей и постепенно оттесняя их к Оку Ужаса."
+      },
+      "era": "m31",
+      "date": {
+        "type": "interval",
+        "label": "После Осады Терры в 014.M31; около семи лет",
+        "precision": "partial_interval",
+        "point": null,
+        "start": {
+          "millennium": 31,
+          "yearWithinMillennium": 14,
+          "partOfYear": "middle",
+          "coordinate": 30014
+        },
+        "end": null,
+        "period": null,
+        "relative": null,
+        "duration": {
+          "years": 7,
+          "precision": "rounded"
+        },
+        "status": "start_verified_end_not_fixed",
+        "note": "Широкая послевоенная эпоха. Приказ Дорна о наступлении датирован началом 016.M31; это не дата начала всей эпохи.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "scouring",
+          "locator": "Вступление о семилетней эпохе и шкала 014–016.M31.",
+          "supports": [
+            "fact",
+            "date"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "start_verified_end_not_fixed",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "scouring"
+      ]
+    },
+    {
+      "id": "battle-of-luna",
+      "kind": "event",
+      "order": 210,
+      "title": {
+        "ru": "Битва за Луну в эпоху Очищения",
+        "en": "Battle of Luna"
+      },
+      "description": {
+        "ru": "Лоялисты сражаются за Луну после завершения Осады Терры."
+      },
+      "era": "m31",
+      "date": {
+        "type": "point",
+        "label": "Конец 014.M31",
+        "precision": "year_part",
+        "point": {
+          "millennium": 31,
+          "yearWithinMillennium": 14,
+          "partOfYear": "late",
+          "coordinate": 30014
+        },
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": null,
+        "duration": null,
+        "status": "explicit_year",
+        "note": null,
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "scouring",
+          "locator": "Timeline of The Scouring: конец 014.M31.",
+          "supports": [
+            "fact",
+            "date"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "explicit_year",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "scouring"
+      ]
+    },
+    {
+      "id": "liberation-of-mars",
+      "kind": "campaign",
+      "order": 220,
+      "title": {
+        "ru": "Освобождение Марса",
+        "en": "Liberation of Mars"
+      },
+      "description": {
+        "ru": "После Ереси лоялисты освобождают Марс от сил предателей."
+      },
+      "era": "m31",
+      "date": {
+        "type": "point",
+        "label": "Начало — середина 015.M31",
+        "precision": "year_part",
+        "point": {
+          "millennium": 31,
+          "yearWithinMillennium": 15,
+          "partOfYear": "early_to_middle",
+          "coordinate": 30015
+        },
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": null,
+        "duration": null,
+        "status": "explicit_year",
+        "note": null,
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "scouring",
+          "locator": "Timeline of The Scouring: начало — середина 015.M31.",
+          "supports": [
+            "fact",
+            "date"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "explicit_year",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "scouring"
+      ]
+    },
+    {
+      "id": "iron-cage",
+      "kind": "event",
+      "order": 230,
+      "title": {
+        "ru": "Железная Клетка",
+        "en": "The Iron Cage"
+      },
+      "description": {
+        "ru": "Железная Клетка становится одним из крупных столкновений эпохи Очищения."
+      },
+      "era": "m31",
+      "date": {
+        "type": "point",
+        "label": "Середина 019.M31",
+        "precision": "year_part",
+        "point": {
+          "millennium": 31,
+          "yearWithinMillennium": 19,
+          "partOfYear": "middle",
+          "coordinate": 30019
+        },
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": null,
+        "duration": null,
+        "status": "explicit_year",
+        "note": null,
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "scouring",
+          "locator": "Timeline of The Scouring: середина 019.M31.",
+          "supports": [
+            "fact",
+            "date"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "explicit_year",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "scouring"
+      ]
+    },
+    {
+      "id": "second-founding",
+      "kind": "event",
+      "order": 240,
+      "title": {
+        "ru": "Второе Основание орденов космодесанта",
+        "en": "Second Founding"
+      },
+      "description": {
+        "ru": "После Ереси единые легионы лоялистов разделяют на меньшие ордены; реформы определяют устройство космодесанта на тысячелетия вперёд."
+      },
+      "era": "imperium",
+      "date": {
+        "type": "relative",
+        "label": "После Ереси Хоруса; M31",
+        "precision": "relative",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": "horus-heresy",
+          "anchorContext": null,
+          "relation": "after",
+          "offsetYears": null,
+          "approximate": false
+        },
+        "duration": null,
+        "status": "qualitative_relative",
+        "note": "Точный год реформы не подтверждён прочитанной статьёй; положение относительно Железной Клетки не объявляется точной датировкой.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "crusades",
+          "locator": "The Black Templars: разделение Имперских Кулаков после введения Кодекса Астартес.",
+          "supports": [
+            "fact",
+            "sequence"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "qualitative_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "crusades"
+      ]
+    },
+    {
+      "id": "age-of-apostasy",
+      "kind": "period",
+      "order": 250,
+      "title": {
+        "ru": "Эпоха Отступничества",
+        "en": "Age of Apostasy"
+      },
+      "description": {
+        "ru": "Правление Гога Вандира и его кровавый режим вызывают масштабные потрясения и гражданские конфликты внутри Империума."
+      },
+      "era": "imperium",
+      "date": {
+        "type": "period",
+        "label": "M36; точные границы не закреплены в этом наборе",
+        "precision": "millennium",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": {
+          "fromMillennium": 36,
+          "toMillennium": 36,
+          "part": null,
+          "meaning": "occurrence_window"
+        },
+        "relative": null,
+        "duration": null,
+        "status": "explicit_period",
+        "note": "Основная запись сохраняет точность до тысячелетия. Интервал из старого Rogue Trader приведён отдельно как версия источника.",
+        "claims": [
+          {
+            "sourceId": "epoch_koronus",
+            "label": "100–600.M36",
+            "status": "source_specific_range_not_adopted"
+          }
+        ]
+      },
+      "references": [
+        {
+          "sourceId": "siege_final",
+          "locator": "The Age of Apostasy: правление Вандира.",
+          "supports": [
+            "fact"
+          ]
+        },
+        {
+          "sourceId": "sororitas_penitence",
+          "locator": "Абзац о первоначальных четырёх орденах после Эпохи Отступничества.",
+          "supports": [
+            "date_context"
+          ]
+        },
+        {
+          "sourceId": "epoch_koronus",
+          "locator": "PDF, страница 3. Вводные хронологические вехи: Эпоха Отступничества.",
+          "supports": [
+            "date_claim"
+          ],
+          "pdfPage": 3
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "explicit_period",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "siege_final",
+        "sororitas_penitence",
+        "epoch_koronus"
+      ]
+    },
+    {
+      "id": "sororitas-founding",
+      "kind": "event",
+      "order": 260,
+      "title": {
+        "ru": "Становление Адепта Сороритас",
+        "en": "Adepta Sororitas Established"
+      },
+      "description": {
+        "ru": "После свержения Вандира верные Императору воительницы становятся основой Адепта Сороритас — военной силы имперской церкви."
+      },
+      "era": "imperium",
+      "date": {
+        "type": "period",
+        "label": "M36; после свержения Вандира",
+        "precision": "millennium",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": {
+          "fromMillennium": 36,
+          "toMillennium": 36,
+          "part": null,
+          "meaning": "occurrence_window"
+        },
+        "relative": null,
+        "duration": null,
+        "status": "explicit_period",
+        "note": "Речь о становлении организации и первых орденов, а не об одновременном основании всех шести крупных орденов.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "sororitas",
+          "locator": "Adepta Sororitas Explained: преобразование сестринства после Вандира.",
+          "supports": [
+            "fact",
+            "sequence"
+          ]
+        },
+        {
+          "sourceId": "sororitas_penitence",
+          "locator": "Абзац об основании первых четырёх орденов в M36.",
+          "supports": [
+            "date"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "explicit_period",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "sororitas",
+        "sororitas_penitence"
+      ]
+    },
+    {
+      "id": "macharian-crusade",
+      "kind": "campaign",
+      "order": 270,
+      "title": {
+        "ru": "Махарианский крестовый поход",
+        "en": "Macharian Crusade"
+      },
+      "description": {
+        "ru": "Лорд Солар Махарий проводит один из самых успешных походов Империума, за семь лет подчинив почти тысячу миров."
+      },
+      "era": "imperium",
+      "date": {
+        "type": "disputed",
+        "label": "Поздняя история Империума; абсолютная датировка спорна",
+        "precision": "unknown",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": null,
+        "duration": {
+          "years": 7,
+          "precision": "rounded"
+        },
+        "status": "conflicting_sources",
+        "note": "Длительность подтверждена, но доступные хронологические ориентиры не согласованы. Никакой точный год не выбран автоматически.",
+        "claims": [
+          {
+            "sourceId": "epoch_koronus",
+            "label": "995.M40 — Macharian Conquests",
+            "status": "reported_not_adopted"
+          },
+          {
+            "sourceId": "macharian_bl_listing",
+            "label": "Начало M41 в аннотации издателя",
+            "status": "indexed_only_direct_access_blocked"
+          }
+        ]
+      },
+      "references": [
+        {
+          "sourceId": "crusades",
+          "locator": "The Macharian Crusade: семилетний поход.",
+          "supports": [
+            "fact",
+            "duration"
+          ]
+        },
+        {
+          "sourceId": "epoch_koronus",
+          "locator": "PDF, страница 4. Хронологическая веха о завоеваниях Махария.",
+          "supports": [
+            "date_claim"
+          ],
+          "pdfPage": 4
+        },
+        {
+          "sourceId": "macharian_bl_listing",
+          "locator": "THE STORY в индексированной аннотации.",
+          "supports": [
+            "date_claim"
+          ],
+          "note": "Прямое открытие заблокировано; не используется как основание точной даты."
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "conflicting_sources",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "crusades",
+        "epoch_koronus",
+        "macharian_bl_listing"
+      ]
+    },
+    {
+      "id": "first-armageddon",
+      "kind": "campaign",
+      "order": 280,
+      "title": {
+        "ru": "Первая война за Армагеддон",
+        "en": "First War for Armageddon"
+      },
+      "description": {
+        "ru": "Серые Рыцари противостоят Ангрону во время крупного вторжения сил Хаоса на Армагеддон."
+      },
+      "era": "m41",
+      "date": {
+        "type": "point",
+        "label": "444.M41",
+        "precision": "year",
+        "point": {
+          "millennium": 41,
+          "yearWithinMillennium": 444,
+          "partOfYear": null,
+          "coordinate": 40444
+        },
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": null,
+        "duration": null,
+        "status": "explicit_year",
+        "note": null,
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "armageddon_first",
+          "locator": "Black Library: The Emperor’s Gift и война против Ангрона.",
+          "supports": [
+            "fact"
+          ]
+        },
+        {
+          "sourceId": "epoch_koronus",
+          "locator": "PDF, страница 7. Хронологическая веха Первой войны за Армагеддон.",
+          "supports": [
+            "date"
+          ],
+          "pdfPage": 7
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "explicit_year",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "armageddon_first",
+        "epoch_koronus"
+      ]
+    },
+    {
+      "id": "ymgarl",
+      "kind": "event",
+      "order": 290,
+      "title": {
+        "ru": "Ранний контакт с генокрадами на Имгарле",
+        "en": "Ymgarl Genestealer Encounter"
+      },
+      "description": {
+        "ru": "Имперские корабли сталкиваются с генокрадами на лунах Имгарла — задолго до первых полномасштабных нашествий флотов-ульев."
+      },
+      "era": "m41",
+      "date": {
+        "type": "point",
+        "label": "500.M41",
+        "precision": "year",
+        "point": {
+          "millennium": 41,
+          "yearWithinMillennium": 500,
+          "partOfYear": null,
+          "coordinate": 40500
+        },
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": null,
+        "duration": null,
+        "status": "explicit_year",
+        "note": null,
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "tyrannic",
+          "locator": "Раздел об Имгарле, заголовок с датой.",
+          "supports": [
+            "fact",
+            "date"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "explicit_year",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "tyrannic"
+      ]
+    },
+    {
+      "id": "damocles-crusade",
+      "kind": "campaign",
+      "order": 300,
+      "title": {
+        "ru": "Дамоклов крестовый поход",
+        "en": "Damocles Crusade"
+      },
+      "description": {
+        "ru": "Империум вступает в крупное военное столкновение с растущей державой Тау на восточных окраинах галактики."
+      },
+      "era": "m41",
+      "date": {
+        "type": "point",
+        "label": "742.M41; год, указанный для похода",
+        "precision": "year",
+        "point": {
+          "millennium": 41,
+          "yearWithinMillennium": 742,
+          "partOfYear": null,
+          "coordinate": 40742
+        },
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": null,
+        "duration": null,
+        "status": "explicit_year",
+        "note": "Шкала Rogue Trader даёт год похода, но не его полную длительность. Конечный год не назначен.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "tau",
+          "locator": "Fiction: Farsight: Crisis of Faith и Дамоклов поход.",
+          "supports": [
+            "fact"
+          ]
+        },
+        {
+          "sourceId": "epoch_koronus",
+          "locator": "PDF, страница 9. Хронологическая веха Дамоклова похода.",
+          "supports": [
+            "date"
+          ],
+          "pdfPage": 9
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "explicit_year",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "tau",
+        "epoch_koronus"
+      ]
+    },
+    {
+      "id": "first-tyrannic-war",
+      "kind": "campaign",
+      "order": 310,
+      "title": {
+        "ru": "Первая тираническая война",
+        "en": "First Tyrannic War"
+      },
+      "description": {
+        "ru": "Флот-улей Бегемот вторгается в Империум; Ультрамарины останавливают его у Макрагга, понеся огромные потери."
+      },
+      "era": "m41",
+      "date": {
+        "type": "point",
+        "label": "745.M41",
+        "precision": "year",
+        "point": {
+          "millennium": 41,
+          "yearWithinMillennium": 745,
+          "partOfYear": null,
+          "coordinate": 40745
+        },
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": null,
+        "duration": null,
+        "status": "explicit_year",
+        "note": null,
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "tyrannic",
+          "locator": "Раздел о Первой тиранической войне, заголовок и итог битвы за Макрагг.",
+          "supports": [
+            "fact",
+            "date"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "explicit_year",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "tyrannic"
+      ]
+    },
+    {
+      "id": "second-armageddon",
+      "kind": "campaign",
+      "order": 320,
+      "title": {
+        "ru": "Вторая война за Армагеддон",
+        "en": "Second War for Armageddon"
+      },
+      "description": {
+        "ru": "Газгкулл Трака атакует Армагеддон, но сталкивается с упорной обороной Империума и комиссара Яррика."
+      },
+      "era": "m41",
+      "date": {
+        "type": "relative",
+        "label": "До Третьей войны за Армагеддон; точный год требует подтверждения",
+        "precision": "relative",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": "third-armageddon",
+          "anchorContext": null,
+          "relation": "before",
+          "offsetYears": null,
+          "approximate": false
+        },
+        "duration": null,
+        "status": "qualitative_relative",
+        "note": "Прочитанная официальная статья подтверждает событие и последовательность, но не числовую дату.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "armageddon_wars",
+          "locator": "The Second War For Armageddon; переход к третьей войне.",
+          "supports": [
+            "fact",
+            "sequence"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "qualitative_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "armageddon_wars"
+      ]
+    },
+    {
+      "id": "second-tyrannic-war",
+      "kind": "campaign",
+      "order": 330,
+      "title": {
+        "ru": "Вторая тираническая война",
+        "en": "Second Tyrannic War"
+      },
+      "description": {
+        "ru": "Флот-улей Кракен атакует множество систем; среди тяжело пострадавших — мир-корабль Иянден."
+      },
+      "era": "m41",
+      "date": {
+        "type": "interval",
+        "label": "990–993.M41",
+        "precision": "year",
+        "point": null,
+        "start": {
+          "millennium": 41,
+          "yearWithinMillennium": 990,
+          "partOfYear": null,
+          "coordinate": 40990
+        },
+        "end": {
+          "millennium": 41,
+          "yearWithinMillennium": 993,
+          "partOfYear": null,
+          "coordinate": 40993
+        },
+        "period": null,
+        "relative": null,
+        "duration": null,
+        "status": "explicit_interval",
+        "note": null,
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "tyrannic",
+          "locator": "Раздел о Второй тиранической войне, заголовок с диапазоном.",
+          "supports": [
+            "fact",
+            "date"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "explicit_interval",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "tyrannic"
+      ]
+    },
+    {
+      "id": "third-tyrannic-war",
+      "kind": "campaign",
+      "order": 340,
+      "title": {
+        "ru": "Третья тираническая война",
+        "en": "Third Tyrannic War"
+      },
+      "description": {
+        "ru": "Вторжение флота-улья Левиафан приводит к длительной войне с Империумом, орками и другими силами галактики."
+      },
+      "era": "m41",
+      "date": {
+        "type": "interval",
+        "label": "С 997.M41; завершение не установлено",
+        "precision": "partial_interval",
+        "point": null,
+        "start": {
+          "millennium": 41,
+          "yearWithinMillennium": 997,
+          "partOfYear": null,
+          "coordinate": 40997
+        },
+        "end": null,
+        "period": null,
+        "relative": null,
+        "duration": null,
+        "status": "start_verified_end_not_fixed",
+        "note": "Источник 2023 года описывает продолжающийся конфликт; отсутствие конечной даты не является отдельной проверкой всех фронтов на 2026 год.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "tyrannic",
+          "locator": "Раздел о Третьей тиранической войне, заголовок и описание.",
+          "supports": [
+            "fact",
+            "date"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "start_verified_end_not_fixed",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "tyrannic"
+      ]
+    },
+    {
+      "id": "third-armageddon",
+      "kind": "campaign",
+      "order": 350,
+      "title": {
+        "ru": "Третья война за Армагеддон",
+        "en": "Third War for Armageddon"
+      },
+      "description": {
+        "ru": "Газгкулл возвращается с ещё более мощной ордой; ожесточённые бои с имперскими армиями заканчиваются затяжным противостоянием."
+      },
+      "era": "m41",
+      "date": {
+        "type": "relative",
+        "label": "После Второй войны за Армагеддон",
+        "precision": "relative",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": "second-armageddon",
+          "anchorContext": null,
+          "relation": "after",
+          "offsetYears": null,
+          "approximate": false
+        },
+        "duration": null,
+        "status": "qualitative_relative",
+        "note": "Точный год в прочитанной статье не дан. Положение среди поздних событий M41 остаётся редакционным.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "armageddon_wars",
+          "locator": "The Third War for Armageddon.",
+          "supports": [
+            "fact",
+            "sequence"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "qualitative_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "armageddon_wars"
+      ]
+    },
+    {
+      "id": "fall-of-cadia",
+      "kind": "event",
+      "order": 360,
+      "title": {
+        "ru": "Падение Кадии",
+        "en": "Fall of Cadia"
+      },
+      "description": {
+        "ru": "Тринадцатый Чёрный крестовый поход Абаддона приводит к разрушению крепостного мира Кадия и прорыву обороны Кадийских врат."
+      },
+      "era": "era-indomitus",
+      "date": {
+        "type": "period",
+        "label": "Последние годы M41",
+        "precision": "millennium",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": {
+          "fromMillennium": 41,
+          "toMillennium": 41,
+          "part": "late",
+          "meaning": "occurrence_window"
+        },
+        "relative": null,
+        "duration": null,
+        "status": "explicit_period",
+        "note": null,
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "cadia",
+          "locator": "Cadia, the story so far: последние годы M41 и Тринадцатый Чёрный крестовый поход.",
+          "supports": [
+            "fact",
+            "date"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "explicit_period",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "cadia"
+      ]
+    },
+    {
+      "id": "great-rift",
+      "kind": "event",
+      "order": 370,
+      "title": {
+        "ru": "Открытие Великого Разлома",
+        "en": "Opening of the Great Rift"
+      },
+      "description": {
+        "ru": "Открытие Цикатрикс Маледиктум раскалывает галактику; множество имперских миров оказывается отрезано от её остальной части."
+      },
+      "era": "era-indomitus",
+      "date": {
+        "type": "relative",
+        "label": "После Падения Кадии; начало Эры Индомитус",
+        "precision": "relative",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": "fall-of-cadia",
+          "anchorContext": null,
+          "relation": "after",
+          "offsetYears": null,
+          "approximate": false
+        },
+        "duration": null,
+        "status": "qualitative_relative",
+        "note": "Не назначаем универсальный год M42 на основании публикационной даты или редакционного порядка.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "cadia",
+          "locator": "Cadia, the story so far: разрушение пилонов и возникновение Разлома.",
+          "supports": [
+            "fact",
+            "sequence"
+          ]
+        },
+        {
+          "sourceId": "guilliman",
+          "locator": "The Great Crusade 2.0: последствия катастрофы.",
+          "supports": [
+            "fact"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "qualitative_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "cadia",
+        "guilliman"
+      ]
+    },
+    {
+      "id": "guilliman-return",
+      "kind": "event",
+      "order": 380,
+      "title": {
+        "ru": "Возвращение Робаута Жиллимана",
+        "en": "Return of Roboute Guilliman"
+      },
+      "description": {
+        "ru": "Белизарий Коул и Иврайна помогают вернуть к жизни примарха Ультрамаринов; Жиллиман принимает руководство обороной Империума."
+      },
+      "era": "era-indomitus",
+      "date": {
+        "type": "relative",
+        "label": "Кризис Gathering Storm; начало Эры Индомитус",
+        "precision": "relative",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": null,
+          "anchorContext": "gathering_storm",
+          "relation": "during",
+          "offsetYears": null,
+          "approximate": false
+        },
+        "duration": null,
+        "status": "qualitative_relative",
+        "note": "Не устанавливается точный год и единая последовательность для всех одновременных фронтов.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "guilliman",
+          "locator": "No Time to Rest: Коул, Иврайна и пробуждение примарха.",
+          "supports": [
+            "fact",
+            "date_context"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "qualitative_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "guilliman"
+      ]
+    },
+    {
+      "id": "indomitus-crusade",
+      "kind": "event",
+      "order": 390,
+      "title": {
+        "ru": "Начало Крестового похода Индомитус",
+        "en": "Indomitus Crusade Begins"
+      },
+      "description": {
+        "ru": "Жиллиман организует грандиозную военную кампанию, пытаясь вернуть утраченную связь между мирами и стабилизировать расколотый Империум."
+      },
+      "era": "era-indomitus",
+      "date": {
+        "type": "relative",
+        "label": "После открытия Великого Разлома и возвращения Жиллимана",
+        "precision": "relative",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": "great-rift",
+          "anchorContext": null,
+          "relation": "after",
+          "offsetYears": null,
+          "approximate": false
+        },
+        "duration": null,
+        "status": "qualitative_relative",
+        "note": null,
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "guilliman",
+          "locator": "The Great Crusade 2.0: начало похода.",
+          "supports": [
+            "fact",
+            "sequence"
+          ]
+        },
+        {
+          "sourceId": "silentking",
+          "locator": "Вступление: начало Dawn of Fire.",
+          "supports": [
+            "context"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "qualitative_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "guilliman",
+        "silentking"
+      ]
+    },
+    {
+      "id": "pariah-nexus",
+      "kind": "period",
+      "order": 400,
+      "title": {
+        "ru": "Кризис в Нексусе Парий",
+        "en": "Pariah Nexus Crisis"
+      },
+      "description": {
+        "ru": "Некронские планы в Нексусе Парий создают тяжёлую угрозу для войск Империума и связаны с возвращением Безмолвного Короля."
+      },
+      "era": "era-indomitus",
+      "date": {
+        "type": "relative",
+        "label": "Эра Индомитус; кризис развивается во время похода",
+        "precision": "relative",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": "indomitus-crusade",
+          "anchorContext": null,
+          "relation": "after_or_concurrent",
+          "offsetYears": null,
+          "approximate": false
+        },
+        "duration": null,
+        "status": "qualitative_relative",
+        "note": "Не утверждается, что весь кризис начался после Чумных войн. Разные эпизоды могут пересекаться.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "silentking",
+          "locator": "Вступление: растущая угроза Нексуса Парий к финалу Dawn of Fire.",
+          "supports": [
+            "fact",
+            "date_context"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "qualitative_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "silentking"
+      ]
+    },
+    {
+      "id": "plague-wars",
+      "kind": "campaign",
+      "order": 410,
+      "title": {
+        "ru": "Чумные войны Ультрамара",
+        "en": "Plague Wars"
+      },
+      "description": {
+        "ru": "Силы Нургла и Мортариона вторгаются в Ультрамар, вынуждая Жиллимана защищать его миры в начале Эры Индомитус."
+      },
+      "era": "era-indomitus",
+      "date": {
+        "type": "relative",
+        "label": "Около 12 лет после открытия Великого Разлома",
+        "precision": "relative_approximate",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": "great-rift",
+          "anchorContext": null,
+          "relation": "after",
+          "offsetYears": 12,
+          "approximate": true
+        },
+        "duration": null,
+        "status": "explicit_relative",
+        "note": "Ориентир для пересмотренной трилогии Dark Imperium, не точная дата начала всех боёв. Прежний ориентир около 120 лет заменён автором.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "plague",
+          "locator": "Ответ Гая Хейли на вопрос о пересмотре хронологии; описание вторжения в Ультрамар.",
+          "supports": [
+            "fact",
+            "date"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "explicit_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "plague"
+      ]
+    },
+    {
+      "id": "lion-return",
+      "kind": "event",
+      "order": 420,
+      "title": {
+        "ru": "Возвращение Льва Эль’Джонсона",
+        "en": "Return of Lion El’Jonson"
+      },
+      "description": {
+        "ru": "Примарх Тёмных Ангелов возвращается в изменившуюся галактику и вновь вступает в борьбу за судьбу Империума."
+      },
+      "era": "era-indomitus",
+      "date": {
+        "type": "relative",
+        "label": "Эра Индомитус; сюжет Arks of Omen",
+        "precision": "relative",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": null,
+          "anchorContext": "era_indomitus",
+          "relation": "during",
+          "offsetYears": null,
+          "approximate": false
+        },
+        "duration": null,
+        "status": "qualitative_relative",
+        "note": null,
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "lion",
+          "locator": "Вступление: возвращение Льва, Arks of Omen и Son of the Forest.",
+          "supports": [
+            "fact",
+            "date_context"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "qualitative_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "lion"
+      ]
+    },
+    {
+      "id": "fourth-tyrannic-war",
+      "kind": "campaign",
+      "order": 430,
+      "title": {
+        "ru": "Четвёртая тираническая война",
+        "en": "Fourth Tyrannic War"
+      },
+      "description": {
+        "ru": "Левиафан атакует Империум с нового направления, развязывая очередную крупную войну против человечества."
+      },
+      "era": "era-indomitus",
+      "date": {
+        "type": "relative",
+        "label": "Современная эпоха; новая волна Левиафана",
+        "precision": "relative",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": null,
+          "anchorContext": "era_indomitus",
+          "relation": "during",
+          "offsetYears": null,
+          "approximate": false
+        },
+        "duration": null,
+        "status": "qualitative_relative",
+        "note": null,
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "tyrannic",
+          "locator": "Финальный раздел о новой тиранической войне.",
+          "supports": [
+            "fact"
+          ]
+        },
+        {
+          "sourceId": "fourth",
+          "locator": "Tyranids Explained: новое наступление с западной окраины.",
+          "supports": [
+            "fact",
+            "date_context"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "qualitative_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "tyrannic",
+        "fourth"
+      ]
+    },
+    {
+      "id": "ultramarian-reclamation",
+      "kind": "campaign",
+      "order": 440,
+      "title": {
+        "ru": "Начало кампании за пятьсот миров Ультрамара",
+        "en": "The Ultramarian Reclamation / 500 Worlds: Titus"
+      },
+      "description": {
+        "ru": "По поручению Жиллимана капитан Тит ведёт кампанию по возвращению пятисот миров Ультрамара, сталкиваясь с новой угрозой некронов."
+      },
+      "era": "era-indomitus",
+      "date": {
+        "type": "relative",
+        "label": "Эра Индомитус; кампания 500 Worlds: Titus",
+        "precision": "relative",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": null,
+          "anchorContext": "era_indomitus",
+          "relation": "during",
+          "offsetYears": null,
+          "approximate": false
+        },
+        "duration": null,
+        "status": "qualitative_relative",
+        "note": "Публикация 2026 года не задаёт имперский год. Название обозначает начало кампании, а не завершённое возвращение всех миров.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "fivehundred",
+          "locator": "500 Worlds: Titus – The Battle for Unity Begins.",
+          "supports": [
+            "fact",
+            "date_context"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "qualitative_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "fivehundred"
+      ]
+    },
+    {
+      "id": "ghazghkull-armageddon-return",
+      "kind": "campaign",
+      "order": 450,
+      "title": {
+        "ru": "Новое вторжение Газгкулла на Армагеддон",
+        "en": "Ghazghkull Returns to Armageddon"
+      },
+      "description": {
+        "ru": "Газгкулл возвращает орочьи армии на Армагеддон с помощью гигантской телепортационной системы, усиливая угрозу планете."
+      },
+      "era": "era-indomitus",
+      "date": {
+        "type": "relative",
+        "label": "Новое вторжение после прежних войн за Армагеддон",
+        "precision": "relative",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": "third-armageddon",
+          "anchorContext": null,
+          "relation": "after",
+          "offsetYears": null,
+          "approximate": false
+        },
+        "duration": null,
+        "status": "qualitative_relative",
+        "note": null,
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "armageddon_return",
+          "locator": "Вступление: переброска флота в систему Армагеддон.",
+          "supports": [
+            "fact",
+            "sequence"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "qualitative_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "armageddon_return"
+      ]
+    },
+    {
+      "id": "operation-imperator",
+      "kind": "campaign",
+      "order": 460,
+      "title": {
+        "ru": "Операция «Император»",
+        "en": "Operation Imperator"
+      },
+      "description": {
+        "ru": "После сигнала Яррика Марней Калгар собирает коалицию орденов космодесанта для контрудара на Армагеддоне."
+      },
+      "era": "era-indomitus",
+      "date": {
+        "type": "relative",
+        "label": "Ответ на новое орочье вторжение на Армагеддон",
+        "precision": "relative",
+        "point": null,
+        "start": null,
+        "end": null,
+        "period": null,
+        "relative": {
+          "anchorEventId": "ghazghkull-armageddon-return",
+          "anchorContext": null,
+          "relation": "after_or_concurrent",
+          "offsetYears": null,
+          "approximate": false
+        },
+        "duration": null,
+        "status": "qualitative_relative",
+        "note": "Реакция на начавшееся наступление; не подразумевает, что все силы Газгкулла уже высадились до начала операции.",
+        "claims": []
+      },
+      "references": [
+        {
+          "sourceId": "operation",
+          "locator": "Вступление: сигнал Яррика, план Калгара и сбор коалиции.",
+          "supports": [
+            "fact",
+            "sequence"
+          ]
+        },
+        {
+          "sourceId": "newedition",
+          "locator": "The Lore: орочий авангард и имперская помощь.",
+          "supports": [
+            "sequence"
+          ]
+        }
+      ],
+      "verification": {
+        "fact": "checked_against_official_content",
+        "date": "qualitative_relative",
+        "reviewedAt": "2026-11-30"
+      },
+      "sourceIds": [
+        "operation",
+        "newedition"
+      ]
+    }
+  ],
+  "researchIssues": [
+    {
+      "id": "strife-boundaries",
+      "eventIds": [
+        "age-of-strife"
+      ],
+      "status": "open",
+      "note": "Начало Эры Раздора: в прочитанном официальном обзоре M15–M30. Для разрешения расхождения нужен конкретный фрагмент базовой книги или кодекса; фанатскую датировку не переносим автоматически."
+    },
+    {
+      "id": "heresy-start",
+      "eventIds": [
+        "horus-heresy",
+        "istvaan-iii",
+        "istvaan-v"
+      ],
+      "status": "open",
+      "note": "Проверены ранние эпизоды и конец войны. Начальную дату нельзя надёжно получить из обобщения о семи годах; сообщения о сражении также не равны дате сражения."
+    },
+    {
+      "id": "macharian-date",
+      "eventIds": [
+        "macharian-crusade"
+      ],
+      "status": "open",
+      "note": "995.M40 в Epoch Koronus и начало M41 в индексированной аннотации Black Library требуют сверки с самим изданием. Прямое открытие карточки BL не удалось; точный год не принят."
+    },
+    {
+      "id": "later-armageddon-dates",
+      "eventIds": [
+        "second-armageddon",
+        "third-armageddon"
+      ],
+      "status": "open",
+      "note": "Факты и порядок подтверждены. Часто приводимые числовые годы не объявлены проверенными без прочитанного официального фрагмента с датами."
+    },
+    {
+      "id": "second-founding-date",
+      "eventIds": [
+        "second-founding"
+      ],
+      "status": "open",
+      "note": "Подтверждена послевоенная реформа; конкретный год и положение относительно Железной Клетки требуют отдельного первоисточника."
+    },
+    {
+      "id": "modern-order",
+      "eventIds": [
+        "pariah-nexus",
+        "plague-wars",
+        "lion-return",
+        "fourth-tyrannic-war",
+        "ultramarian-reclamation",
+        "ghazghkull-armageddon-return",
+        "operation-imperator"
+      ],
+      "status": "intrinsically_partial",
+      "note": "Современные кампании не образуют доказанный единый последовательный календарь. Используются относительные ориентиры и редакционный порядок."
+    }
+  ],
+  "researchAudit": {
+    "reviewedAt": "2026-11-30",
+    "inputFile": "Imperium_Chronos_Chronology_MVP_v0.1.json",
+    "inputSha256": "27a8515330073333789a6742e24579c7e53a4d475de48a69efce0303f9a7fe63",
+    "inputEventCount": 46,
+    "outputEventCount": 46,
+    "officialSourcesRetained": 30,
+    "coverage": "Проверены краткие факты всех исходных событий и основания датировок. Это не исчерпывающая проверка всех публикаций лора до researchAsOf.",
+    "fullBooksRead": false,
+    "accessLimitations": [
+      "Прямое чтение карточки The Macharian Crusade Omnibus заблокировано; использован только индексированный текст для регистрации нерешённого расхождения."
+    ],
+    "removedDuplicateSources": [
+      {
+        "removedId": "apostasy",
+        "canonicalId": "siege_final",
+        "reason": "Один и тот же URL статьи."
+      }
+    ],
+    "unusedOriginalSourcesRemoved": [
+      "heresy_books"
+    ],
+    "changes": [
+      "Сохранены все 46 стабильных ID событий; новые события не добавлены.",
+      "Схема 2.0 разделяет точку, длительность, окно датировки, относительное положение и спорную дату.",
+      "Устранены ложные точные границы тысячелетий и подмена отсутствующего года редакционным order.",
+      "Просперо: 004.M31; перенесено перед Иствааном. Калт: 007.M31; отделён от более поздней подземной войны.",
+      "Первая война за Армагеддон: 444.M41. Дамоклов поход: 742.M41; перенесён перед Первой тиранической войной.",
+      "Уточнены M36 для Сороритас и Эпохи Отступничества с сохранением версии диапазона из Rogue Trader.",
+      "Очищение помещено после Осады Терры и перед его отдельными кампаниями; приказ Дорна 016.M31 отмечен отдельно от начала эпохи.",
+      "Чумные войны: приблизительный ориентир +12 лет, а не прежние +120 и не точное начало всех боёв.",
+      "Убрано необоснованное назначение конца M30 для Падения эльдар; сохранён подтверждённый приблизительный относительный ориентир.",
+      "Современные кампании не датируются годами публикации; кампания Тита не объявляется завершённой.",
+      "Дублирование URL в событиях убрано; источники разрешаются через sourceIds/references."
+    ],
+    "schemaMigration": "Схема 2.0 несовместима с прежней date.startYear/endYear. Для будущего приложения использовать date.point/start/end/period/relative; не копировать прежнюю числовую модель."
+  }
+}
