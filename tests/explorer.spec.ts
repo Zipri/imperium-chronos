@@ -65,3 +65,18 @@ test('blocked storage does not prevent reading the timeline', async ({ page }) =
   await page.getByRole('radio', { name: 'Вертикальная', exact: true }).check();
   await expect(page.getByTestId('timeline')).toHaveAttribute('data-orientation', 'vertical');
 });
+
+test('horizontal cards fit their scroll area on narrow and desktop screens', async ({ page }, testInfo) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Настройки', exact: true }).click();
+  await page.getByRole('radio', { name: 'Горизонтальная', exact: true }).check();
+  await page.keyboard.press('Escape');
+  const timeline = page.getByTestId('timeline');
+  const viewport = await timeline.boundingBox();
+  for (const card of await timeline.locator('.event-tile').all()) {
+    const box = await card.boundingBox();
+    expect(box!.y).toBeGreaterThanOrEqual(viewport!.y);
+    expect(box!.y + box!.height).toBeLessThanOrEqual(viewport!.y + viewport!.height);
+  }
+  await page.screenshot({ path: testInfo.outputPath('horizontal-overview.png'), fullPage: true });
+});

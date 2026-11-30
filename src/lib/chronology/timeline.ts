@@ -5,6 +5,10 @@ export type Orientation = 'horizontal' | 'vertical';
 export type TimelineNode = { id: string; title: string; subtitle: string; label: string; eventIds: string[]; eraId: string; position: number; kind: 'era' | 'event' | 'date' | 'undated' };
 export type TimelineModel = { nodes: TimelineNode[]; extent: number; calendar: boolean; ticks: { position: number; label: string }[] };
 export const ZOOM_LABELS = ['Эпохи', 'События', 'Столетия', 'Годы'] as const;
+export function eventCount(count: number) {
+  const form = new Intl.PluralRules('ru').select(count);
+  return `${count} ${form === 'one' ? 'событие' : form === 'few' ? 'события' : 'событий'}`;
+}
 
 // No guessed dates: relative order never becomes a numerical historical year.
 export function calendarAnchor(event: ChronologyEvent) {
@@ -26,7 +30,7 @@ export function makeTimeline(events: ChronologyEvent[], eras: Era[], zoom: Zoom,
     const nodes: TimelineNode[] = eras.flatMap(era => {
       const items = events.filter(e => e.era === era.id);
       return items.length ? [{ id: `era-${era.id}`, title: era.title.ru, subtitle: era.title.en,
-        label: items.length === 1 ? '1 событие' : `${items.length} событий`, eventIds: items.map(e => e.id),
+        label: eventCount(items.length), eventIds: items.map(e => e.id),
         eraId: era.id, position: 0, kind: 'era' as const }] : [];
     });
     nodes.forEach((n, i) => { n.position = 170 + i * gap; });
@@ -51,13 +55,13 @@ export function makeTimeline(events: ChronologyEvent[], eras: Era[], zoom: Zoom,
   }
   const nodes: TimelineNode[] = [...slots.entries()].sort(([a], [b]) => a - b).map(([bucket, items]) => {
     const label = zoom === 3 ? imperialYear(bucket) : `${imperialYear(bucket || 1)} — ${imperialYear(bucket + 99)}`;
-    return { id: `date-${bucket}`, title: items.length === 1 ? items[0].event.title.ru : `${items.length} события в периоде`,
+    return { id: `date-${bucket}`, title: items.length === 1 ? items[0].event.title.ru : `${eventCount(items.length)} в периоде`,
       subtitle: items.length === 1 ? items[0].boundary === 'end' ? 'Завершение события' : items[0].boundary === 'start' ? 'Начало события' : items[0].event.title.en : 'Выберите событие в карточке',
       label, eventIds: items.map(i => i.event.id), eraId: items[0].event.era, position: 170 + (bucket - first) / step * gap, kind: 'date' };
   });
   const calendarExtent = (last - first) / step * gap + 340;
   if (undated.length) nodes.push({ id: 'undated', title: 'Без точного года', subtitle: 'Отдельно от календарной шкалы',
-    label: `${undated.length} событий`, eventIds: undated.map(e => e.id), eraId: undated[0].era,
+    label: eventCount(undated.length), eventIds: undated.map(e => e.id), eraId: undated[0].era,
     position: calendarExtent + 170, kind: 'undated' });
   const ticks = Array.from({ length: (last - first) / step + 1 }, (_, i) => ({ position: 170 + i * gap, label: imperialYear(first + i * step || 1) }));
   return { nodes, extent: Math.max(600, calendarExtent + (undated.length ? gap + 100 : 0)), calendar: true, ticks };

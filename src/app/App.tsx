@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { loadChronology, type Chronology } from '../lib/data/repository';
-import { calendarAnchor, makeTimeline, ZOOM_LABELS, type TimelineNode, type Zoom } from '../lib/chronology/timeline';
+import { calendarAnchor, eventCount, makeTimeline, ZOOM_LABELS, type TimelineNode, type Zoom } from '../lib/chronology/timeline';
 import { useOrientation } from '../hooks/useOrientation';
 import { Settings } from '../components/settings/Settings';
 import { Timeline } from '../components/timeline/Timeline';
@@ -79,7 +79,7 @@ function Explorer({ chronology, orientation }: { chronology: Chronology; orienta
     </nav>
     <section className="timeline-section" aria-labelledby="timeline-title">
       <div className="section-heading"><p className="eyebrow">Архив событий <span>/ {eraId === 'all' ? 'вся история' : 'выбранная эпоха'}</span></p><h1 id="timeline-title">{currentEra?.title.ru ?? 'История далёкого будущего'}</h1>
-        <p className="section-description">{eraId === 'all' ? 'Проследите путь галактики — от древних войн до непроглядной тьмы 41-го тысячелетия.' : `${events.length} событий · Выберите событие, чтобы узнать его историю и проверить источники.`}</p>
+        <p className="section-description">{eraId === 'all' ? 'Проследите путь галактики — от древних войн до непроглядной тьмы 41-го тысячелетия.' : `${eventCount(events.length)} · Выберите событие, чтобы узнать его историю и проверить источники.`}</p>
       </div>
       <div className="timeline-toolbar"><div className="zoom-control" role="group" aria-label="Масштаб хронологии">
         <button className="icon-button" aria-label="Уменьшить масштаб" disabled={zoom === 0} onClick={() => changeZoom((zoom - 1) as Zoom)}><Icon name="minus" size={17} /></button>
