@@ -8,6 +8,7 @@ test('overview, event details and precise official source links', async ({ page,
   const panel = isMobile ? page.getByRole('dialog') : page.getByRole('complementary');
   await expect(panel.getByText('004.M31', { exact: true })).toBeVisible();
   await expect(panel.getByRole('link').first()).toHaveAttribute('href', /#page=7$/);
+  console.log('CARD_GEOMETRY', await geometry(page));
   await page.screenshot({ path: testInfo.outputPath('event-card.png') });
   if (isMobile) { await page.getByRole('button', { name: 'Закрыть событие' }).click(); await expect(page.getByRole('dialog')).not.toBeVisible(); }
 });
@@ -42,6 +43,7 @@ test('no page overflow; badge remains visible; reduced motion is respected', asy
   await expect(page.getByTestId('timeline')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await expect(page.getByText('сделано с помощью ИИ,', { exact: false })).toBeVisible();
+  console.log('PAGE_GEOMETRY', await geometry(page));
   const badge = await page.locator('.ai-badge').boundingBox();
   expect(badge!.y + badge!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
   expect(await page.locator('.explorer').evaluate(el => getComputedStyle(el).animationName)).toBe('none');
@@ -80,3 +82,13 @@ test('horizontal cards fit their scroll area on narrow and desktop screens', asy
   }
   await page.screenshot({ path: testInfo.outputPath('horizontal-overview.png'), fullPage: true });
 });
+
+async function geometry(page: import('@playwright/test').Page) {
+  return page.evaluate(() => ({
+    inner: [innerWidth, innerHeight], visual: [visualViewport?.width, visualViewport?.height, visualViewport?.scale],
+    elements: ['html', 'body', '#root', '.app-shell', '.app-footer', '.ai-badge', '.event-dialog', '.dialog-inner', '.event-dialog .panel-heading', '.event-dialog button'].map(selector => {
+      const el = document.querySelector(selector)!; const r = el.getBoundingClientRect(); const c = getComputedStyle(el);
+      return { selector, rect: r.toJSON(), position: c.position, transform: c.transform, zoom: c.zoom, display: c.display, opacity: c.opacity, hit: document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.outerHTML.slice(0, 180) };
+    })
+  }));
+}
