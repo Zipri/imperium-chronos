@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('overview, event details and precise official source links', async ({ page, isMobile }) => {
+test('overview, event details and precise official source links', async ({ page, isMobile }, testInfo) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('История далёкого будущего');
   await page.getByRole('navigation', { name: 'Эпохи истории' }).getByRole('button', { name: /Ересь Хоруса и Очищение/ }).click();
@@ -8,6 +8,7 @@ test('overview, event details and precise official source links', async ({ page,
   const panel = isMobile ? page.getByRole('dialog') : page.getByRole('complementary');
   await expect(panel.getByText('004.M31', { exact: true })).toBeVisible();
   await expect(panel.getByRole('link').first()).toHaveAttribute('href', /#page=7$/);
+  await page.screenshot({ path: testInfo.outputPath('event-card.png') });
   if (isMobile) { await page.getByRole('button', { name: 'Закрыть событие' }).click(); await expect(page.getByRole('dialog')).not.toBeVisible(); }
 });
 
@@ -47,10 +48,11 @@ test('no page overflow; badge remains visible; reduced motion is respected', asy
 });
 
 test('a failed data request has a working reload action', async ({ page }) => {
-  await page.route('**/src/lib/data/dataset.ts', route => route.abort());
+  const dataRequest = /(?:\/src\/lib\/data\/dataset\.ts|\/assets\/dataset-[^/]+\.js)(?:\?.*)?$/;
+  await page.route(dataRequest, route => route.abort());
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Не удалось открыть хронологию' })).toBeVisible();
-  await page.unroute('**/src/lib/data/dataset.ts');
+  await page.unroute(dataRequest);
   await page.getByRole('button', { name: 'Повторить загрузку' }).click();
   await expect(page.getByTestId('timeline')).toBeVisible();
 });
