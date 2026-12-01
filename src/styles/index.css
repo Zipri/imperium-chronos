@@ -50,7 +50,7 @@
   .era-nav { @apply flex flex-col border-r border-line; padding: 30px 14px 24px; min-height: 0; overflow: auto; }
   .eyebrow { font-size: .75rem; line-height: 1.65; text-transform: uppercase; letter-spacing: .11em; color: var(--color-accent); font-weight: 500; }
   .nav-heading { color: #8e9a97; margin: 0 12px 22px; font-size: .6875rem; letter-spacing: .09em; }
-  .era-link { @apply flex items-center text-left; gap: 11px; width: 100%; padding: 14px 12px; min-height: 56px; border-radius: 6px; font-size: .875rem; line-height: 1.5; color: #aab3af; }
+  .era-link { @apply flex items-center text-left; position: relative; gap: 11px; width: 100%; padding: 14px 12px; min-height: 56px; border-radius: 6px; font-size: .875rem; line-height: 1.5; color: #aab3af; }
   .era-link:hover { background: #1d2326; color: #e8e9e6; }
   .era-link.active { background: #292821; color: #e0c89f; }
   .era-count { margin-left: auto; font-size: .75rem; font-variant-numeric: tabular-nums; color: #9ca8a1; }
