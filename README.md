@@ -1,5 +1,7 @@
 # Imperium Chronos
 
+Публикация на двух площадках и настройка Яндекс Метрики: [инструкция](docs/deployment-and-analytics.md).
+
 Интерактивная хронология Warhammer 40,000. Одна страница, русский язык, английские названия событий, официальные источники. React + TypeScript + Vite + Tailwind CSS. Без бэкенда, базы данных и авторизации.
 
 Работающая версия: https://imperium-chronos.vercel.app/

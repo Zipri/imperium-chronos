@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import type { Chronology } from '../../lib/data/repository';
 import { dateTypeLabel, sourceUrl } from '../../lib/chronology/timeline';
 import { Icon } from '../common/Icon';
+import { trackGoal } from '../../lib/analytics/metrica';
 
 type Props = { collapsed: boolean; chronology: Chronology; selectedId: string; groupIds: string[]; mobileOpen: boolean; onClose: () => void; onSelect: (id: string) => void };
 export function EventPanel({ collapsed, chronology, selectedId, groupIds, mobileOpen, onClose, onSelect }: Props) {
@@ -35,7 +36,7 @@ export function EventPanel({ collapsed, chronology, selectedId, groupIds, mobile
         <ol>{event.references.map((reference, i) => {
           const source = chronology.sourceById.get(reference.sourceId)!;
           return <li key={`${reference.sourceId}-${i}`}>
-            <a href={sourceUrl(source, reference)} target="_blank" rel="noopener noreferrer">{source.title}</a>
+            <a href={sourceUrl(source, reference)} target="_blank" rel="noopener noreferrer" onClick={() => trackGoal('source_open', { event_id: event.id, source_id: source.id })}>{source.title}</a>
             <p className="source-publisher">{source.publisher}</p>
             <p className="source-locator">{reference.locator}</p>
             {reference.note && <p className="source-locator">{reference.note}</p>}

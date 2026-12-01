@@ -2,8 +2,10 @@ import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AiBadge } from './AiBadge';
 import { Icon } from './Icon';
+import { AnalyticsConsent } from './AnalyticsConsent';
+import type { Consent } from '../../lib/analytics/metrica';
 
-export function AboutProject() {
+export function AboutProject({ analyticsEnabled, consent, onConsent }: { analyticsEnabled: boolean; consent: Consent; onConsent: (choice: Exclude<Consent, null>) => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const close = () => dialog.current?.close();
@@ -18,6 +20,7 @@ export function AboutProject() {
         </div>
         <p>Неофициальный фанатский проект по вселенной Warhammer 40,000.</p>
         <AiBadge />
+        {analyticsEnabled && <AnalyticsConsent settings consent={consent} onChoose={onConsent} />}
       </div>
     </dialog>, document.body)}
   </>;

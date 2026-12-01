@@ -1,7 +1,11 @@
 import { expect, test } from '@playwright/test';
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('imperium-chronos.analytics-consent.v1', 'declined'));
+});
+
 test('overview, event details and precise official source links', async ({ page, isMobile }, testInfo) => {
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('История далёкого будущего');
   await page.getByRole('navigation', { name: 'Эпохи истории' }).getByRole('button', { name: /Ересь Хоруса и Очищение/ }).click();
   await page.getByTestId('timeline').getByRole('button', { name: /^Сожжение Просперо|^Разорение Просперо/ }).click();
@@ -18,7 +22,7 @@ test('overview, event details and precise official source links', async ({ page,
 });
 
 test('orientation persists after reload; keyboard settings work', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.getByRole('button', { name: 'Настройки', exact: true }).click();
   await page.getByRole('radio', { name: 'Вертикальная', exact: true }).check();
   await page.keyboard.press('Escape');
@@ -29,7 +33,7 @@ test('orientation persists after reload; keyboard settings work', async ({ page 
 });
 
 test('zoom groups events without making up unknown dates', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.getByRole('navigation', { name: 'Эпохи истории' }).getByRole('button', { name: /Ересь Хоруса и Очищение/ }).click();
   await page.getByRole('button', { name: 'Увеличить масштаб' }).click();
   await expect(page.getByText('Календарная шкала', { exact: true })).toBeVisible();
@@ -43,7 +47,7 @@ test('zoom groups events without making up unknown dates', async ({ page }) => {
 
 test('no page overflow; help stays visible; reduced motion is respected', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.getByTestId('timeline')).toBeVisible();
   expect(await page.evaluate(() => window.innerWidth)).toBe(page.viewportSize()!.width);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
@@ -56,7 +60,7 @@ test('no page overflow; help stays visible; reduced motion is respected', async 
 test('a failed data request has a working reload action', async ({ page }) => {
   const dataRequest = /(?:\/src\/lib\/data\/dataset\.ts|\/assets\/dataset-[^/]+\.js)(?:\?.*)?$/;
   await page.route(dataRequest, route => route.abort());
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.getByRole('heading', { name: 'Не удалось открыть хронологию' })).toBeVisible();
   await page.unroute(dataRequest);
   await page.getByRole('button', { name: 'Повторить загрузку' }).click();
@@ -65,7 +69,7 @@ test('a failed data request has a working reload action', async ({ page }) => {
 
 test('blocked storage does not prevent reading the timeline', async ({ page }) => {
   await page.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get: () => { throw new Error('Storage unavailable'); } }); });
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.getByTestId('timeline')).toBeVisible();
   await page.getByRole('button', { name: 'Настройки', exact: true }).click();
   await page.getByRole('radio', { name: 'Вертикальная', exact: true }).check();
@@ -73,7 +77,7 @@ test('blocked storage does not prevent reading the timeline', async ({ page }) =
 });
 
 test('horizontal cards fit their scroll area on narrow and desktop screens', async ({ page }, testInfo) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.getByRole('button', { name: 'Настройки', exact: true }).click();
   await page.getByRole('radio', { name: 'Горизонтальная', exact: true }).check();
   await page.keyboard.press('Escape');
@@ -89,7 +93,7 @@ test('horizontal cards fit their scroll area on narrow and desktop screens', asy
 
 test('project information opens as an overlay without a footer', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.getByTestId('timeline')).toBeVisible();
   await expect(page.locator('footer')).toHaveCount(0);
   await expect(page.getByText(/Перемещайтесь прокруткой/)).toHaveCount(0);
@@ -110,7 +114,7 @@ test('project information opens as an overlay without a footer', async ({ page }
 });
 
 test('panels can be hidden and restored without losing the selected event', async ({ page, isMobile }) => {
-  await page.goto('/');
+  await page.goto('./');
   const nav = page.getByRole('navigation', { name: 'Эпохи истории' });
   await page.getByRole('button', { name: 'Скрыть эпохи', exact: true }).click();
   await expect(nav).not.toBeVisible();
@@ -134,7 +138,7 @@ test('panels can be hidden and restored without losing the selected event', asyn
 });
 
 test('overview navigation counts eras and event navigation stays inside an era', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.getByLabel('Эпоха 1 из 7', { exact: true })).toHaveText('01 / 7');
   await expect(page.getByRole('button', { name: 'Предыдущая эпоха' })).toBeDisabled();
   await page.getByRole('button', { name: 'Следующая эпоха' }).click();
@@ -153,7 +157,7 @@ test('overview navigation counts eras and event navigation stays inside an era',
 });
 
 test('expanded era reaches its last added event and retains its source and uncertain date', async ({ page, isMobile }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.getByRole('navigation', { name: 'Эпохи истории' })
     .getByRole('button', { name: /Ересь Хоруса и Очищение/ }).click();
   await expect(page.getByLabel('Событие 1 из 17', { exact: true })).toBeVisible();
