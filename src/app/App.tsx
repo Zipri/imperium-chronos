@@ -6,6 +6,7 @@ import { Settings } from '../components/settings/Settings';
 import { Timeline } from '../components/timeline/Timeline';
 import { EventPanel } from '../components/event/EventPanel';
 import { Icon } from '../components/common/Icon';
+import { AiBadge } from '../components/common/AiBadge';
 
 export function App() {
   const [chronology, setChronology] = useState<Chronology | null>(null);
@@ -27,7 +28,7 @@ export function App() {
     {chronology ? <Explorer chronology={chronology} orientation={orientation} /> : <main id="main" className="loading-state" aria-live="polite">
       {error ? <><h1>Не удалось открыть хронологию</h1><p>Данные недоступны или не прошли проверку. Попробуйте загрузить их ещё раз.</p><button className="primary-button" onClick={() => window.location.reload()}>Повторить загрузку</button></> : <><span className="loading-symbol" aria-hidden="true" /><h1>Открываем хронологию…</h1><p>События и официальные источники</p></>}
     </main>}
-    <footer className="app-footer"><span>Неофициальный фанатский проект · Warhammer 40,000 © Games Workshop</span><div className="ai-badge">сделано с помощью ИИ,<br />под руководством человека</div></footer>
+    <footer className="app-footer"><span>Неофициальный фанатский проект · Warhammer 40,000 © Games Workshop</span><AiBadge /></footer>
   </div>;
 }
 

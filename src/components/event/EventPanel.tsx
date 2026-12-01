@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import type { Chronology } from '../../lib/data/repository';
 import { dateTypeLabel, sourceUrl } from '../../lib/chronology/timeline';
 import { Icon } from '../common/Icon';
+import { AiBadge } from '../common/AiBadge';
 
 type Props = { chronology: Chronology; selectedId: string; groupIds: string[]; mobileOpen: boolean; onClose: () => void; onSelect: (id: string) => void };
 export function EventPanel({ chronology, selectedId, groupIds, mobileOpen, onClose, onSelect }: Props) {
@@ -48,6 +49,6 @@ export function EventPanel({ chronology, selectedId, groupIds, mobileOpen, onClo
     </div>
   </>;
   return <><aside className="event-panel" aria-label="Карточка события">{content(false)}</aside>
-    {createPortal(<dialog className="event-dialog" ref={dialog} aria-label="Карточка события" onCancel={onClose} onClick={e => { if (e.target === e.currentTarget) onClose(); }}><div className="dialog-inner">{content(true)}</div></dialog>, document.body)}
+    {createPortal(<dialog className="event-dialog" ref={dialog} aria-label="Карточка события" onCancel={onClose} onClick={e => { if (e.target === e.currentTarget) onClose(); }}><div className="dialog-inner">{content(true)}<div className="dialog-footer"><AiBadge /></div></div></dialog>, document.body)}
   </>;
 }

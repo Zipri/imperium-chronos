@@ -11,6 +11,7 @@ test('overview, event details and precise official source links', async ({ page,
   await page.screenshot({ path: testInfo.outputPath('event-card.png') });
   if (isMobile) {
     await expect(panel).toBeInViewport();
+    await expect(panel.locator('.ai-badge')).toBeInViewport();
     await expect(panel.getByRole('heading', { name: 'Сожжение Просперо' })).toBeInViewport();
     await page.getByRole('button', { name: 'Закрыть событие' }).click();
     await expect(page.getByRole('dialog')).not.toBeVisible();
@@ -47,8 +48,8 @@ test('no page overflow; badge remains visible; reduced motion is respected', asy
   await expect(page.getByTestId('timeline')).toBeVisible();
   expect(await page.evaluate(() => window.innerWidth)).toBe(page.viewportSize()!.width);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
-  await expect(page.getByText('сделано с помощью ИИ,', { exact: false })).toBeVisible();
-  const badge = await page.locator('.ai-badge').boundingBox();
+  await expect(page.locator('.app-footer .ai-badge')).toBeVisible();
+  const badge = await page.locator('.app-footer .ai-badge').boundingBox();
   expect(badge!.y + badge!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
   expect(await page.locator('.explorer').evaluate(el => getComputedStyle(el).animationName)).toBe('none');
 });
