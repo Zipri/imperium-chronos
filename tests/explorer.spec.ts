@@ -151,3 +151,24 @@ test('overview navigation counts eras and event navigation stays inside an era',
   await expect(page.getByLabel('Эпоха 7 из 7', { exact: true })).toHaveText('07 / 7');
   await expect(page.getByRole('button', { name: 'Следующая эпоха' })).toBeDisabled();
 });
+
+test('expanded era reaches its last added event and retains its source and uncertain date', async ({ page, isMobile }) => {
+  await page.goto('/');
+  await page.getByRole('navigation', { name: 'Эпохи истории' })
+    .getByRole('button', { name: /Ересь Хоруса и Очищение/ }).click();
+  await expect(page.getByLabel('Событие 1 из 17', { exact: true })).toBeVisible();
+  const timeline = page.getByTestId('timeline');
+  await timeline.focus();
+  await page.keyboard.press('End');
+  const caliban = timeline.getByRole('button', { name: /^Разрушение Калибана/ });
+  await expect(caliban).toBeFocused();
+  await page.keyboard.press('Enter');
+  const panel = isMobile ? page.getByRole('dialog', { name: 'Карточка события' }) : page.getByRole('complementary');
+  await expect(panel.getByRole('heading', { name: 'Разрушение Калибана' })).toBeVisible();
+  await expect(panel.getByText('После Ереси Хоруса', { exact: true })).toBeVisible();
+  await expect(panel.getByRole('link').first()).toHaveAttribute('href',
+    'https://www.warhammer-community.com/en-gb/articles/MSy9Sbix/how-the-dark-angels-lost-a-homeworld-and-gained-the-rock/');
+  if (isMobile) await page.getByRole('button', { name: 'Закрыть событие' }).click();
+  await expect(page.getByLabel('Событие 17 из 17', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Следующее событие' })).toBeDisabled();
+});

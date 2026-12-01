@@ -75,6 +75,57 @@
     ]
   },
   {
+    "id": "imperial-webway-breach",
+    "order": 131,
+    "kind": "event",
+    "title": {
+      "ru": "Прорыв в имперский проект Паутины",
+      "en": "Breach of the Imperial Webway Project"
+    },
+    "description": {
+      "ru": "Магнус пытается предупредить Императора о предательстве Хоруса с помощью колдовства. Его послание разрушает защиту тайного проекта Паутины и открывает путь демонам."
+    },
+    "era": "m31",
+    "date": {
+      "type": "relative",
+      "label": "До Сожжения Просперо",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "burning-prospero",
+        "anchorContext": null,
+        "relation": "before",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Карточка описывает прорыв защиты, а не всю последовавшую войну в Паутине.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "thousand_sons_heresy",
+        "locator": "The Heresy: предупреждение Магнуса, разрушенные барьеры и приказ о его задержании.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "thousand_sons_heresy"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-12-01"
+    }
+  },
+  {
     "id": "burning-prospero",
     "kind": "event",
     "order": 140,
@@ -245,6 +296,108 @@
     ]
   },
   {
+    "id": "schism-of-mars",
+    "order": 161,
+    "kind": "campaign",
+    "title": {
+      "ru": "Раскол Марса",
+      "en": "Schism of Mars"
+    },
+    "description": {
+      "ru": "Во время Ереси Хоруса Механикум раскалывается между сторонниками Императора и Воителя. Марс становится ареной гражданской войны, в которой техножрецы обращают накопленное оружие друг против друга."
+    },
+    "era": "m31",
+    "date": {
+      "type": "relative",
+      "label": "Во время Ереси Хоруса",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "horus-heresy",
+        "anchorContext": null,
+        "relation": "during",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Точный год начала марсианской гражданской войны в этом обзоре не указан.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "martian_civil_war",
+        "locator": "Вступление и описание кампании The Martian Civil War.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "martian_civil_war"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "signus-prime",
+    "order": 162,
+    "kind": "event",
+    "title": {
+      "ru": "Битва на Сигнус Прайм",
+      "en": "Battle of Signus Prime"
+    },
+    "description": {
+      "ru": "Отправленные Хорусом в дальний поход Кровавые Ангелы попадают в демоническую ловушку. Сангвиний сражается с Ка’Бандхой, а победивший легион узнаёт о предательстве Воителя."
+    },
+    "era": "m31",
+    "date": {
+      "type": "relative",
+      "label": "До основания Imperium Secundus",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "imperium-secundus",
+        "anchorContext": null,
+        "relation": "before",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Подтверждена последовательность Сигнус → встреча Сангвиния, Льва и Жиллимана; точный год битвы не назначен.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "blood_angels_heresy",
+        "locator": "The Heresy: Signus Cluster, бой на Signus Prime и последующее объединение примархов.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "blood_angels_heresy"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-12-01"
+    }
+  },
+  {
     "id": "betrayal-calth",
     "kind": "event",
     "order": 170,
@@ -309,6 +462,139 @@
       "conquest_hour_extract",
       "scouring"
     ]
+  },
+  {
+    "id": "shadow-crusade-ruinstorm",
+    "order": 171,
+    "kind": "campaign",
+    "title": {
+      "ru": "Теневой крестовый поход и Гибельный шторм",
+      "en": "Shadow Crusade and Ruinstorm"
+    },
+    "description": {
+      "ru": "Несущие Слово и Пожиратели Миров опустошают Ультрамар. Кампания сопровождается возникновением Гибельного шторма, который разрывает связи между областями Империума и изолирует многие лоялистские силы."
+    },
+    "era": "m31",
+    "date": {
+      "type": "disputed",
+      "label": "Конец похода: 008 или 009.M31",
+      "precision": "unresolved",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "unresolved_source_variants",
+      "note": "PDF относит распространение Гибельного шторма к началу 007.M31. На странице 6 наступление Несущих Слово отражено в конце 008.M31, а на странице 2 отражение Теневого похода отнесено к 009.M31. Возможно, речь о разных фазах; единая конечная граница не принята. Дата шторма не используется как точное начало всей кампании.",
+      "claims": [
+        {
+          "sourceId": "wars_of_retribution_extract",
+          "label": "Наступление Несущих Слово отражено в конце 008.M31 (PDF, стр. 6).",
+          "status": "explicit_phase_endpoint"
+        },
+        {
+          "sourceId": "wars_of_retribution_extract",
+          "label": "Теневой крестовый поход отражён в 009.M31 (PDF, стр. 2).",
+          "status": "explicit_campaign_endpoint"
+        }
+      ]
+    },
+    "references": [
+      {
+        "sourceId": "word_bearers_heresy",
+        "locator": "The Heresy: Shadow Crusade и Ruinstorm.",
+        "supports": [
+          "fact"
+        ]
+      },
+      {
+        "sourceId": "wars_of_retribution_extract",
+        "locator": "Введение: отражение Теневого крестового похода в 009.M31.",
+        "supports": [
+          "date_claim"
+        ],
+        "pdfPage": 2
+      },
+      {
+        "sourceId": "wars_of_retribution_extract",
+        "locator": "Ruinstorm в начале 007.M31; Word Bearers: наступление отражено в конце 008.M31.",
+        "supports": [
+          "date_claim",
+          "date_context"
+        ],
+        "pdfPage": 6
+      }
+    ],
+    "sourceIds": [
+      "word_bearers_heresy",
+      "wars_of_retribution_extract"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "unresolved_source_variants",
+      "reviewedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "imperium-secundus",
+    "order": 172,
+    "kind": "event",
+    "title": {
+      "ru": "Основание Imperium Secundus",
+      "en": "Founding of Imperium Secundus"
+    },
+    "description": {
+      "ru": "Отрезанный от Терры Гибельным штормом, Жиллиман создаёт в Ультрамаре Imperium Secundus. Сангвиний и Лев Эль’Джонсон присоединяются к попытке сохранить империум человечества в условиях неизвестности о судьбе Терры."
+    },
+    "era": "m31",
+    "date": {
+      "type": "point",
+      "label": "010.M31",
+      "precision": "year",
+      "point": {
+        "millennium": 31,
+        "yearWithinMillennium": 10,
+        "partOfYear": null,
+        "coordinate": 30010
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "explicit_year",
+      "note": "Это год основания, а не весь период существования Imperium Secundus.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "wars_of_retribution_extract",
+        "locator": "Абзац Between the breaking of the Ruinstorm: establishment of Imperium Secundus in 010.M31.",
+        "supports": [
+          "fact",
+          "date"
+        ],
+        "pdfPage": 6
+      },
+      {
+        "sourceId": "blood_angels_heresy",
+        "locator": "The Heresy: встреча трёх примархов и замысел нового Империума.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "wars_of_retribution_extract",
+      "blood_angels_heresy"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "explicit_year",
+      "reviewedAt": "2026-12-01"
+    }
   },
   {
     "id": "siege-of-terra",
@@ -626,5 +912,56 @@
     "sourceIds": [
       "scouring"
     ]
+  },
+  {
+    "id": "destruction-of-caliban",
+    "order": 231,
+    "kind": "event",
+    "title": {
+      "ru": "Разрушение Калибана",
+      "en": "Destruction of Caliban"
+    },
+    "description": {
+      "ru": "Вернувшийся на Калибан Лев сталкивается с предательством оставшихся там воинов. Война уничтожает родной мир Тёмных Ангелов; уцелевшая крепость становится Скалою, а судьба Падших — тайной ордена."
+    },
+    "era": "m31",
+    "date": {
+      "type": "relative",
+      "label": "После Ереси Хоруса",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "horus-heresy",
+        "anchorContext": null,
+        "relation": "after",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Проверенный обзор подтверждает послевоенную последовательность, но не устанавливает точный год.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "caliban_destruction",
+        "locator": "Возвращение Льва после Ереси, мятеж Лютера, разрушение мира и происхождение Скалы.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "caliban_destruction"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-12-01"
+    }
   }
 ]

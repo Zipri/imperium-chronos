@@ -58,6 +58,118 @@
     ]
   },
   {
+    "id": "treaty-of-mars",
+    "order": 111,
+    "kind": "event",
+    "title": {
+      "ru": "Союз Терры и Марса",
+      "en": "Treaty of Mars"
+    },
+    "description": {
+      "ru": "Император заключает союз с Механикумом Марса. Военная и промышленная мощь Марса становится опорой Великого крестового похода; договор предусматривает службу боевых когорт Легио Кибернетика."
+    },
+    "era": "m30_m31",
+    "date": {
+      "type": "relative",
+      "label": "Начало Великого крестового похода",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "great-crusade",
+        "anchorContext": null,
+        "relation": "during",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Точный год заключения договора в проверенных фрагментах не указан.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "cybernetica_union",
+        "locator": "Вводный текст о договоре Механикума с Императором и службе когорт.",
+        "supports": [
+          "fact",
+          "context"
+        ],
+        "pdfPage": 1
+      },
+      {
+        "sourceId": "crusades",
+        "locator": "The Great Crusade: договор с Марсом перед выходом за пределы Солнечной системы.",
+        "supports": [
+          "sequence"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "cybernetica_union",
+      "crusades"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "monarchia-censure",
+    "order": 112,
+    "kind": "event",
+    "title": {
+      "ru": "Разрушение Монархии",
+      "en": "Censure of Monarchia"
+    },
+    "description": {
+      "ru": "Ультрамарины уничтожают Монархию на Хуре. Император порицает Лоргара и Несущих Слово за поклонение ему как богу; унижение становится поворотным моментом в истории легиона."
+    },
+    "era": "m30_m31",
+    "date": {
+      "type": "relative",
+      "label": "Во время Великого крестового похода",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "great-crusade",
+        "anchorContext": null,
+        "relation": "during",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Источник описывает последующие десятилетия, но точный год разрушения здесь не установлен.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "word_bearers_censure_extract",
+        "locator": "Разрушение Monarchia на Khur; следующий раздел Rebirth.",
+        "supports": [
+          "fact",
+          "sequence"
+        ],
+        "pdfPage": 3
+      }
+    ],
+    "sourceIds": [
+      "word_bearers_censure_extract"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-12-01"
+    }
+  },
+  {
     "id": "horus-named-warmaster",
     "kind": "event",
     "order": 120,
@@ -107,5 +219,114 @@
     "sourceIds": [
       "crusades"
     ]
+  },
+  {
+    "id": "council-of-nikaea",
+    "order": 121,
+    "kind": "event",
+    "title": {
+      "ru": "Никейский собор",
+      "en": "Council of Nikaea"
+    },
+    "description": {
+      "ru": "Император выслушивает спор о легионных боевых псайкерах и запрещает их использование. Решение особенно тяжело отражается на Тысяче Сынов и становится важной предпосылкой конфликта вокруг Магнуса."
+    },
+    "era": "m30_m31",
+    "date": {
+      "type": "relative",
+      "label": "До Сожжения Просперо",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "burning-prospero",
+        "anchorContext": null,
+        "relation": "before",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Точный год собора не присвоен: проверены решение и его место в последовательности событий.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "nikaea_edict",
+        "locator": "Psykers Need Not Apply: решение Императора на Council of Nikaea.",
+        "supports": [
+          "fact"
+        ]
+      },
+      {
+        "sourceId": "thousand_sons_heresy",
+        "locator": "The Heresy: нарушение эдикта Магнусом и последующая экспедиция на Просперо.",
+        "supports": [
+          "sequence"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "nikaea_edict",
+      "thousand_sons_heresy"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "horus-fall-davin",
+    "order": 122,
+    "kind": "event",
+    "title": {
+      "ru": "Падение Хоруса на Давине",
+      "en": "The Fall of Horus on Davin"
+    },
+    "description": {
+      "ru": "Хорус получает отравленную рану на луне Давина. По совету Эреба его переносят в храм Змеиной ложи, где ритуал исцеления становится началом его обращения к Хаосу."
+    },
+    "era": "m30_m31",
+    "date": {
+      "type": "relative",
+      "label": "После назначения Хоруса Воителем",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "horus-named-warmaster",
+        "anchorContext": null,
+        "relation": "after",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Статья помещает эпизод после Улланора. Не смешивать с более ранним покорением Давина.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "davin_fall",
+        "locator": "Абзацы после Some time after Ullanor: ранение Хоруса и храм Serpent Lodge.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "davin_fall"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-12-01"
+    }
   }
 ]

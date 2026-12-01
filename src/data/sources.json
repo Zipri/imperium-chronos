@@ -486,5 +486,373 @@
       "scope": "Прочитана индексированная аннотация THE STORY; прямое открытие не удалось. Текст романов и книжные страницы не проверены."
     },
     "author": "William King"
+  },
+  {
+    "id": "cybernetica_union",
+    "title": "Bonded Cybernetica Support Formations",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://assets.warhammer-community.com/legions_imperialis_expandedcyberneticaformations_eng_07-mdsmqowyoy-tu5prvasqe.pdf",
+    "type": "official_book_extract",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_pdf_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "24402a6ca1fd33fd8142749f77272fe3c36af04fed00beb90561d1ad5514f1df"
+    }
+  },
+  {
+    "id": "word_bearers_censure_extract",
+    "title": "Black Book extract — Word Bearers",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://assets.warhammer-community.com/eng_09-04_the_horus_heresy_black_book_extract_word_bearers-hmi2iejkex-nqlc6vfho2.pdf",
+    "type": "official_book_extract",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_pdf_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "66579f1abc05b4f0c3d24fac8cf0da03b39709de319c8148369b91a654f121ce"
+    }
+  },
+  {
+    "id": "nikaea_edict",
+    "title": "4 Ways the Black Templars Take Zealotry to a Whole New Level",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://www.warhammer-community.com/en-gb/articles/hrcilYrJ/4-ways-the-black-templars-take-zealotry-to-a-whole-new-level/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_html_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "ae28c7a85d5d634be2900ca7a875d5b67de5e4f3e5935d6a7b255dd396c5914d"
+    }
+  },
+  {
+    "id": "davin_fall",
+    "title": "How Davin Put the Warmaster on the Path to Heresy",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://www.warhammer-community.com/en-gb/articles/OtgmU492/the-horus-heresy-how-davin-put-the-warmaster-on-the-path-to-heresy/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_html_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "d47b931d033a2a8d3a8f2cb2d731f25cd255439c13411310525320cc79dceae7"
+    }
+  },
+  {
+    "id": "martian_civil_war",
+    "title": "Decide the Fate of Mars",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://www.warhammer-community.com/en-gb/articles/3qwr2U3J/decide-the-fate-of-mars-in-the-next-expansion-for-warhammer-the-horus-heresy/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_html_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "6fd2678b1ae89d3ef08ba2a451e12c1b81e8a2dda2b4c8c2ce5ef8af3e0db6b8"
+    }
+  },
+  {
+    "id": "thousand_sons_heresy",
+    "title": "The Thousand Sons Know More Than You",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://www.warhammer-community.com/en-gb/articles/CgKQT7yy/legions-of-the-horus-heresy-the-thousand-sons-know-more-than-you/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_html_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "d92c22bd7ded242e1f6c4fa8b1c33f330b8f02ec31c4f3c1f01f9f032d928bef"
+    }
+  },
+  {
+    "id": "blood_angels_heresy",
+    "title": "Find Beauty in Battle with the Blood Angels",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://www.warhammer-community.com/en-gb/articles/dmskom6f/legions-of-the-horus-heresy-find-beauty-in-battle-with-the-blood-angels/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_html_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "c31164d01d1e9c355333c92994a4e8a3cc8eb0757905cc34d9a1a5bec32db617"
+    }
+  },
+  {
+    "id": "word_bearers_heresy",
+    "title": "Save the Galaxy’s Soul with the Word Bearers",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://www.warhammer-community.com/en-gb/articles/HtuedR3Y/legions-of-the-horus-heresy-save-the-galaxys-soul-with-the-word-bearers/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_html_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "9cf0615c5f482b0130dcf25bdf20b85ea6be6da9fa2ffe2b4b40c80a0a61cf4d"
+    }
+  },
+  {
+    "id": "wars_of_retribution_extract",
+    "title": "The Wars of Retribution — официальный Black Book extract",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://assets.warhammer-community.com/eng_21-05_thehorusheresy_black_book_extract_wars_of_retribution-ipomkciqqc-abdtmwmheo.pdf",
+    "type": "official_book_extract",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_pdf_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "a6973b62891d4a785e9be4fefbbb4f0317504a01b24e75fa6f491b90e7ee6dae"
+    }
+  },
+  {
+    "id": "caliban_destruction",
+    "title": "How the Dark Angels lost a homeworld and gained the Rock",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://www.warhammer-community.com/en-gb/articles/MSy9Sbix/how-the-dark-angels-lost-a-homeworld-and-gained-the-rock/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_html_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "064d83bb910424a0deebeb7203847a8c803fe4833396b96cfe6e5791db15f453"
+    }
+  },
+  {
+    "id": "thousand_sons_lore",
+    "title": "Starting a Thousand Sons Army",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://www.warhammer-community.com/en-gb/articles/jyv0zxf6/starting-a-thousand-sons-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_html_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "8fed0bb35952cd1c6243d8e0fb234a899d2ae8e02634a5865298bf8441a0b1e3"
+    }
+  },
+  {
+    "id": "black_crusades",
+    "title": "13 Black Crusades and Now the Arks of Omen",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://www.warhammer-community.com/en-gb/articles/cIZhIO0L/13-black-crusades-and-now-the-arks-of-omen-is-abaddon-warhammer-40000s-biggest-bad/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_html_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "7cd822c60922612da7b1c3b437da40dc1614ead3269ca6803a26fef0bc124d02"
+    }
+  },
+  {
+    "id": "krieg_history",
+    "title": "Death Korps Lore — How Krieg ended up as a human sacrifice factory",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://www.warhammer-community.com/en-gb/articles/roh4y8dm/death-korps-lore-how-krieg-ended-up-as-a-human-sacrifice-factory/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_html_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "f6a93c226e7e4504c5e664553047eb3c4f3675b37f740cb45ebbcc530007fb13"
+    }
+  },
+  {
+    "id": "huron_badab",
+    "title": "Sunday Preview — Huron Blackheart sets sail from the Maelstrom",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://www.warhammer-community.com/en-gb/articles/lke65sad/sunday-preview-huron-blackheart-sets-sail-from-the-maelstrom/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_html_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "1cf55443c59bc4d0b4305f9e37ab5673712cb7d29aba90425d231b7728c42211"
+    }
+  },
+  {
+    "id": "krieg_fiction",
+    "title": "Death Korps of Krieg fiction — three key books",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://www.warhammer-community.com/en-gb/articles/slk7tjof/death-korps-of-krieg-fiction-read-these-three-key-black-library-books/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_html_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "b9420573d6d06846451f58af734e4e4638023773a787d7fe87df104ac1a3a43c"
+    }
+  },
+  {
+    "id": "farsight_history",
+    "title": "Ethereals Hate Him — Farsight",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://www.warhammer-community.com/en-gb/articles/5NspqPvu/ethereals-hate-him-this-tau-commander-discovered-one-weird-trick-to-becoming-a-legend/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_html_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "a8ead0c76dfc743126ef4228b025fbed2455a110eb6f8c9c02d5f73542e577dd"
+    }
+  },
+  {
+    "id": "octarius_kryptman",
+    "title": "The Octarius Sector is Hell and It’s All Inquisitor Kryptman’s Fault",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://www.warhammer-community.com/en-gb/articles/k26Fa4Xt/the-octarius-sector-is-hell-and-its-all-inquisitor-kryptmans-fault/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_html_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "797c8fbf31a2b5e6763dc8a3484e3c27cdc53223fbaa4eaa3fd8d4451ea11bfd"
+    }
+  },
+  {
+    "id": "ynnari_overview",
+    "title": "Faction Focus: Aeldari",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://www.warhammer-community.com/en-gb/articles/S6Zkdnsj/warhammer-40000-faction-focus-aeldari/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_html_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "2a9ba40c5e10efebbf4ec1476a10a8cc9e9c49107655d2e9a2b9bd5392e32948"
+    }
+  },
+  {
+    "id": "ultima_silver_templars",
+    "title": "White Dwarf Preview — Issue 456",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://www.warhammer-community.com/en-gb/articles/aV7XJH7V/white-dwarf-preview-issue-456/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_html_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "8530913b01d637286206316ea1f5a2d3be89c2a9c0955d954e78d40bec280909"
+    }
+  },
+  {
+    "id": "indomitus_overview",
+    "title": "Warhammer Day — 35 Years of Only War",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://www.warhammer-community.com/en-gb/articles/FgwXqRIK/warhammer-day-35-years-of-only-war/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_html_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "7422e44d0fc0f0099f1efc141136f4fa7a0e2b00f5dfe5a9960b7919b65fb4f1"
+    }
+  },
+  {
+    "id": "vigilus_history",
+    "title": "The history of Vigilus",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://www.warhammer-community.com/en-gb/articles/udfayzi5/discover-the-very-bloody-history-of-vigilus-the-lynchpin-of-war-zone-nachmund/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_html_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "55b1994bb4d8db06b93ad96e137377e98c124bfc45e8556f09e96d46e8b8d270"
+    }
+  },
+  {
+    "id": "arks_of_omen_finale",
+    "title": "What Happened in the Final Chapter of the Arks of Omen Saga?",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://www.warhammer-community.com/en-gb/articles/Xye5dRYB/spoiler-alert-what-happened-when-the-dark-angels-fought-vashtorr-in-the-final-chapter-of-the-arks-of-omen-saga/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_html_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "5581c80f5f74b9b3c78c84187ec9925556840982c3558f4313c19967492608a1"
+    }
+  },
+  {
+    "id": "beast_arises_overview",
+    "title": "Saturday Pre-orders – Return to the Underworlds",
+    "publisher": "Warhammer Community / Games Workshop",
+    "url": "https://www.warhammer-community.com/en-gb/articles/gq1wmtzs/saturday-pre-orders-return-to-the-underworlds/",
+    "type": "official_web_article",
+    "authority": "games_workshop_official",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-01",
+      "status": "content_retrieved",
+      "method": "direct_https_html_text",
+      "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
+      "contentSha256": "81ea4fc94e854b945156a2f5f34f963591cbb3fa175f83a96ae4d55753f206e4"
+    }
   }
 ]

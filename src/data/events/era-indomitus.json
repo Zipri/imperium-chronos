@@ -1,5 +1,50 @@
 [
   {
+    "id": "rise-of-ynnari",
+    "order": 351,
+    "kind": "event",
+    "title": {
+      "ru": "Возникновение движения Иннари",
+      "en": "Rise of the Ynnari"
+    },
+    "description": {
+      "ru": "Вокруг Иврейн возникает новое движение эльдар — Иннари. После раскола Биель-Тана его последователи идут на необычный для своего народа союз с Империумом."
+    },
+    "era": "era-indomitus",
+    "date": {
+      "type": "unknown",
+      "label": "Точный год возникновения не установлен",
+      "precision": "unknown",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "not_established",
+      "note": "Обзор подтверждает существование новой фракции и союз после раскола Биель-Тана. Он не задаёт точного года её возникновения и не утверждает полного рождения Иннеада.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "ynnari_overview",
+        "locator": "Black Library: Yvraine, новая фракция, sundering of Biel-Tan и союз с Империумом.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "ynnari_overview"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "not_established",
+      "reviewedAt": "2026-12-01"
+    }
+  },
+  {
     "id": "fall-of-cadia",
     "kind": "event",
     "order": 360,
@@ -109,6 +154,57 @@
     ]
   },
   {
+    "id": "devastation-of-baal",
+    "order": 371,
+    "kind": "event",
+    "title": {
+      "ru": "Опустошение Баала",
+      "en": "Devastation of Baal"
+    },
+    "description": {
+      "ru": "Флот-улей Левиафан обрушивается на Баал и защитников Кровавых Ангелов. Катастрофическая битва оказывается связана с разрывом галактики Великим Разломом и вторжением демонов."
+    },
+    "era": "era-indomitus",
+    "date": {
+      "type": "relative",
+      "label": "Во время Третьей тиранической войны; на рубеже Великого Разлома",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "third-tyrannic-war",
+        "anchorContext": null,
+        "relation": "during",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Обзор связывает битву с раскрытием Разлома. Отдельный точный год M41 или M42 не назначен.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "tyrannic",
+        "locator": "Third Tyrannic War: Baal, Leviathan, Great Rift, демоны и Кровавые Ангелы.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "tyrannic"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-12-01"
+    }
+  },
+  {
     "id": "guilliman-return",
     "kind": "event",
     "order": 380,
@@ -158,6 +254,64 @@
     "sourceIds": [
       "guilliman"
     ]
+  },
+  {
+    "id": "ultima-founding",
+    "order": 381,
+    "kind": "event",
+    "title": {
+      "ru": "Основание Ультима",
+      "en": "Ultima Founding"
+    },
+    "description": {
+      "ru": "Появляются новые ордена, целиком состоящие из космодесантников-примарисов. Среди первых орденов Основания Ультима — Серебряные Тамплиеры; новые силы участвуют в войнах обновлённого Империума."
+    },
+    "era": "era-indomitus",
+    "date": {
+      "type": "relative",
+      "label": "Начало Эры Индомитус",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": null,
+        "anchorContext": "era_indomitus",
+        "relation": "within",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Основание новых орденов отделено от более раннего проекта создания примарисов. Контекст эпохи подтверждён обзором, точный год основания не принят.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "ultima_silver_templars",
+        "locator": "Index Astartes: The Silver Templars — dedicated Chapters of Primaris Space Marines, Ultima Founding.",
+        "supports": [
+          "fact"
+        ]
+      },
+      {
+        "sourceId": "indomitus_overview",
+        "locator": "Eighth Edition и Ninth Edition: появление примарисов, поход Жиллимана и Эра Индомитус.",
+        "supports": [
+          "date_context"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "ultima_silver_templars",
+      "indomitus_overview"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-12-01"
+    }
   },
   {
     "id": "indomitus-crusade",
@@ -219,6 +373,66 @@
     ]
   },
   {
+    "id": "silent-king-public-return",
+    "order": 391,
+    "kind": "event",
+    "title": {
+      "ru": "Открытое возвращение Безмолвного Короля",
+      "en": "Public Return of the Silent King"
+    },
+    "description": {
+      "ru": "Сзарех вновь выступает во главе некронов в войнах современной эпохи. Его возвращение связано с угрозой Нексуса Парий, где некроны стремятся отделить области космоса от варпа."
+    },
+    "era": "era-indomitus",
+    "date": {
+      "type": "relative",
+      "label": "Эра Индомитус",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": null,
+        "anchorContext": "era_indomitus",
+        "relation": "within",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Карточка посвящена возвращению в открытую войну в контексте Dawn of Fire, а не установлению года более раннего тайного возвращения в галактику.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "silentking",
+        "locator": "Вступление: финал Dawn of Fire, Pariah Nexus и return of Szarekh.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      },
+      {
+        "sourceId": "indomitus_overview",
+        "locator": "Ninth Edition: некроны под руководством Сзареха и чёрнокаменные пилоны.",
+        "supports": [
+          "fact",
+          "date_context"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "silentking",
+      "indomitus_overview"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-12-01"
+    }
+  },
+  {
     "id": "pariah-nexus",
     "kind": "period",
     "order": 400,
@@ -270,6 +484,57 @@
     ]
   },
   {
+    "id": "vigilus-war",
+    "order": 401,
+    "kind": "campaign",
+    "title": {
+      "ru": "Война за Вигилус",
+      "en": "War for Vigilus"
+    },
+    "description": {
+      "ru": "Вигилус, важнейший узел прохода Нахмунд, становится ареной орочьего вторжения, восстания генокульта и наступления сил Хаоса. Борьба за планету имеет решающее значение для связи разделённых частей Империума."
+    },
+    "era": "era-indomitus",
+    "date": {
+      "type": "relative",
+      "label": "Начинается вскоре после открытия Великого Разлома",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "great-rift",
+        "anchorContext": null,
+        "relation": "after",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Начальная формулировка статьи относится к орочьему вторжению. Последующие фазы войны не сводятся к тому же моменту.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "vigilus_history",
+        "locator": "Вступление; The Beast Descends и последующие стадии кампании.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "vigilus_history"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-12-01"
+    }
+  },
+  {
     "id": "plague-wars",
     "kind": "campaign",
     "order": 410,
@@ -319,6 +584,65 @@
     "sourceIds": [
       "plague"
     ]
+  },
+  {
+    "id": "arks-of-omen",
+    "order": 411,
+    "kind": "campaign",
+    "title": {
+      "ru": "Ковчеги предзнаменований",
+      "en": "Arks of Omen"
+    },
+    "description": {
+      "ru": "Абаддон и Вашторр используют флот Ковчегов предзнаменований для поиска частей таинственного Ключа. Кампания достигает кульминации на Вирмвуде, где сражаются Тёмные Ангелы и возвращённый Лев."
+    },
+    "era": "era-indomitus",
+    "date": {
+      "type": "relative",
+      "label": "Эра Индомитус; финал после возвращения Льва",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": null,
+        "anchorContext": "era_indomitus",
+        "relation": "within",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Возвращение Льва относится к финальной стадии. Вся кампания не объявляется начавшейся после него; год публикации не используется как дата лора.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "arks_of_omen_finale",
+        "locator": "Официальное изложение финала на Wyrmwood: план Вашторра, Ключ и участие Льва.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      },
+      {
+        "sourceId": "black_crusades",
+        "locator": "Заключение: союз Абаддона с Вашторром и флот Arks of Omen.",
+        "supports": [
+          "fact"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "arks_of_omen_finale",
+      "black_crusades"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-12-01"
+    }
   },
   {
     "id": "lion-return",

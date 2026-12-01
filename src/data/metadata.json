@@ -1,12 +1,12 @@
 {
   "schemaVersion": "2.0.0",
-  "datasetVersion": "0.2.0",
+  "datasetVersion": "0.3.0",
   "project": "Imperium Chronos",
   "dataset": "mvp-key-events",
-  "researchAsOf": "2026-11-30",
+  "researchAsOf": "2026-12-01",
   "language": "ru",
   "status": "reviewed_with_explicit_uncertainties",
-  "scope": "Проверка и исправление исходных 46 событий Warhammer 40,000 без расширения набора.",
+  "scope": "73 ключевых события: исходные 46 записей и 27 проверенных дополнений. Три кандидата отложены до завершения проверки первичных источников.",
   "readerNotice": "Краткие авторские пересказы. Подтверждение события не означает точной датировки. Порядок записей редакционный; он не доказывает, что события не пересекались.",
   "originOfUniverse": {
     "displayLabel": "Происхождение вселенной",
@@ -183,6 +183,22 @@
       ],
       "status": "intrinsically_partial",
       "note": "Современные кампании не образуют доказанный единый последовательный календарь. Используются относительные ориентиры и редакционный порядок."
+    },
+    {
+      "id": "shadow-crusade-boundaries",
+      "eventIds": [
+        "shadow-crusade-ruinstorm"
+      ],
+      "status": "open",
+      "note": "В одном официальном PDF различаются формулировки границ: конец 008.M31 для наступления Несущих Слово и 009.M31 для Теневого похода. Обе сохранены в claims без числовой границы."
+    },
+    {
+      "id": "beast-millennium",
+      "eventIds": [
+        "war-of-the-beast"
+      ],
+      "status": "open",
+      "note": "Факт войны подтверждён открытой статьёй Warhammer Community. M32 найдено только в индексированной аннотации Black Library; числовую дату не принимаем до прямой проверки."
     }
   ],
   "researchAudit": {
@@ -221,5 +237,51 @@
       "Дублирование URL в событиях убрано; источники разрешаются через sourceIds/references."
     ],
     "schemaMigration": "Схема 2.0 несовместима с прежней date.startYear/endYear. Для будущего приложения использовать date.point/start/end/period/relative; не копировать прежнюю числовую модель."
+  },
+  "expansionReview": {
+    "reviewedAt": "2026-12-01",
+    "addedEventIds": [
+      "treaty-of-mars",
+      "monarchia-censure",
+      "council-of-nikaea",
+      "horus-fall-davin",
+      "imperial-webway-breach",
+      "schism-of-mars",
+      "signus-prime",
+      "shadow-crusade-ruinstorm",
+      "imperium-secundus",
+      "destruction-of-caliban",
+      "rubric-of-ahriman",
+      "first-black-crusade",
+      "war-of-the-beast",
+      "tau-unification",
+      "krieg-civil-war",
+      "gothic-war",
+      "sabbat-worlds-crusade",
+      "siege-of-vraks",
+      "badab-war",
+      "farsight-enclaves",
+      "octarius-war",
+      "rise-of-ynnari",
+      "devastation-of-baal",
+      "ultima-founding",
+      "silent-king-public-return",
+      "vigilus-war",
+      "arks-of-omen"
+    ],
+    "deferredCandidates": [
+      {
+        "id": "men-of-iron-revolt",
+        "reason": "Официальный фрагмент о Трамасе, PDF стр. 22–23, описывает древние silica anima и Excindio, но не даёт достаточного рассказа о самом восстании Железных людей."
+      },
+      {
+        "id": "the-beheading",
+        "reason": "Официальная аннотация найдена в индексе, но прямое чтение даёт страницу нового приложения Black Library вместо текста. Доступный обзор серии не подтверждает сам переворот."
+      },
+      {
+        "id": "nova-terra-interregnum",
+        "reason": "Прямое получение лицензированного PDF FFG не удалось (404/503). Датировка 401.M34–975.M35 в поисковом индексе требует проверки по самому документу и сопоставления с иными официальными изданиями."
+      }
+    ]
   }
 }

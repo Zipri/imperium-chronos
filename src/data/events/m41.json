@@ -58,6 +58,58 @@
     ]
   },
   {
+    "id": "gothic-war",
+    "order": 281,
+    "kind": "campaign",
+    "title": {
+      "ru": "Готическая война",
+      "en": "Gothic War"
+    },
+    "description": {
+      "ru": "Во время XII Чёрного крестового похода Абаддон ведёт масштабную войну против Империума. Одним из её главных результатов становится захват двух Чёрнокаменных крепостей, одна из которых позднее сыграет роль в гибели Кадии."
+    },
+    "era": "m41",
+    "date": {
+      "type": "relative",
+      "label": "До падения Кадии",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "fall-of-cadia",
+        "anchorContext": null,
+        "relation": "before",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Проверенный обзор говорит о вторжении продолжительностью более двух десятилетий. Точные годы начала и конца не подтверждены этим фрагментом.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "black_crusades",
+        "locator": "XII Black Crusade / Gothic War: продолжительность и захват Blackstone Fortresses; затем Кадия.",
+        "supports": [
+          "fact",
+          "sequence",
+          "duration"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "black_crusades"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-12-01"
+    }
+  },
+  {
     "id": "ymgarl",
     "kind": "event",
     "order": 290,
@@ -166,6 +218,57 @@
     ]
   },
   {
+    "id": "farsight-enclaves",
+    "order": 302,
+    "kind": "event",
+    "title": {
+      "ru": "Возникновение анклавов Дальновидящего",
+      "en": "Rise of the Farsight Enclaves"
+    },
+    "description": {
+      "ru": "После столкновения с демонами на Артас-Молохе и гибели сопровождавших его Эфирных Дальновидящий отвергает их руководство. Он уходит в изгнание в собственные анклавы, отделившиеся от остальной державы тау."
+    },
+    "era": "m41",
+    "date": {
+      "type": "relative",
+      "label": "После Дамоклова крестового похода",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "damocles-crusade",
+        "anchorContext": null,
+        "relation": "after",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Использован первый эпизод на Артас-Молохе, не позднейшее возвращение туда. Поздние кампании из этой обзорной статьи в запись не перенесены.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "farsight_history",
+        "locator": "От Damocles Gulf Crusade к Arthas Moloch, гибели Эфирных и self-imposed exile в анклавы.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "farsight_history"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-12-01"
+    }
+  },
+  {
     "id": "first-tyrannic-war",
     "kind": "campaign",
     "order": 310,
@@ -214,6 +317,144 @@
     "sourceIds": [
       "tyrannic"
     ]
+  },
+  {
+    "id": "sabbat-worlds-crusade",
+    "order": 311,
+    "kind": "campaign",
+    "title": {
+      "ru": "Крестовый поход миров Саббат",
+      "en": "Sabbat Worlds Crusade"
+    },
+    "description": {
+      "ru": "Имперские войска ведут новый поход за возвращение миров Саббат, захваченных силами Хаоса. В этой кампании сражаются Призраки Гаунта — Танитский Первый и Единственный полк."
+    },
+    "era": "m41",
+    "date": {
+      "type": "unknown",
+      "label": "Поход эпохи Призраков Гаунта; точный год не установлен",
+      "precision": "unknown",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "not_established",
+      "note": "Это второй поход, описанный в разделе The Sabbat Worlds Crusade. Его нельзя смешивать с первоначальным завоеванием святой Саббат, для которого статья приводит другую длительность.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "crusades",
+        "locator": "The Sabbat Worlds Crusade: второй поход и Gaunt’s Ghosts.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "crusades"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "not_established",
+      "reviewedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "siege-of-vraks",
+    "order": 312,
+    "kind": "campaign",
+    "title": {
+      "ru": "Осада Вракса",
+      "en": "Siege of Vraks"
+    },
+    "description": {
+      "ru": "Астра Милитарум начинает осаду Вракса, чтобы подавить власть проповедника-отступника. Корпус Смерти Крига несёт огромные потери в затяжной борьбе, которая привлекает силы Хаоса."
+    },
+    "era": "m41",
+    "date": {
+      "type": "unknown",
+      "label": "Осада продолжалась 17 лет; точные годы не установлены",
+      "precision": "unknown",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": {
+        "years": 17,
+        "precision": "explicit_duration"
+      },
+      "status": "not_established",
+      "note": "Подтверждена длительность, но не конкретные календарные границы кампании.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "krieg_fiction",
+        "locator": "Siege of Vraks: осада, 17 лет, участие Корпуса Смерти, еретиков и демонов.",
+        "supports": [
+          "fact",
+          "duration"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "krieg_fiction"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "not_established",
+      "reviewedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "badab-war",
+    "order": 313,
+    "kind": "campaign",
+    "title": {
+      "ru": "Бадабская война",
+      "en": "Badab War"
+    },
+    "description": {
+      "ru": "Луфт Гурон, командующий Астральными Когтями, пытается добиться независимости и ввергает Бадабский сектор в гражданскую войну. После поражения он скрывается в Мальстриме и собирает вокруг себя пиратов и ренегатов."
+    },
+    "era": "m41",
+    "date": {
+      "type": "unknown",
+      "label": "До возвышения Хурона Чёрное Сердце в Мальстриме",
+      "precision": "unknown",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "not_established",
+      "note": "Точный диапазон лет не подтверждён доступным обзором. Карточка описывает войну и её непосредственное последствие, не позднейшие походы Красных Корсаров.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "huron_badab",
+        "locator": "Huron Blackheart: Master of the Maelstrom: гражданская война в Бадабе и бегство Хурона.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "huron_badab"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "not_established",
+      "reviewedAt": "2026-12-01"
+    }
   },
   {
     "id": "second-armageddon",
@@ -370,6 +611,57 @@
     "sourceIds": [
       "tyrannic"
     ]
+  },
+  {
+    "id": "octarius-war",
+    "order": 341,
+    "kind": "campaign",
+    "title": {
+      "ru": "Начало войны в Октариусе",
+      "en": "Outbreak of the Octarius War"
+    },
+    "description": {
+      "ru": "Инквизитор Криптман направляет тиранидов Левиафана к орочьей империи Октариуса, рассчитывая столкнуть двух врагов Империума. Его замысел разжигает огромную войну, в которой противники продолжают усиливаться."
+    },
+    "era": "m41",
+    "date": {
+      "type": "relative",
+      "label": "В ходе Третьей тиранической войны, после Тарсис Ультра",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "third-tyrannic-war",
+        "anchorContext": null,
+        "relation": "during",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Проверена последовательность действий Криптмана. Карточка не устанавливает год начала или завершения всего конфликта.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "octarius_kryptman",
+        "locator": "Тарсис Ультра, цепь экстерминатусов и перенаправление Leviathan к Octarius.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "octarius_kryptman"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-12-01"
+    }
   },
   {
     "id": "third-armageddon",

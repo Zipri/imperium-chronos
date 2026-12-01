@@ -51,6 +51,159 @@
     ]
   },
   {
+    "id": "rubric-of-ahriman",
+    "order": 241,
+    "kind": "event",
+    "title": {
+      "ru": "Рубрика Аримана",
+      "en": "Rubric of Ahriman"
+    },
+    "description": {
+      "ru": "Пытаясь остановить мутации Тысячи Сынов, Ариман совершает могущественный ритуал. Колдуны легиона усиливаются, но многие их братья превращаются в прах, навеки заключённый в доспехах."
+    },
+    "era": "imperium",
+    "date": {
+      "type": "relative",
+      "label": "После завершения Ереси Хоруса",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "horus-heresy",
+        "anchorContext": null,
+        "relation": "after",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Точный год ритуала в прочитанном обзоре не указан.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "thousand_sons_lore",
+        "locator": "Лор: once the Horus Heresy had concluded; заклинание Аримана и его последствия.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "thousand_sons_lore"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "first-black-crusade",
+    "order": 242,
+    "kind": "campaign",
+    "title": {
+      "ru": "Первый Чёрный крестовый поход",
+      "en": "First Black Crusade"
+    },
+    "description": {
+      "ru": "Абаддон начинает череду Чёрных крестовых походов против Империума. В ходе первого похода он получает демонический меч Драх’ниен, извлечённый из Башни Безмолвия."
+    },
+    "era": "imperium",
+    "date": {
+      "type": "relative",
+      "label": "До Готической войны — XII Чёрного похода",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "gothic-war",
+        "anchorContext": null,
+        "relation": "before",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Точный год первого похода не подтверждён проверенным обзором.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "black_crusades",
+        "locator": "Первый поход: Drach’nyen и Tower of Silence; далее XII и XIII походы.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "black_crusades"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "war-of-the-beast",
+    "order": 243,
+    "kind": "campaign",
+    "title": {
+      "ru": "Война Зверя",
+      "en": "War of the Beast"
+    },
+    "description": {
+      "ru": "Объединённая орочья орда под началом Зверя обрушивается на Империум. Вторжение достигает такого размаха, что даже космодесант не может легко остановить его, и существование Империума оказывается под угрозой."
+    },
+    "era": "imperium",
+    "date": {
+      "type": "relative",
+      "label": "После Ереси Хоруса",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "horus-heresy",
+        "anchorContext": null,
+        "relation": "after",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Открытая статья подтверждает послевоенный контекст. M32 найдено в индексированной аннотации Black Library, но её прямой текст сейчас недоступен; числовая датировка не принята.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "beast_arises_overview",
+        "locator": "The Beast Arises Audiobook Collections: объединённое орочье вторжение и Империум после Ереси.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "beast_arises_overview"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-12-01"
+    }
+  },
+  {
     "id": "age-of-apostasy",
     "kind": "period",
     "order": 250,
@@ -179,6 +332,103 @@
       "sororitas",
       "sororitas_penitence"
     ]
+  },
+  {
+    "id": "tau-unification",
+    "order": 261,
+    "kind": "event",
+    "title": {
+      "ru": "Объединение тау под властью Эфирных",
+      "en": "Unification of the T’au"
+    },
+    "description": {
+      "ru": "Эфирные прекращают междоусобные войны тау и объединяют их племена вокруг идеи Высшего Блага. Общество разделяется на касты, сотрудничество которых создаёт основу будущей межзвёздной державы."
+    },
+    "era": "imperium",
+    "date": {
+      "type": "relative",
+      "label": "До Дамоклова крестового похода",
+      "precision": "relative",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "anchorEventId": "damocles-crusade",
+        "anchorContext": null,
+        "relation": "before",
+        "offsetYears": null,
+        "approximate": false
+      },
+      "duration": null,
+      "status": "qualitative_relative",
+      "note": "Источник описывает объединение до космической экспансии и столкновения с Империумом. Точный год и тысячелетие здесь не установлены.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "tau",
+        "locator": "Лор: примирение племён Эфирными, касты и дальнейшая экспансия.",
+        "supports": [
+          "fact",
+          "sequence"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "tau"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "qualitative_relative",
+      "reviewedAt": "2026-12-01"
+    }
+  },
+  {
+    "id": "krieg-civil-war",
+    "order": 269,
+    "kind": "campaign",
+    "title": {
+      "ru": "Гражданская война на Криге",
+      "en": "Krieg Civil War"
+    },
+    "description": {
+      "ru": "Мятеж на Криге приводит к войне между сепаратистами и лоялистами. Решение Юртена применить оружие массового уничтожения превращает планету в радиоактивную пустошь; многовековая борьба формирует Корпус Смерти."
+    },
+    "era": "imperium",
+    "date": {
+      "type": "unknown",
+      "label": "Завершение — конец M40; начало не установлено",
+      "precision": "unknown",
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "status": "not_established",
+      "note": "Официальный обзор указывает более 500 лет войны и возвращение Крига под контроль Империума в последние годы M40. Из этих сведений нельзя вывести точный стартовый год.",
+      "claims": []
+    },
+    "references": [
+      {
+        "sourceId": "krieg_history",
+        "locator": "Мятеж, действия Юртена, более 500 лет войны и возвращение в closing years of the 40th Millennium.",
+        "supports": [
+          "fact",
+          "date_constraint",
+          "duration"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "krieg_history"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "not_established",
+      "reviewedAt": "2026-12-01"
+    }
   },
   {
     "id": "macharian-crusade",

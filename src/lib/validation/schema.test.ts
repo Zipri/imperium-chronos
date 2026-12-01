@@ -4,10 +4,10 @@ import { datasetSchema, type Dataset } from './schema';
 const fresh = () => structuredClone(readData()) as Dataset;
 
 describe('chronology validation', () => {
-  it('accepts the reviewed 46-event dataset', () => {
+  it('accepts the reviewed 73-event dataset', () => {
     const data = datasetSchema.parse(fresh());
-    expect(data.events).toHaveLength(46);
-    expect(data.sources).toHaveLength(30);
+    expect(data.events).toHaveLength(73);
+    expect(data.sources).toHaveLength(53);
   });
   it('rejects duplicate stable IDs', () => {
     const data = fresh(); data.events[1].id = data.events[0].id;
