@@ -204,7 +204,6 @@
   .all-eras { margin: 0; }
   .era-link.active { border-color: #786b50; }
   .header-description { display: none; }
-  .timeline-viewport { min-height: 330px; }
 }
 @media (max-width: 760px) {
   .app-header { height: 72px; padding: 0 18px; gap: 12px; }
