@@ -87,3 +87,19 @@ test('horizontal cards fit their scroll area on narrow and desktop screens', asy
   }
   await page.screenshot({ path: testInfo.outputPath('horizontal-overview.png'), fullPage: true });
 });
+
+test('footer reserves its own space on short screens', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('/');
+  await expect(page.getByTestId('timeline')).toBeVisible();
+  await page.getByRole('button', { name: 'Настройки', exact: true }).click();
+  await page.getByRole('radio', { name: 'Горизонтальная', exact: true }).check();
+  await page.keyboard.press('Escape');
+  const footer = await page.locator('.app-footer').boundingBox();
+  const content = await page.locator('.explorer').boundingBox();
+  expect(content!.y + content!.height).toBeLessThanOrEqual(footer!.y);
+  await page.getByRole('button', { name: /Война в Небесах.*Читать/ }).scrollIntoViewIfNeeded();
+  const action = await page.locator('.mobile-current-event').boundingBox();
+  expect(action!.y + action!.height).toBeLessThanOrEqual(footer!.y);
+  expect(await page.evaluate(() => innerWidth)).toBe(360);
+});
