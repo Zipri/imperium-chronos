@@ -11,7 +11,6 @@ test('overview, event details and precise official source links', async ({ page,
   await page.screenshot({ path: testInfo.outputPath('event-card.png') });
   if (isMobile) {
     await expect(panel).toBeInViewport();
-    await expect(panel.locator('.ai-badge')).toBeInViewport();
     await expect(panel.getByRole('heading', { name: 'Сожжение Просперо' })).toBeInViewport();
     await page.getByRole('button', { name: 'Закрыть событие' }).click();
     await expect(page.getByRole('dialog')).not.toBeVisible();
@@ -42,14 +41,14 @@ test('zoom groups events without making up unknown dates', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Увеличить масштаб' })).toBeDisabled();
 });
 
-test('no page overflow; badge remains visible; reduced motion is respected', async ({ page }) => {
+test('no page overflow; help stays visible; reduced motion is respected', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.getByTestId('timeline')).toBeVisible();
   expect(await page.evaluate(() => window.innerWidth)).toBe(page.viewportSize()!.width);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
-  await expect(page.locator('.app-footer .ai-badge')).toBeVisible();
-  const badge = await page.locator('.app-footer .ai-badge').boundingBox();
+  await expect(page.getByRole('button', { name: 'О проекте', exact: true })).toBeVisible();
+  const badge = await page.getByRole('button', { name: 'О проекте', exact: true }).boundingBox();
   expect(badge!.y + badge!.height).toBeLessThanOrEqual(page.viewportSize()!.height);
   expect(await page.locator('.explorer').evaluate(el => getComputedStyle(el).animationName)).toBe('none');
 });
@@ -88,18 +87,67 @@ test('horizontal cards fit their scroll area on narrow and desktop screens', asy
   await page.screenshot({ path: testInfo.outputPath('horizontal-overview.png'), fullPage: true });
 });
 
-test('footer reserves its own space on short screens', async ({ page }) => {
+test('project information opens as an overlay without a footer', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await page.goto('/');
   await expect(page.getByTestId('timeline')).toBeVisible();
-  await page.getByRole('button', { name: 'Настройки', exact: true }).click();
-  await page.getByRole('radio', { name: 'Горизонтальная', exact: true }).check();
+  await expect(page.locator('footer')).toHaveCount(0);
+  await expect(page.getByText(/Перемещайтесь прокруткой/)).toHaveCount(0);
+  const help = page.getByRole('button', { name: 'О проекте', exact: true });
+  await expect(help).toBeInViewport();
+  await help.click();
+  const info = page.getByRole('dialog', { name: 'О проекте', exact: true });
+  await expect(info).toBeVisible();
+  await expect(info.locator('.ai-badge')).toBeInViewport();
+  await expect(info).not.toContainText('Games Workshop');
   await page.keyboard.press('Escape');
-  const footer = await page.locator('.app-footer').boundingBox();
-  const content = await page.locator('.explorer').boundingBox();
-  expect(content!.y + content!.height).toBeLessThanOrEqual(footer!.y);
-  await page.getByRole('button', { name: /Война в Небесах.*Читать/ }).scrollIntoViewIfNeeded();
-  const action = await page.locator('.mobile-current-event').boundingBox();
-  expect(action!.y + action!.height).toBeLessThanOrEqual(footer!.y);
+  await expect(info).not.toBeVisible();
+  await expect(help).toBeFocused();
+  await help.click();
+  await page.getByRole('button', { name: 'Закрыть информацию' }).click();
+  await expect(info).not.toBeVisible();
   expect(await page.evaluate(() => innerWidth)).toBe(360);
+});
+
+test('panels can be hidden and restored without losing the selected event', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Эпохи истории' });
+  await page.getByRole('button', { name: 'Скрыть эпохи', exact: true }).click();
+  await expect(nav).not.toBeVisible();
+  await page.getByRole('button', { name: 'Показать эпохи', exact: true }).click();
+  await expect(nav).toBeVisible();
+  if (!isMobile) {
+    await nav.getByRole('button', { name: /Ересь Хоруса и Очищение/ }).click();
+    await page.getByTestId('timeline').getByRole('button', { name: /^Сожжение Просперо/ }).click();
+    const before = await page.getByTestId('timeline').boundingBox();
+    await page.getByRole('button', { name: 'Скрыть карточку события', exact: true }).click();
+    await expect(page.getByRole('complementary')).not.toBeVisible();
+    const after = await page.getByTestId('timeline').boundingBox();
+    expect(after!.width).toBeGreaterThan(before!.width);
+    await page.getByRole('button', { name: 'Скрыть эпохи', exact: true }).click();
+    await expect(nav).not.toBeVisible();
+    await page.getByRole('button', { name: 'Показать карточку события', exact: true }).click();
+    await expect(page.getByRole('complementary').getByRole('heading', { name: 'Сожжение Просперо' })).toBeVisible();
+    await page.getByRole('button', { name: 'Показать эпохи', exact: true }).click();
+  }
+  expect(await page.evaluate(() => innerWidth)).toBe(page.viewportSize()!.width);
+});
+
+test('overview navigation counts eras and event navigation stays inside an era', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByLabel('Эпоха 1 из 7', { exact: true })).toHaveText('01 / 7');
+  await expect(page.getByRole('button', { name: 'Предыдущая эпоха' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Следующая эпоха' }).click();
+  await expect(page.getByLabel('Эпоха 2 из 7', { exact: true })).toHaveText('02 / 7');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('История далёкого будущего');
+  await page.getByRole('button', { name: 'Увеличить масштаб' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Человечество до Великого крестового похода');
+  await expect(page.getByLabel('Событие 1 из 5', { exact: true })).toHaveText('01 / 5');
+  await page.getByRole('button', { name: 'Следующее событие' }).click();
+  await expect(page.getByLabel('Событие 2 из 5', { exact: true })).toHaveText('02 / 5');
+  await page.getByRole('button', { name: 'Уменьшить масштаб' }).click();
+  await expect(page.getByLabel('Эпоха 2 из 7', { exact: true })).toHaveText('02 / 7');
+  for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Следующая эпоха' }).click();
+  await expect(page.getByLabel('Эпоха 7 из 7', { exact: true })).toHaveText('07 / 7');
+  await expect(page.getByRole('button', { name: 'Следующая эпоха' })).toBeDisabled();
 });

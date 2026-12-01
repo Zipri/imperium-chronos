@@ -3,10 +3,9 @@ import { createPortal } from 'react-dom';
 import type { Chronology } from '../../lib/data/repository';
 import { dateTypeLabel, sourceUrl } from '../../lib/chronology/timeline';
 import { Icon } from '../common/Icon';
-import { AiBadge } from '../common/AiBadge';
 
-type Props = { chronology: Chronology; selectedId: string; groupIds: string[]; mobileOpen: boolean; onClose: () => void; onSelect: (id: string) => void };
-export function EventPanel({ chronology, selectedId, groupIds, mobileOpen, onClose, onSelect }: Props) {
+type Props = { collapsed: boolean; chronology: Chronology; selectedId: string; groupIds: string[]; mobileOpen: boolean; onClose: () => void; onSelect: (id: string) => void };
+export function EventPanel({ collapsed, chronology, selectedId, groupIds, mobileOpen, onClose, onSelect }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const event = chronology.eventById.get(selectedId)!;
   const era = chronology.data.eras.find(e => e.id === event.era)!;
@@ -48,7 +47,7 @@ export function EventPanel({ chronology, selectedId, groupIds, mobileOpen, onClo
       <p className="checked-date">Проверка источников: {new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(event.verification.reviewedAt))}</p>
     </div>
   </>;
-  return <><aside className="event-panel" aria-label="Карточка события">{content(false)}</aside>
-    {createPortal(<dialog className="event-dialog" ref={dialog} aria-label="Карточка события" onCancel={onClose} onClick={e => { if (e.target === e.currentTarget) onClose(); }}><div className="dialog-inner">{content(true)}<div className="dialog-footer"><AiBadge /></div></div></dialog>, document.body)}
+  return <><aside id="event-panel" className="event-panel" aria-label="Карточка события" hidden={collapsed}>{content(false)}</aside>
+    {createPortal(<dialog className="event-dialog" ref={dialog} aria-label="Карточка события" onCancel={onClose} onClick={e => { if (e.target === e.currentTarget) onClose(); }}><div className="dialog-inner">{content(true)}</div></dialog>, document.body)}
   </>;
 }
