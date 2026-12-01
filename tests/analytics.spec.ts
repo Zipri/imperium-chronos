@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import configuration from '../src/config/analytics.json';
+import configuration from '../src/config/analytics.json' with { type: 'json' };
 
 // Test the production origin against the local compiled artifact. All outbound
 // traffic is intercepted: tests never send visits or Webvisor recordings.
