@@ -22,10 +22,14 @@ test('overview, event details and precise official source links', async ({ page,
   }
 });
 
-test('orientation persists after reload; keyboard settings work', async ({ page }) => {
+test('orientation rows are clickable and the selection persists', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('button', { name: 'Настройки', exact: true }).click();
-  await page.getByRole('radio', { name: 'Вертикальная', exact: true }).check();
+  await page.locator('.settings-panel label').filter({ hasText: 'Вертикальная' }).click({ position: { x: 45, y: 18 } });
+  await expect(page.getByTestId('timeline')).toHaveAttribute('data-orientation', 'vertical');
+  await page.locator('.settings-panel label').filter({ hasText: 'Горизонтальная' }).click({ position: { x: 45, y: 18 } });
+  await expect(page.getByTestId('timeline')).toHaveAttribute('data-orientation', 'horizontal');
+  await page.locator('.settings-panel label').filter({ hasText: 'Вертикальная' }).click({ position: { x: 45, y: 18 } });
   await page.keyboard.press('Escape');
   await expect(page.getByRole('button', { name: 'Настройки', exact: true })).toBeFocused();
   await expect(page.getByTestId('timeline')).toHaveAttribute('data-orientation', 'vertical');
@@ -33,18 +37,17 @@ test('orientation persists after reload; keyboard settings work', async ({ page 
   await expect(page.getByTestId('timeline')).toHaveAttribute('data-orientation', 'vertical');
 });
 
-test('zoom groups events without making up unknown dates', async ({ page }) => {
+test('breadcrumbs reflect the current timeline level and return to eras', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('button', { name: 'Показать эпохи', exact: true }).click();
-  await page.getByRole('navigation', { name: 'Эпохи истории' }).getByRole('button', { name: /Ересь Хоруса и Очищение/ }).click();
-  await page.getByRole('button', { name: 'Увеличить масштаб' }).click();
-  await expect(page.getByText('Календарная шкала', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Увеличить масштаб' }).click();
+  const crumbs = page.getByRole('navigation', { name: 'Уровни хронологии' });
+  await expect(crumbs.locator('[aria-current="page"]')).toHaveText('Эпохи');
   const timeline = page.getByTestId('timeline');
-  await timeline.focus(); await page.keyboard.press('End');
-  await expect(timeline.getByRole('button', { name: /Без точного года/ })).toBeFocused();
-  await page.getByRole('navigation', { name: 'Эпохи истории' }).getByRole('button', { name: /Древняя галактическая история/ }).click();
-  await expect(page.getByRole('button', { name: 'Увеличить масштаб' })).toBeDisabled();
+  await timeline.getByRole('button', { name: /^Древняя галактическая история/ }).click();
+  await expect(crumbs.locator('[aria-current="page"]')).toHaveText('События');
+  await expect(timeline.getByRole('button', { name: /^Война в Небесах/ })).toBeVisible();
+  await crumbs.getByRole('button', { name: 'Эпохи', exact: true }).click();
+  await expect(crumbs.locator('[aria-current="page"]')).toHaveText('Эпохи');
+  await expect(timeline.getByRole('button', { name: /^Древняя галактическая история/ })).toBeVisible();
 });
 
 test('no page overflow; help stays visible; reduced motion is respected', async ({ page }) => {
@@ -105,6 +108,8 @@ test('project information opens as an overlay without a footer', async ({ page }
   const info = page.getByRole('dialog', { name: 'О проекте', exact: true });
   await expect(info).toBeVisible();
   await expect(info.locator('.ai-badge')).toBeInViewport();
+  await expect(info.getByRole('link', { name: 'Репозиторий на GitHub' })).toHaveAttribute('href', 'https://github.com/Zipri/imperium-chronos');
+  await expect(info.getByText('Неофициальный фанатский проект по вселенной Warhammer 40,000', { exact: true })).toBeVisible();
   await expect(info).not.toContainText('Games Workshop');
   await page.keyboard.press('Escape');
   await expect(info).not.toBeVisible();
@@ -112,6 +117,13 @@ test('project information opens as an overlay without a footer', async ({ page }
   await help.click();
   await page.getByRole('button', { name: 'Закрыть информацию' }).click();
   await expect(info).not.toBeVisible();
+  const settings = page.getByRole('button', { name: 'Настройки', exact: true });
+  await settings.click();
+  await page.locator('#settings-panel').getByRole('button', { name: 'О проекте', exact: true }).click();
+  await expect(info).toBeVisible();
+  await expect(page.locator('#settings-panel')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(settings).toBeFocused();
   expect(await page.evaluate(() => innerWidth)).toBe(360);
 });
 
@@ -171,12 +183,12 @@ test('overview navigation counts eras and event navigation stays inside an era',
   await page.getByRole('button', { name: 'Следующая эпоха' }).click();
   await expect(page.getByLabel('Эпоха 2 из 7', { exact: true })).toHaveText('02 / 7');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('История далёкого будущего');
-  await page.getByRole('button', { name: 'Увеличить масштаб' }).click();
+  await page.getByTestId('timeline').getByRole('button', { name: /^Человечество до Великого крестового похода/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Человечество до Великого крестового похода');
   await expect(page.getByLabel('Событие 1 из 5', { exact: true })).toHaveText('01 / 5');
   await page.getByRole('button', { name: 'Следующее событие' }).click();
   await expect(page.getByLabel('Событие 2 из 5', { exact: true })).toHaveText('02 / 5');
-  await page.getByRole('button', { name: 'Уменьшить масштаб' }).click();
+  await page.getByRole('navigation', { name: 'Уровни хронологии' }).getByRole('button', { name: 'Эпохи', exact: true }).click();
   await expect(page.getByLabel('Эпоха 2 из 7', { exact: true })).toHaveText('02 / 7');
   for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Следующая эпоха' }).click();
   await expect(page.getByLabel('Эпоха 7 из 7', { exact: true })).toHaveText('07 / 7');

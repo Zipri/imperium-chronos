@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../common/Icon';
 import type { Orientation } from '../../lib/chronology/timeline';
 
-export function Settings({ orientation, onChange }: { orientation: Orientation; onChange: (o: Orientation) => void }) {
+export function Settings({ orientation, onChange, onAbout }: { orientation: Orientation; onChange: (o: Orientation) => void; onAbout: () => void }) {
   const [open, setOpen] = useState(false);
   const container = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -22,8 +22,14 @@ export function Settings({ orientation, onChange }: { orientation: Orientation; 
         {(['horizontal', 'vertical'] as const).map(value => <label key={value} className={orientation === value ? 'chosen' : ''}>
           <Icon name={value} /><span>{value === 'horizontal' ? 'Горизонтальная' : 'Вертикальная'}</span>
           <input type="radio" name="orientation" value={value} checked={orientation === value} onChange={() => onChange(value)} />
+          <span className="orientation-indicator" aria-hidden="true" />
         </label>)}
       </fieldset>
+      <button className="settings-about" type="button" aria-haspopup="dialog" aria-controls="about-project" onClick={() => {
+        trigger.current?.focus();
+        setOpen(false);
+        onAbout();
+      }}>О проекте</button>
     </div>}
   </div>;
 }
