@@ -46,7 +46,7 @@
   .settings-panel label { @apply flex items-center rounded-md; gap: 10px; padding: 12px 8px; font-size: .875rem; cursor: pointer; }
   .settings-panel label.chosen { color: var(--color-accent); background: #2c2b26; }
   .settings-panel input { margin-left: auto; accent-color: #d3b788; width: 17px; height: 17px; }
-  .explorer { display: grid; --nav-width: 218px; --panel-width: 340px; grid-template-columns: var(--nav-width) minmax(0, 1fr) var(--panel-width); grid-template-areas: "nav timeline event"; flex: 1; min-height: 0; overflow-y: auto; animation: enter .35s ease-out; }
+  .explorer { display: grid; --nav-width: 242px; --panel-width: 340px; grid-template-columns: var(--nav-width) minmax(0, 1fr) var(--panel-width); grid-template-areas: "nav timeline event"; flex: 1; min-height: 0; overflow-y: auto; animation: enter .35s ease-out; }
   .era-nav { grid-area: nav; @apply flex flex-col border-r border-line; --nav-inset: 14px; padding-bottom: 24px; min-height: 0; overflow: auto; }
   .eyebrow { font-size: .75rem; line-height: 1.65; text-transform: uppercase; letter-spacing: .11em; color: var(--color-accent); font-weight: 500; }
   .nav-heading { @apply flex shrink-0 items-center border-b border-line text-left; gap: 6px; height: 64px; padding-inline: var(--nav-inset); color: #8e9a97; font-size: .6875rem; letter-spacing: .09em; white-space: nowrap; }
@@ -194,7 +194,7 @@
 @keyframes breathe { from { opacity: .35; } to { opacity: .9; } }
 @media (min-width: 1600px) { .explorer { --nav-width: 246px; --panel-width: 380px; } .section-heading { padding: 38px; } .panel-scroll { padding: 32px; } }
 @media (max-width: 1250px) {
-  .explorer { --nav-width: 184px; --panel-width: 306px; }
+  .explorer { --nav-width: 228px; --panel-width: 306px; }
   .orientation-hint { display: none; }
   .section-heading { padding: 25px 22px; }
   .era-nav { --nav-inset: 8px; }
