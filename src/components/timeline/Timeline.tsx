@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { visibleNodes, type Orientation, type TimelineModel, type TimelineNode } from '../../lib/chronology/timeline';
 
-type Props = { model: TimelineModel; orientation: Orientation; selectedId: string; focusId: string; onSelect: (node: TimelineNode) => void };
+type Props = { model: TimelineModel; orientation: Orientation; selectedId: string | null; focusId: string; onSelect: (node: TimelineNode) => void };
 export function Timeline({ model, orientation, selectedId, focusId, onSelect }: Props) {
   const viewport = useRef<HTMLDivElement>(null);
   const [view, setView] = useState({ offset: 0, size: 1000 });
@@ -82,7 +82,7 @@ export function Timeline({ model, orientation, selectedId, focusId, onSelect }: 
       {ticks.map(tick => <div key={tick.position} className="calendar-tick" style={horizontal ? { left: tick.position } : { top: tick.position }} aria-hidden="true"><span>{tick.label}</span></div>)}
       {rendered.map(node => {
         const index = model.nodes.indexOf(node);
-        const selected = node.eventIds.includes(selectedId);
+        const selected = selectedId !== null && node.eventIds.includes(selectedId);
         return <div key={node.id} className={`timeline-node ${index % 2 ? 'below' : 'above'} ${selected ? 'selected' : ''} ${node.kind}`}
           style={horizontal ? { left: node.position } : { top: node.position }}>
           <span className="node-stem" aria-hidden="true" /><span className="node-dot" aria-hidden="true" />

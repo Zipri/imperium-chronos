@@ -7,6 +7,7 @@ test.beforeEach(async ({ page }) => {
 test('overview, event details and precise official source links', async ({ page, isMobile }, testInfo) => {
   await page.goto('./');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('История далёкого будущего');
+  await page.getByRole('button', { name: 'Показать эпохи', exact: true }).click();
   await page.getByRole('navigation', { name: 'Эпохи истории' }).getByRole('button', { name: /Ересь Хоруса и Очищение/ }).click();
   await page.getByTestId('timeline').getByRole('button', { name: /^Сожжение Просперо|^Разорение Просперо/ }).click();
   const panel = isMobile ? page.getByRole('dialog') : page.getByRole('complementary');
@@ -16,7 +17,7 @@ test('overview, event details and precise official source links', async ({ page,
   if (isMobile) {
     await expect(panel).toBeInViewport();
     await expect(panel.getByRole('heading', { name: 'Сожжение Просперо' })).toBeInViewport();
-    await page.getByRole('button', { name: 'Закрыть событие' }).click();
+    await page.getByRole('button', { name: 'Скрыть карточку события' }).click();
     await expect(page.getByRole('dialog')).not.toBeVisible();
   }
 });
@@ -34,6 +35,7 @@ test('orientation persists after reload; keyboard settings work', async ({ page 
 
 test('zoom groups events without making up unknown dates', async ({ page }) => {
   await page.goto('./');
+  await page.getByRole('button', { name: 'Показать эпохи', exact: true }).click();
   await page.getByRole('navigation', { name: 'Эпохи истории' }).getByRole('button', { name: /Ересь Хоруса и Очищение/ }).click();
   await page.getByRole('button', { name: 'Увеличить масштаб' }).click();
   await expect(page.getByText('Календарная шкала', { exact: true })).toBeVisible();
@@ -113,27 +115,52 @@ test('project information opens as an overlay without a footer', async ({ page }
   expect(await page.evaluate(() => innerWidth)).toBe(360);
 });
 
-test('panels can be hidden and restored without losing the selected event', async ({ page, isMobile }) => {
+test('panels start closed and are restored from their own side', async ({ page, isMobile }) => {
   await page.goto('./');
   const nav = page.getByRole('navigation', { name: 'Эпохи истории' });
-  await page.getByRole('button', { name: 'Скрыть эпохи', exact: true }).click();
+  const panel = isMobile ? page.getByRole('dialog', { name: 'Карточка события' }) : page.getByRole('complementary');
+  const timeline = page.getByTestId('timeline');
+  const openNav = page.getByRole('button', { name: 'Показать эпохи', exact: true });
+  const openEvent = page.getByRole('button', { name: 'Показать карточку события', exact: true });
+  const closeNav = nav.getByRole('button', { name: /Навигация по эпохам/ });
+  const closeEvent = panel.getByRole('button', { name: 'Скрыть карточку события', exact: true });
+
   await expect(nav).not.toBeVisible();
-  await page.getByRole('button', { name: 'Показать эпохи', exact: true }).click();
-  await expect(nav).toBeVisible();
-  if (!isMobile) {
-    await nav.getByRole('button', { name: /Ересь Хоруса и Очищение/ }).click();
-    await page.getByTestId('timeline').getByRole('button', { name: /^Сожжение Просперо/ }).click();
-    const before = await page.getByTestId('timeline').boundingBox();
-    await page.getByRole('button', { name: 'Скрыть карточку события', exact: true }).click();
-    await expect(page.getByRole('complementary')).not.toBeVisible();
-    const after = await page.getByTestId('timeline').boundingBox();
-    expect(after!.width).toBeGreaterThan(before!.width);
-    await page.getByRole('button', { name: 'Скрыть эпохи', exact: true }).click();
-    await expect(nav).not.toBeVisible();
-    await page.getByRole('button', { name: 'Показать карточку события', exact: true }).click();
-    await expect(page.getByRole('complementary').getByRole('heading', { name: 'Сожжение Просперо' })).toBeVisible();
-    await page.getByRole('button', { name: 'Показать эпохи', exact: true }).click();
-  }
+  await expect(panel).not.toBeVisible();
+  await expect(timeline.getByRole('button', { pressed: true })).toHaveCount(0);
+  await expect(openNav).toBeVisible();
+  await expect(openEvent).toBeVisible();
+  expect((await openNav.boundingBox())!.x).toBeLessThan((await openEvent.boundingBox())!.x);
+
+  await openEvent.click();
+  await expect(openEvent).toHaveCount(0);
+  await expect(panel.getByText('Выберите событие на хронологии.')).toBeVisible();
+  await closeEvent.click();
+  await expect(openEvent).toBeFocused();
+  await expect(panel).not.toBeVisible();
+
+  await openNav.click();
+  await expect(openNav).toHaveCount(0);
+  await expect(closeNav).toBeFocused();
+  await closeNav.click();
+  await expect(nav).not.toBeVisible();
+  await expect(openNav).toBeFocused();
+
+  await openNav.click();
+  await nav.getByRole('button', { name: /Ересь Хоруса и Очищение/ }).click();
+  await timeline.getByRole('button', { name: /^Сожжение Просперо/ }).click();
+  await expect(closeEvent.locator('.panel-counter')).toHaveText(/\d+ \/ \d+/);
+  const before = await timeline.boundingBox();
+  await closeEvent.click();
+  await expect(panel).not.toBeVisible();
+  if (!isMobile) expect((await timeline.boundingBox())!.width).toBeGreaterThan(before!.width);
+  await closeNav.click();
+  await openEvent.click();
+  await expect(panel.getByRole('heading', { name: 'Сожжение Просперо' })).toBeVisible();
+  if (isMobile) await page.keyboard.press('Escape');
+  else await closeEvent.click();
+  await expect(openEvent).toBeFocused();
+  await expect(panel).not.toBeVisible();
   expect(await page.evaluate(() => innerWidth)).toBe(page.viewportSize()!.width);
 });
 
@@ -158,6 +185,7 @@ test('overview navigation counts eras and event navigation stays inside an era',
 
 test('expanded era reaches its last added event and retains its source and uncertain date', async ({ page, isMobile }) => {
   await page.goto('./');
+  await page.getByRole('button', { name: 'Показать эпохи', exact: true }).click();
   await page.getByRole('navigation', { name: 'Эпохи истории' })
     .getByRole('button', { name: /Ересь Хоруса и Очищение/ }).click();
   await expect(page.getByLabel('Событие 1 из 17', { exact: true })).toBeVisible();
@@ -172,7 +200,7 @@ test('expanded era reaches its last added event and retains its source and uncer
   await expect(panel.getByText('После Ереси Хоруса', { exact: true })).toBeVisible();
   await expect(panel.getByRole('link').first()).toHaveAttribute('href',
     'https://www.warhammer-community.com/en-gb/articles/MSy9Sbix/how-the-dark-angels-lost-a-homeworld-and-gained-the-rock/');
-  if (isMobile) await page.getByRole('button', { name: 'Закрыть событие' }).click();
+  if (isMobile) await page.getByRole('button', { name: 'Скрыть карточку события' }).click();
   await expect(page.getByLabel('Событие 17 из 17', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Следующее событие' })).toBeDisabled();
 });

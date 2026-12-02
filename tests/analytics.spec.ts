@@ -31,6 +31,7 @@ test('consent gates Webvisor, interaction goals and revocation', async ({ page, 
   await notice.getByRole('button', { name: 'Разрешить аналитику' }).click();
   await expect(notice).toHaveCount(0);
   await expect.poll(() => calls(page)).toContainEqual([configuration.counterId, 'init', expect.objectContaining({ webvisor: true, clickmap: true })]);
+  await page.getByRole('button', { name: 'Показать эпохи', exact: true }).click();
   await page.getByRole('navigation', { name: 'Эпохи истории' }).getByRole('button', { name: /Ересь Хоруса и Очищение/ }).click();
   await expect.poll(() => calls(page)).toContainEqual([configuration.counterId, 'reachGoal', 'era_select', expect.objectContaining({ interaction: 'open' })]);
   await page.getByRole('button', { name: 'О проекте', exact: true }).click();

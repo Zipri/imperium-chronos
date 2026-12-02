@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { loadChronology, type Chronology } from '../lib/data/repository';
 import { calendarAnchor, eventCount, makeTimeline, ZOOM_LABELS, type TimelineNode, type Zoom } from '../lib/chronology/timeline';
 import { useOrientation } from '../hooks/useOrientation';
@@ -43,19 +43,32 @@ function Explorer({ chronology, orientation }: { chronology: Chronology; orienta
   const { data } = chronology;
   const [eraId, setEraId] = useState('all');
   const [zoom, setZoom] = useState<Zoom>(0);
-  const [selectedId, setSelectedId] = useState(data.events[0].id);
-  const [focusId, setFocusId] = useState(selectedId);
-  const [groupIds, setGroupIds] = useState([selectedId]);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [navCollapsed, setNavCollapsed] = useState(false);
-  const [panelCollapsed, setPanelCollapsed] = useState(false);
-  const selectedEvent = chronology.eventById.get(selectedId)!;
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [focusId, setFocusId] = useState(data.events[0].id);
+  const [groupIds, setGroupIds] = useState<string[]>([]);
+  const [navCollapsed, setNavCollapsed] = useState(true);
+  const [panelCollapsed, setPanelCollapsed] = useState(true);
+  const openNavButton = useRef<HTMLButtonElement>(null);
+  const closeNavButton = useRef<HTMLButtonElement>(null);
+  const openEventButton = useRef<HTMLButtonElement>(null);
+  const closeEventButton = useRef<HTMLButtonElement>(null);
+  const selectedEvent = selectedId === null ? undefined : chronology.eventById.get(selectedId);
   const currentEra = data.eras.find(e => e.id === eraId);
-  const activeEra = eraId === 'all' ? selectedEvent.era : eraId;
+  const activeEra = eraId === 'all' ? selectedEvent?.era ?? data.events[0].era : eraId;
   const hasCalendar = data.events.some(e => e.era === activeEra && calendarAnchor(e));
   const events = useMemo(() => eraId === 'all' ? data.events : data.events.filter(e => e.era === eraId), [data.events, eraId]);
   const model = useMemo(() => makeTimeline(events, data.eras, zoom, orientation), [events, data.eras, zoom, orientation]);
-  const closeMobile = useCallback(() => setMobileOpen(false), []);
+  const toggleNav = (expanded: boolean) => {
+    trackGoal('panel_toggle', { panel: 'eras', expanded });
+    setNavCollapsed(!expanded);
+    requestAnimationFrame(() => (expanded ? closeNavButton : openNavButton).current?.focus());
+  };
+  const toggleEvent = useCallback((expanded: boolean) => {
+    trackGoal('panel_toggle', { panel: 'event', expanded });
+    setPanelCollapsed(!expanded);
+    requestAnimationFrame(() => (expanded ? closeEventButton : openEventButton).current?.focus());
+  }, []);
+  const closeEvent = useCallback(() => toggleEvent(false), [toggleEvent]);
   const selectEra = (id: string) => {
     trackGoal('era_select', { era_id: id, interaction: 'open' });
     setEraId(id); setZoom(id === 'all' ? 0 : 1);
@@ -67,16 +80,18 @@ function Explorer({ chronology, orientation }: { chronology: Chronology; orienta
     trackGoal('zoom_change', { level: value, era_id: activeEra });
     if (value >= 1 && eraId === 'all') setEraId(activeEra);
     if (value === 0) setEraId('all');
-    setZoom(value); setFocusId(selectedId);
+    setZoom(value);
+    if (selectedId !== null) setFocusId(selectedId);
   };
   const selectNode = (node: TimelineNode) => {
     if (node.kind === 'era') { selectEra(node.eraId); return; }
-    const id = node.eventIds.includes(selectedId) ? selectedId : node.eventIds[0];
+    const id = selectedId !== null && node.eventIds.includes(selectedId) ? selectedId : node.eventIds[0];
     trackGoal('event_select', { event_id: id, interaction: 'timeline' });
-    setSelectedId(id); setGroupIds(node.eventIds); setPanelCollapsed(false); setMobileOpen(true);
+    setSelectedId(id); setGroupIds(node.eventIds); setPanelCollapsed(false);
   };
   const overview = zoom === 0;
-  const selectedEraIndex = data.eras.findIndex(era => era.id === selectedEvent.era);
+  const selectedEraIndex = data.eras.findIndex(era => era.id === activeEra);
+  const eventNavigationIndex = events.findIndex(e => e.id === (selectedId ?? focusId));
   const step = (direction: number) => {
     if (overview) {
       const era = data.eras[selectedEraIndex + direction];
@@ -87,28 +102,28 @@ function Explorer({ chronology, orientation }: { chronology: Chronology; orienta
       }
       return;
     }
-    const index = events.findIndex(e => e.id === selectedId);
-    const next = events[index + direction];
+    const next = events[eventNavigationIndex + direction];
     if (next) { trackGoal('event_select', { event_id: next.id, interaction: 'step' }); setSelectedId(next.id); setFocusId(next.id); setGroupIds([next.id]); }
   };
-  const selectedIndex = events.findIndex(e => e.id === selectedId);
-  const navigationIndex = overview ? selectedEraIndex : selectedIndex;
+  const navigationIndex = overview ? selectedEraIndex : eventNavigationIndex;
   const navigationCount = overview ? data.eras.length : events.length;
   return <main id="main" className="explorer" data-nav-collapsed={navCollapsed} data-panel-collapsed={panelCollapsed}>
     <nav id="era-navigation" className="era-nav" aria-label="Эпохи истории" hidden={navCollapsed}>
-      <p className="eyebrow nav-heading">Навигация по эпохам</p>
-      <button className={`era-link all-eras ${eraId === 'all' ? 'active' : ''}`} aria-current={eraId === 'all' ? 'true' : undefined} onClick={() => selectEra('all')}><Icon name="layers" size={18} /><span>Вся история</span><span className="era-count">{data.eras.length}</span></button>
-      <div className="era-list">{data.eras.map((era, i) => <button key={era.id} className={`era-link ${era.id === eraId ? 'active' : ''}`} aria-current={era.id === eraId ? 'true' : undefined} onClick={() => selectEra(era.id)}>
-        <span className="era-line" aria-hidden="true" /><span>{era.title.ru}</span><span className="era-count">{chronology.eventsInEra(era.id).length}</span><span className="sr-only">Эпоха {i + 1}</span>
-      </button>)}</div>
+      <button type="button" ref={closeNavButton} className="eyebrow nav-heading panel-collapse" title="Скрыть эпохи" aria-label="Скрыть эпохи — Навигация по эпохам" aria-expanded="true" aria-controls="era-navigation" onClick={() => toggleNav(false)}>
+        <Icon name="chevron-left" size={16} /><span>Навигация по эпохам</span>
+      </button>
+      <div className="era-options">
+        <button className={`era-link all-eras ${eraId === 'all' ? 'active' : ''}`} aria-current={eraId === 'all' ? 'true' : undefined} onClick={() => selectEra('all')}><Icon name="layers" size={18} /><span>Вся история</span><span className="era-count">{data.eras.length}</span></button>
+        <div className="era-list">{data.eras.map((era, i) => <button key={era.id} className={`era-link ${era.id === eraId ? 'active' : ''}`} aria-current={era.id === eraId ? 'true' : undefined} onClick={() => selectEra(era.id)}>
+          <span className="era-line" aria-hidden="true" /><span>{era.title.ru}</span><span className="era-count">{chronology.eventsInEra(era.id).length}</span><span className="sr-only">Эпоха {i + 1}</span>
+        </button>)}</div>
+      </div>
       <div className="nav-note"><Icon name="clock" size={19} /><p>Миллионы лет.<br />Одна хронология.</p><span>От древних цивилизаций<br />до Эры Индомитус</span></div>
     </nav>
     <section className="timeline-section" aria-labelledby="timeline-title">
       <div className="section-heading">
-        <div className="panel-controls" role="group" aria-label="Боковые панели">
-          <button className="icon-button" aria-label={navCollapsed ? 'Показать эпохи' : 'Скрыть эпохи'} title={navCollapsed ? 'Показать эпохи' : 'Скрыть эпохи'} aria-expanded={!navCollapsed} aria-controls="era-navigation" onClick={() => { trackGoal('panel_toggle', { panel: 'eras', expanded: navCollapsed }); setNavCollapsed(!navCollapsed); }}><Icon name="layers" /></button>
-          <button className="icon-button event-panel-toggle" aria-label={panelCollapsed ? 'Показать карточку события' : 'Скрыть карточку события'} title={panelCollapsed ? 'Показать карточку события' : 'Скрыть карточку события'} aria-expanded={!panelCollapsed} aria-controls="event-panel" onClick={() => { trackGoal('panel_toggle', { panel: 'event', expanded: panelCollapsed }); setPanelCollapsed(!panelCollapsed); }}><Icon name="book" /></button>
-        </div>
+        {navCollapsed && <button type="button" ref={openNavButton} className="icon-button panel-open panel-open--eras" aria-label="Показать эпохи" title="Показать эпохи" aria-expanded="false" aria-controls="era-navigation" onClick={() => toggleNav(true)}><Icon name="layers" /></button>}
+        {panelCollapsed && <button type="button" ref={openEventButton} className="icon-button panel-open panel-open--event" aria-label="Показать карточку события" title="Показать карточку события" aria-expanded="false" aria-controls="event-panel event-dialog" onClick={() => toggleEvent(true)}><Icon name="book" /></button>}
         <p className="eyebrow">Архив событий <span>/ {eraId === 'all' ? 'вся история' : 'выбранная эпоха'}</span></p><h1 id="timeline-title">{currentEra?.title.ru ?? 'История далёкого будущего'}</h1>
         <p className="section-description">{eraId === 'all' ? 'Проследите путь галактики — от древних войн до непроглядной тьмы 41-го тысячелетия.' : `${eventCount(events.length)} · Выберите событие, чтобы узнать его историю и проверить источники.`}</p>
       </div>
@@ -121,8 +136,7 @@ function Explorer({ chronology, orientation }: { chronology: Chronology; orienta
       <div className="timeline-bottom"><div className="timeline-legend"><span className="legend-dot" />{zoom === 0 ? 'Выберите эпоху для приближения' : zoom === 1 ? 'Порядок условный · промежутки не пропорциональны времени' : 'На шкале — известные годы и границы событий'}</div>
         <div className="event-navigation"><button className="icon-button" aria-label={overview ? 'Предыдущая эпоха' : 'Предыдущее событие'} disabled={navigationIndex <= 0} onClick={() => step(-1)}><Icon name="chevron-left" /></button><span aria-live="polite" aria-label={`${overview ? 'Эпоха' : 'Событие'} ${navigationIndex + 1} из ${navigationCount}`}>{String(navigationIndex + 1).padStart(2, '0')} / {navigationCount}</span><button className="icon-button" aria-label={overview ? 'Следующая эпоха' : 'Следующее событие'} disabled={navigationIndex >= navigationCount - 1} onClick={() => step(1)}><Icon name="chevron-right" /></button></div>
       </div>
-      {!overview && <button className="mobile-current-event" onClick={() => { trackGoal('event_select', { event_id: selectedId, interaction: 'read' }); setMobileOpen(true); }}><Icon name="book" size={18} /><span>{selectedEvent.title.ru}</span><span>Читать</span></button>}
     </section>
-    <EventPanel collapsed={panelCollapsed} chronology={chronology} selectedId={selectedId} groupIds={groupIds} mobileOpen={mobileOpen} onClose={closeMobile} onSelect={id => { trackGoal('event_select', { event_id: id, interaction: 'group' }); setSelectedId(id); }} />
+    <EventPanel collapsed={panelCollapsed} chronology={chronology} selectedId={selectedId} groupIds={groupIds} closeButton={closeEventButton} onClose={closeEvent} onSelect={id => { trackGoal('event_select', { event_id: id, interaction: 'group' }); setSelectedId(id); }} />
   </main>;
 }

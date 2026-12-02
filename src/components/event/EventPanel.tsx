@@ -1,30 +1,54 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import type { Chronology } from '../../lib/data/repository';
 import { dateTypeLabel, sourceUrl } from '../../lib/chronology/timeline';
 import { Icon } from '../common/Icon';
 import { trackGoal } from '../../lib/analytics/metrica';
 
-type Props = { collapsed: boolean; chronology: Chronology; selectedId: string; groupIds: string[]; mobileOpen: boolean; onClose: () => void; onSelect: (id: string) => void };
-export function EventPanel({ collapsed, chronology, selectedId, groupIds, mobileOpen, onClose, onSelect }: Props) {
+type Props = {
+  collapsed: boolean;
+  chronology: Chronology;
+  selectedId: string | null;
+  groupIds: string[];
+  closeButton: RefObject<HTMLButtonElement | null>;
+  onClose: () => void;
+  onSelect: (id: string) => void;
+};
+
+export function EventPanel({ collapsed, chronology, selectedId, groupIds, closeButton, onClose, onSelect }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const event = chronology.eventById.get(selectedId)!;
-  const era = chronology.data.eras.find(e => e.id === event.era)!;
-  useEffect(() => {
-    if (mobileOpen && window.matchMedia('(max-width: 760px)').matches) dialog.current?.showModal();
-    else dialog.current?.close();
-  }, [mobileOpen]);
-  useEffect(() => {
+  const event = selectedId === null ? undefined : chronology.eventById.get(selectedId);
+  const era = event && chronology.data.eras.find(e => e.id === event.era);
+  const eventNumber = event ? chronology.data.events.findIndex(e => e.id === event.id) + 1 : null;
+
+  useLayoutEffect(() => {
     const media = window.matchMedia('(max-width: 760px)');
-    const resize = () => { if (!media.matches && dialog.current?.open) { dialog.current.close(); onClose(); } };
-    media.addEventListener('change', resize);
-    return () => media.removeEventListener('change', resize);
-  }, [onClose]);
-  const content = (mobile: boolean) => <>
-    <div className="panel-heading"><span><Icon name="book" size={17} /> Событие</span>{mobile ? <button className="icon-button" aria-label="Закрыть событие" onClick={onClose}><Icon name="close" /></button> : <span className="panel-counter">{chronology.data.events.findIndex(e => e.id === event.id) + 1} / {chronology.data.events.length}</span>}</div>
+    const syncDialog = () => {
+      const element = dialog.current;
+      if (!element) return;
+      if (media.matches && !collapsed) {
+        if (!element.open) element.showModal();
+      } else if (element.open) {
+        element.close();
+      }
+    };
+    syncDialog();
+    media.addEventListener('change', syncDialog);
+    return () => media.removeEventListener('change', syncDialog);
+  }, [collapsed]);
+
+  const heading = (mobile: boolean) => (
+    <button type="button" className="panel-heading panel-collapse" ref={mobile ? undefined : closeButton} title="Скрыть карточку события"
+      aria-label="Скрыть карточку события" aria-expanded="true" aria-controls={mobile ? 'event-dialog' : 'event-panel'} onClick={onClose}>
+      <span><Icon name="book" size={17} /> Событие</span>
+      {eventNumber !== null && <span className="panel-counter">{eventNumber} / {chronology.data.events.length}</span>}
+      <Icon name="chevron-right" size={16} />
+    </button>
+  );
+  const content = event && era ? (
     <div className="panel-scroll" key={event.id}>
       {groupIds.length > 1 && <label className="group-picker">События в выбранном периоде
-        <select value={selectedId} onChange={e => onSelect(e.target.value)}>{groupIds.map(id => <option key={id} value={id}>{chronology.eventById.get(id)?.title.ru}</option>)}</select>
+        <select value={event.id} onChange={e => onSelect(e.target.value)}>{groupIds.map(id => <option key={id} value={id}>{chronology.eventById.get(id)?.title.ru}</option>)}</select>
       </label>}
       <p className="eyebrow panel-era">{era.title.ru}</p>
       <h2>{event.title.ru}</h2><p className="english-title" lang="en">{event.title.en}</p>
@@ -47,8 +71,16 @@ export function EventPanel({ collapsed, chronology, selectedId, groupIds, mobile
       </details>
       <p className="checked-date">Проверка источников: {new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(event.verification.reviewedAt))}</p>
     </div>
-  </>;
-  return <><aside id="event-panel" className="event-panel" aria-label="Карточка события" hidden={collapsed}>{content(false)}</aside>
-    {createPortal(<dialog className="event-dialog" ref={dialog} aria-label="Карточка события" onCancel={onClose} onClick={e => { if (e.target === e.currentTarget) onClose(); }}><div className="dialog-inner">{content(true)}</div></dialog>, document.body)}
+  ) : (
+    <div className="panel-scroll"><p className="panel-empty">Выберите событие на хронологии.</p></div>
+  );
+
+  return <>
+    <aside id="event-panel" className="event-panel" aria-label="Карточка события" hidden={collapsed}>{heading(false)}{content}</aside>
+    {createPortal(
+      <dialog id="event-dialog" className="event-dialog" ref={dialog} aria-label="Карточка события"
+        onCancel={e => { e.preventDefault(); onClose(); }} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
+        <div className="dialog-inner">{heading(true)}{content}</div>
+      </dialog>, document.body)}
   </>;
 }
