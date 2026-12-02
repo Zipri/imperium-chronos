@@ -112,13 +112,15 @@ function Explorer({ chronology, orientation }: { chronology: Chronology; orienta
       <button type="button" ref={closeNavButton} className="eyebrow nav-heading panel-collapse" title="Скрыть эпохи" aria-label="Скрыть эпохи — Навигация по эпохам" aria-expanded="true" aria-controls="era-navigation" onClick={() => toggleNav(false)}>
         <Icon name="chevron-left" size={16} /><span>Навигация по эпохам</span><Icon name="compass" size={17} />
       </button>
-      <div className="era-options">
-        <button className={`era-link all-eras ${eraId === 'all' ? 'active' : ''}`} aria-current={eraId === 'all' ? 'true' : undefined} onClick={() => selectEra('all')}><Icon name="layers" size={18} /><span>Вся история</span><span className="era-count">{data.eras.length}</span></button>
-        <div className="era-list">{data.eras.map((era, i) => <button key={era.id} className={`era-link ${era.id === eraId ? 'active' : ''}`} aria-current={era.id === eraId ? 'true' : undefined} onClick={() => selectEra(era.id)}>
-          <span className="era-line" aria-hidden="true" /><span>{era.title.ru}</span><span className="era-count">{chronology.eventsInEra(era.id).length}</span><span className="sr-only">Эпоха {i + 1}</span>
-        </button>)}</div>
+      <div className="era-scroll">
+        <div className="era-options">
+          <button className={`era-link all-eras ${eraId === 'all' ? 'active' : ''}`} aria-current={eraId === 'all' ? 'true' : undefined} onClick={() => selectEra('all')}><Icon name="layers" size={18} /><span>Вся история</span><span className="era-count">{data.eras.length}</span></button>
+          <div className="era-list">{data.eras.map((era, i) => <button key={era.id} className={`era-link ${era.id === eraId ? 'active' : ''}`} aria-current={era.id === eraId ? 'true' : undefined} onClick={() => selectEra(era.id)}>
+            <span>{era.title.ru}</span><span className="era-count">{chronology.eventsInEra(era.id).length}</span><span className="sr-only">Эпоха {i + 1}</span>
+          </button>)}</div>
+        </div>
+        <div className="nav-note"><p>Миллионы лет.<br />Одна хронология.</p><span>От древних цивилизаций<br />до Эры Индомитус</span></div>
       </div>
-      <div className="nav-note"><p>Миллионы лет.<br />Одна хронология.</p><span>От древних цивилизаций<br />до Эры Индомитус</span></div>
     </nav>
     <section className="timeline-section" aria-labelledby="timeline-title">
       <div className="section-heading">
