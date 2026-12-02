@@ -51,7 +51,7 @@
   .eyebrow { font-size: .75rem; line-height: 1.65; text-transform: uppercase; letter-spacing: .11em; color: var(--color-accent); font-weight: 500; }
   .nav-heading { @apply flex shrink-0 items-center border-b border-line text-left; gap: 6px; height: 64px; padding-inline: var(--nav-inset); color: #8e9a97; font-size: .6875rem; letter-spacing: .09em; white-space: nowrap; }
   .nav-heading > span { flex: 1; }
-  .era-scroll { @apply flex flex-1 flex-col; min-height: 0; overflow-y: auto; padding-bottom: 24px; scrollbar-width: thin; }
+  .era-scroll { @apply flex flex-1 flex-col; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; padding-bottom: 24px; scrollbar-width: thin; }
   .era-options { flex-shrink: 0; margin-inline: var(--nav-inset); padding-block: 12px; }
   .panel-collapse:hover { background: #202729; color: var(--color-ink); }
   .panel-collapse:focus-visible { outline-offset: -3px; }
