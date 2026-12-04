@@ -5,7 +5,7 @@ export const CONSENT_KEY = 'imperium-chronos.analytics-consent.v1';
 const SCRIPT_ID = 'imperium-chronos-metrica';
 type GoalParameters = {
   era_select: { era_id: string; interaction: 'open' | 'browse' };
-  event_select: { event_id: string; interaction: 'timeline' | 'step' | 'group' | 'read' };
+  event_select: { event_id: string; interaction: 'timeline' | 'step' | 'group' | 'read' | 'search' };
   source_open: { event_id: string; source_id: string };
   zoom_change: { level: number; era_id: string };
   orientation_change: { orientation: 'horizontal' | 'vertical' };
