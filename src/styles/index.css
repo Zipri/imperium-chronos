@@ -309,3 +309,29 @@
 .timeline-breadcrumbs li svg { flex: none; }
 .era-boundary { position: absolute; bottom: calc(100% + 4px); left: 0; width: 100%; color: #b4c6ba; font-size: .73rem; font-weight: 500; line-height: 1.15; pointer-events: none; }
 @media (max-width: 500px) { .view-switch button { padding-inline: 8px; } }
+
+.header-search-slot { width: clamp(190px, 24vw, 360px); min-width: 0; margin-left: auto; }
+.event-search { position: relative; }
+.event-search .search-trigger { display: none; }
+.search-field { display: flex; align-items: center; gap: 9px; padding: 0 10px; height: 38px; border: 1px solid #46524e; border-radius: 6px; background: #151c1e; color: #b7c3bb; }
+.search-field:focus-within { border-color: #b79d75; }
+.search-field input { min-width: 0; flex: 1; background: transparent; outline: 0; color: #e8e9e6; font-size: .875rem; }
+.search-field input::placeholder { color: #a4afa9; }
+.search-clear { display: grid; place-items: center; width: 28px; height: 30px; border-radius: 4px; }
+.search-results { position: absolute; z-index: 25; right: 0; top: calc(100% + 6px); width: max(100%, 340px); max-width: calc(100vw - 24px); max-height: min(45dvh, 360px); overflow: auto; overscroll-behavior: contain; border: 1px solid #49564f; border-radius: 7px; background: #1b2325; box-shadow: 0 10px 24px #0006; }
+.search-results li, .search-results p { padding: 9px 12px; font-size: .875rem; }
+.search-results li { cursor: pointer; }
+.search-results li[aria-selected=true], .search-results li:hover { background: #313b36; }
+.search-results small { display: block; margin-top: 2px; color: #b4bdb4; }
+.event-navigation[data-orientation=vertical] svg { transform: rotate(90deg); }
+@media (max-width: 760px) {
+  .app-header { position: relative; }
+  .header-search-slot { width: auto; }
+  .event-search { position: static; }
+  .event-search .search-trigger { display: inline-flex; }
+  .event-search .search-field { display: none; }
+  .event-search[data-expanded=true] .search-field { display: flex; position: absolute; inset: 12px 12px auto; height: 48px; z-index: 26; }
+  .search-results { top: 62px; inset-inline: 12px; width: auto; }
+  .timeline-bottom { gap: 6px; padding-inline: 8px; }
+  .event-navigation { gap: 1px; }
+}

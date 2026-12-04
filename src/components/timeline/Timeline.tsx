@@ -5,8 +5,8 @@ import { DateLabel } from '../common/DateLabel';
 import { imperialYear, displayDate, type DateFormat } from '../../lib/chronology/dates';
 import { eventCount } from '../../lib/chronology/timeline';
 
-type Props = { format: DateFormat; todayId?: string; year: number; model: TimelineModel; orientation: Orientation; selectedId: string | null; focusId: string; onSelect: (node: TimelineNode) => void };
-export function Timeline({ format, todayId, year, model, orientation, selectedId, focusId, onSelect }: Props) {
+type Props = { focusRequest: number; format: DateFormat; todayId?: string; year: number; model: TimelineModel; orientation: Orientation; selectedId: string | null; focusId: string; onSelect: (node: TimelineNode) => void };
+export function Timeline({ focusRequest, format, todayId, year, model, orientation, selectedId, focusId, onSelect }: Props) {
   const viewport = useRef<HTMLDivElement>(null);
   const [view, setView] = useState({ offset: 0, size: 1000 });
   const [activeIndex, setActiveIndex] = useState(0);
@@ -58,7 +58,7 @@ export function Timeline({ format, todayId, year, model, orientation, selectedId
       viewport.current.scrollTo({ left: horizontal ? offset : 0, top: horizontal ? 0 : offset, behavior: 'instant' });
     }
     previousLayout.current = { model, horizontal };
-  }, [model, horizontal, focusId]);
+  }, [model, horizontal, focusId, focusRequest]);
 
   useEffect(() => {
     if (pendingFocus.current) {

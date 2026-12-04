@@ -261,3 +261,57 @@ test('continuous timeline crosses era boundaries and returns to the selected eve
   await expect(terra).toBeInViewport();
   await expect(page.getByLabel('Событие 6 из 73', { exact: true })).toBeVisible();
 });
+
+test('boundary controls follow the current scope and keep details closed', async ({ page }) => {
+  await page.goto('./');
+  const button = (name: string) => page.getByRole('button', { name, exact: true });
+  await button('К последней эпохе').click();
+  await expect(page.getByLabel('Эпоха 7 из 7', { exact: true })).toBeVisible();
+  await expect(button('К последней эпохе')).toBeDisabled();
+  await button('К первой эпохе').click();
+  await page.getByTestId('timeline').getByRole('button', { name: /^Древняя галактическая история/ }).click();
+  await button('К последнему событию эпохи').click();
+  await expect(page.getByLabel('Событие 5 из 5', { exact: true })).toBeVisible();
+  await button('К первому событию эпохи').click();
+  await expect(page.getByLabel('Событие 1 из 5', { exact: true })).toBeVisible();
+  await button('Все события').click();
+  await button('К последнему событию истории').click();
+  await expect(page.getByLabel('Событие 73 из 73', { exact: true })).toBeVisible();
+  await button('К первому событию истории').click();
+  await expect(page.getByLabel('Событие 1 из 73', { exact: true })).toBeVisible();
+  await expect(button('Показать карточку события')).toBeVisible();
+});
+
+test('global live search supports both languages and opens results in the current mode', async ({ page, isMobile }) => {
+  await page.goto('./');
+  const input = page.getByRole('combobox', { name: 'Поиск событий' });
+  const startSearch = async () => {
+    if (!await input.isVisible()) await page.getByRole('button', { name: 'Найти событие', exact: true }).click();
+  };
+  await startSearch();
+  await input.fill('zzz');
+  await expect(page.getByText('Событий по этому запросу не найдено')).toBeVisible();
+  await page.getByRole('button', { name: 'Очистить поиск' }).click();
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue('');
+  await input.fill('prospero');
+  const result = page.getByRole('option', { name: /Сожжение Просперо/ });
+  await expect(result).toContainText('004.M31');
+  await expect(result).toContainText('Ересь Хоруса и Очищение');
+  await expect(page.getByLabel('Эпоха 1 из 7', { exact: true })).toBeVisible();
+  await input.press('Enter');
+  const panel = isMobile ? page.getByRole('dialog') : page.getByRole('complementary');
+  await expect(panel.getByRole('heading', { name: 'Сожжение Просперо' })).toBeVisible();
+  await page.getByRole('button', { name: 'Скрыть карточку события' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ересь Хоруса и Очищение');
+  await page.getByRole('button', { name: 'Все события', exact: true }).click();
+  await page.getByRole('button', { name: 'Земная запись' }).click();
+  await startSearch();
+  await input.fill('ПРОСПЕРО');
+  await expect(result).toContainText(/30\s004/);
+  await result.click();
+  await expect(panel.getByRole('heading', { name: 'Сожжение Просперо' })).toBeVisible();
+  await page.getByRole('button', { name: 'Скрыть карточку события' }).click();
+  await expect(page.getByRole('button', { name: 'Все события', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('timeline').locator('[data-node-id="burning-prospero"]')).toBeInViewport();
+});
