@@ -1,3 +1,4 @@
+import { coordinate } from '../chronology/dates';
 import { z } from 'zod';
 
 const text = z.string().trim().min(1);
@@ -5,10 +6,10 @@ const id = text.regex(/^[a-z0-9_-]+$/);
 const title = z.object({ ru: text, en: text });
 const point = z.object({
   millennium: z.number().int().positive(),
-  yearWithinMillennium: z.number().int().min(1).max(999),
+  yearWithinMillennium: z.number().int().min(0).max(999),
   partOfYear: z.enum(['early', 'middle', 'late', 'early_to_middle']).nullable(),
   coordinate: z.number().int(),
-}).refine(p => p.coordinate === (p.millennium - 1) * 1000 + p.yearWithinMillennium, 'Неверная координата имперского года');
+}).refine(p => p.coordinate === coordinate(p.millennium, p.yearWithinMillennium), 'Неверная координата имперского года');
 
 export const dateSchema = z.object({
   type: z.enum(['point', 'interval', 'period', 'relative', 'unknown', 'disputed']),
@@ -28,7 +29,7 @@ export const dateSchema = z.object({
   }).nullable(),
   duration: z.object({ years: z.number().positive(), precision: text }).nullable(),
   status: text, note: text.nullable(),
-  claims: z.array(z.object({ sourceId: id, label: text, status: text })),
+  claims: z.array(z.object({ sourceId: id, label: text, status: text, endYear: z.number().int().positive().optional(), year: z.number().int().positive().optional() })),
 }).superRefine((d, ctx) => {
   const fail = (message: string) => ctx.addIssue({ code: 'custom', message });
   const presence = [d.point !== null, d.start !== null || d.end !== null, d.period !== null, d.relative !== null];
@@ -62,7 +63,7 @@ export const eventSchema = z.object({
 export const datasetSchema = z.object({
   schemaVersion: z.literal('2.0.0'), datasetVersion: text, researchAsOf: z.iso.date(), readerNotice: text,
   originOfUniverse: z.object({ displayLabel: text, date: text, timelineTreatment: text, isHistoricalEventInDataset: z.literal(false) }),
-  eras: z.array(z.object({ id, title })).min(1),
+  eras: z.array(z.object({ id, title, dating: z.object({ label: text, evidenceEvents: z.array(id).min(1) }).optional() })).min(1),
   dateModel: z.object({ relativeContexts: z.record(z.string(), text) }).passthrough(),
   events: z.array(eventSchema).min(1), sources: z.array(sourceSchema).min(1),
 }).passthrough().superRefine((data, ctx) => {
@@ -77,6 +78,11 @@ export const datasetSchema = z.object({
   const sources = new Set(data.sources.map(s => s.id));
   const events = new Set(data.events.map(e => e.id));
   const eras = new Set(data.eras.map(e => e.id));
+  for (const era of data.eras) {
+    for (const eventId of era.dating?.evidenceEvents ?? []) {
+      if (!data.events.some(event => event.id === eventId && event.era === era.id)) fail(`${era.id}: неверный источник датировки эпохи`);
+    }
+  }
   for (const event of data.events) {
     if (!eras.has(event.era)) fail(`${event.id}: неизвестная эпоха`);
     unique(event.sourceIds, `источники ${event.id}`);

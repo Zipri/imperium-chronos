@@ -1,5 +1,8 @@
 import type { ChronologyEvent, Era, Reference, Source } from '../validation/schema';
 
+import { imperialYear, shortDate } from './dates';
+export { imperialYear } from './dates';
+
 export type Zoom = 0 | 1 | 2 | 3;
 export type Orientation = 'horizontal' | 'vertical';
 export type TimelineNode = { id: string; title: string; subtitle: string; label: string; eventIds: string[]; eraId: string; position: number; kind: 'era' | 'event' | 'date' | 'undated' };
@@ -19,18 +22,13 @@ export function calendarAnchor(event: ChronologyEvent) {
   return null;
 }
 
-export function imperialYear(coordinate: number) {
-  const millennium = Math.floor((coordinate - 1) / 1000) + 1;
-  return `${String(coordinate - (millennium - 1) * 1000).padStart(3, '0')}.M${millennium}`;
-}
-
 export function makeTimeline(events: ChronologyEvent[], eras: Era[], zoom: Zoom, orientation: Orientation): TimelineModel {
-  const gap = orientation === 'horizontal' ? 290 : 172;
+  const gap = orientation === 'horizontal' ? 290 : 230;
   if (zoom === 0) {
     const nodes: TimelineNode[] = eras.flatMap(era => {
       const items = events.filter(e => e.era === era.id);
       return items.length ? [{ id: `era-${era.id}`, title: era.title.ru, subtitle: era.title.en,
-        label: eventCount(items.length), eventIds: items.map(e => e.id),
+        label: era.dating?.label ?? 'Период не установлен', eventIds: items.map(e => e.id),
         eraId: era.id, position: 0, kind: 'era' as const }] : [];
     });
     nodes.forEach((n, i) => { n.position = 170 + i * gap; });
@@ -38,7 +36,7 @@ export function makeTimeline(events: ChronologyEvent[], eras: Era[], zoom: Zoom,
   }
   if (zoom === 1) {
     const nodes: TimelineNode[] = events.map((e, i) => ({ id: e.id, title: e.title.ru, subtitle: e.title.en,
-      label: e.date.label, eventIds: [e.id], eraId: e.era, position: 170 + i * gap, kind: 'event' }));
+      label: shortDate(e.date), eventIds: [e.id], eraId: e.era, position: 170 + i * gap, kind: 'event' }));
     return { nodes, extent: Math.max(600, nodes.length * gap + 110), calendar: false, ticks: [] as { position: number; label: string }[] };
   }
   const dated = events.flatMap(e => { const anchor = calendarAnchor(e); return anchor ? [{ event: e, ...anchor }] : []; });

@@ -16,8 +16,8 @@
   },
   "chronologyPolicy": {
     "calendar": "Имперские даты сохранены в форме год внутри тысячелетия + номер тысячелетия. Это не даты публикации.",
-    "numericCoordinates": "Для подтверждённых годов 001–999: coordinate = (millennium - 1) * 1000 + yearWithinMillennium. Например, 014.M31 = 30014. Это служебная координата, а не дополнительное свидетельство.",
-    "millenniumBoundaries": "Для данных только с номером тысячелетия числовые границы не выдумываются. Неоднозначный год 000 и правила его преобразования в этой версии не используются.",
+    "numericCoordinates": "001–999: (M − 1) × 1000 + год. 000: M × 1000.",
+    "millenniumBoundaries": "В интерфейсе 000 обозначает последний год тысячелетия: 3000 = 000.M3. Границы календарного тысячелетия не являются точными датами события.",
     "point": "point — год/часть года, к которому источник относит событие. Не утверждает нулевую или одногодичную длительность войны.",
     "interval": "start/end — известные границы длительности события. null означает неизвестную границу, а не автоматически бесконечность или настоящее время.",
     "period": "period.meaning=occurrence_window — окно, в котором произошло событие; approximate_extent — обзорные границы самой эпохи. Ни одно не задаёт точные годы.",
@@ -81,6 +81,12 @@
       "title": {
         "ru": "Древняя галактическая история",
         "en": "Ancient Galactic History"
+      },
+      "dating": {
+        "label": "До появления человечества",
+        "evidenceEvents": [
+          "war-in-heaven"
+        ]
       }
     },
     {
@@ -88,6 +94,13 @@
       "title": {
         "ru": "Человечество до Великого крестового похода",
         "en": "Humanity before the Great Crusade"
+      },
+      "dating": {
+        "label": "От Эры Терры до войн Объединения · M1–M30",
+        "evidenceEvents": [
+          "age-of-terra",
+          "unification-wars"
+        ]
       }
     },
     {
@@ -95,6 +108,12 @@
       "title": {
         "ru": "Великий крестовый поход",
         "en": "Great Crusade"
+      },
+      "dating": {
+        "label": "M30 — начало M31",
+        "evidenceEvents": [
+          "great-crusade"
+        ]
       }
     },
     {
@@ -102,6 +121,13 @@
       "title": {
         "ru": "Ересь Хоруса и Очищение",
         "en": "Horus Heresy and the Scouring"
+      },
+      "dating": {
+        "label": "Начало M31 · датированные события до 019.M31",
+        "evidenceEvents": [
+          "horus-heresy",
+          "iron-cage"
+        ]
       }
     },
     {
@@ -109,6 +135,12 @@
       "title": {
         "ru": "История Империума после Ереси",
         "en": "Post-Heresy Imperium"
+      },
+      "dating": {
+        "label": "После Ереси · от M31",
+        "evidenceEvents": [
+          "second-founding"
+        ]
       }
     },
     {
@@ -116,6 +148,13 @@
       "title": {
         "ru": "События M41",
         "en": "Events of M41"
+      },
+      "dating": {
+        "label": "M41",
+        "evidenceEvents": [
+          "first-armageddon",
+          "third-tyrannic-war"
+        ]
       }
     },
     {
@@ -123,6 +162,13 @@
       "title": {
         "ru": "Великий Разлом и Эра Индомитус",
         "en": "Great Rift and Era Indomitus"
+      },
+      "dating": {
+        "label": "Конец M41 и после Великого Разлома",
+        "evidenceEvents": [
+          "fall-of-cadia",
+          "great-rift"
+        ]
       }
     }
   ],

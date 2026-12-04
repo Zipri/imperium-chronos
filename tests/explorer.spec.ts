@@ -216,3 +216,20 @@ test('expanded era reaches its last added event and retains its source and uncer
   await expect(page.getByLabel('Событие 17 из 17', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Следующее событие' })).toBeDisabled();
 });
+
+test('today belongs to the existing era and date format survives navigation', async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2026, 11, 4, 12));
+  await page.goto('./');
+  const timeline = page.getByTestId('timeline');
+  const marked = timeline.locator('.contains-today');
+  await expect(marked.locator('.today-mark')).toHaveText('Сегодня на Земле · 026.M3');
+  await page.getByRole('button', { name: 'Земная запись' }).click();
+  await expect(marked.locator('.today-mark')).toHaveText('Сегодня на Земле · 2026');
+  await marked.locator('.event-tile').click();
+  await expect(marked.locator('.tile-title')).toHaveText('Эра Терры');
+  await expect(marked.locator('.axis-caption')).toContainText(/Примерно 1–15\s000/);
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Земная запись' })).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('.date-controls .calendar-help').click();
+  await expect(page.locator('.date-controls [role=tooltip]')).toContainText('3000 = 000.M3');
+});

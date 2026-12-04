@@ -13,7 +13,7 @@ describe('chronology expansion release', () => {
   it('preserves the original 46 records and keeps the published JSON in sync', () => {
     const original = datasetSchema.parse(snapshot('0.2'));
     for (const event of original.events) {
-      expect(data.events.find(e => e.id === event.id)).toEqual(event);
+      expect(data.events.find(e => e.id === event.id)).toMatchObject(event);
     }
     expect({ ...data, events: [...data.events].sort((a, b) => a.order - b.order) })
       .toEqual(datasetSchema.parse(snapshot('0.3')));

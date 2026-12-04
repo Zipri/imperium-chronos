@@ -1,8 +1,12 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { visibleNodes, type Orientation, type TimelineModel, type TimelineNode } from '../../lib/chronology/timeline';
 
-type Props = { model: TimelineModel; orientation: Orientation; selectedId: string | null; focusId: string; onSelect: (node: TimelineNode) => void };
-export function Timeline({ model, orientation, selectedId, focusId, onSelect }: Props) {
+import { DateLabel } from '../common/DateLabel';
+import { imperialYear, displayDate, type DateFormat } from '../../lib/chronology/dates';
+import { eventCount } from '../../lib/chronology/timeline';
+
+type Props = { format: DateFormat; todayId?: string; year: number; model: TimelineModel; orientation: Orientation; selectedId: string | null; focusId: string; onSelect: (node: TimelineNode) => void };
+export function Timeline({ format, todayId, year, model, orientation, selectedId, focusId, onSelect }: Props) {
   const viewport = useRef<HTMLDivElement>(null);
   const [view, setView] = useState({ offset: 0, size: 1000 });
   const [activeIndex, setActiveIndex] = useState(0);
@@ -79,21 +83,26 @@ export function Timeline({ model, orientation, selectedId, focusId, onSelect }: 
     onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}>
     <div className="timeline-canvas" style={horizontal ? { width: model.extent } : { height: model.extent }}>
       <div className={`timeline-axis ${model.calendar ? 'calendar-axis' : ''}`} aria-hidden="true" />
-      {ticks.map(tick => <div key={tick.position} className="calendar-tick" style={horizontal ? { left: tick.position } : { top: tick.position }} aria-hidden="true"><span>{tick.label}</span></div>)}
+      {ticks.map(tick => <div key={tick.position} className="calendar-tick" style={horizontal ? { left: tick.position } : { top: tick.position }} ><span><DateLabel label={tick.label} format={format} /></span></div>)}
       {rendered.map(node => {
         const index = model.nodes.indexOf(node);
         const selected = selectedId !== null && node.eventIds.includes(selectedId);
-        return <div key={node.id} className={`timeline-node ${index % 2 ? 'below' : 'above'} ${selected ? 'selected' : ''} ${node.kind}`}
+        const today = todayId !== undefined && node.eventIds.includes(todayId);
+        const title = displayDate(node.title, format);
+        return <div key={node.id} className={`timeline-node ${index % 2 ? 'below' : 'above'} ${selected ? 'selected' : ''} ${node.kind} ${today ? 'contains-today' : ''}`}
           style={horizontal ? { left: node.position } : { top: node.position }}>
           <span className="node-stem" aria-hidden="true" /><span className="node-dot" aria-hidden="true" />
           <button className="event-tile" data-node-id={node.id} tabIndex={index === activeIndex ? 0 : -1}
-            aria-pressed={selected} aria-label={`${node.title}. ${node.label}`}
+            aria-pressed={selected} aria-label={`${title}. ${displayDate(node.label, format)}${today ? '. Сегодня на Земле' : ''}`}
             onFocus={() => setActiveIndex(index)} onClick={() => onSelect(node)}>
-            <span className="tile-date">{node.label}</span>
-            <span className="tile-title">{node.title}</span>
+            {node.kind === 'era' && <span className="tile-date">{eventCount(node.eventIds.length)}</span>}
+            <span className="tile-title">{title}</span>
             <span className="tile-subtitle">{node.subtitle}</span>
             <span className="tile-action">{node.kind === 'era' ? 'Рассмотреть эпоху' : node.eventIds.length > 1 ? 'Выбрать событие' : 'О событии'}<span aria-hidden="true">＋</span></span>
           </button>
+          <div className="axis-caption"><DateLabel label={node.label} format={format} />
+            {today && <span className="today-mark">Сегодня на Земле · {displayDate(imperialYear(year), format)}</span>}
+          </div>
         </div>;
       })}
     </div>

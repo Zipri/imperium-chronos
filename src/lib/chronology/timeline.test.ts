@@ -2,6 +2,16 @@ import { describe, it, expect } from 'vitest';
 import { readData } from '../../../scripts/read-data';
 import { createChronology } from '../data/repository';
 import { calendarAnchor, imperialYear, makeTimeline, sourceUrl, visibleNodes } from './timeline';
+import { coordinate, displayDate } from './dates';
+
+it('round trips the adopted millennium boundary and preserves disputed alternatives', () => {
+  for (const [year, value] of [[2999, '999.M3'], [3000, '000.M3'], [3001, '001.M4']] as const) {
+    expect(imperialYear(year)).toBe(value);
+    expect(displayDate(value, 'earth')).toBe(String(year));
+  }
+  expect(coordinate(3, 0)).toBe(3000);
+  expect(displayDate('008 или 009.M31', 'earth').replace(/\s/g, '')).toBe('30008или30009');
+});
 const repo = createChronology(readData());
 describe('historical coordinates and navigation', () => {
   it('never turns approximate or relative dates into absolute years', () => {

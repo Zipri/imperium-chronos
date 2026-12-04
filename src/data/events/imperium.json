@@ -461,7 +461,8 @@
         {
           "sourceId": "epoch_koronus",
           "label": "995.M40 — Macharian Conquests",
-          "status": "reported_not_adopted"
+          "status": "reported_not_adopted",
+          "year": 39995
         },
         {
           "sourceId": "macharian_bl_listing",

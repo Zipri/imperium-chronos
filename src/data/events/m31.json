@@ -491,12 +491,14 @@
         {
           "sourceId": "wars_of_retribution_extract",
           "label": "Наступление Несущих Слово отражено в конце 008.M31 (PDF, стр. 6).",
-          "status": "explicit_phase_endpoint"
+          "status": "explicit_phase_endpoint",
+          "endYear": 30008
         },
         {
           "sourceId": "wars_of_retribution_extract",
           "label": "Теневой крестовый поход отражён в 009.M31 (PDF, стр. 2).",
-          "status": "explicit_campaign_endpoint"
+          "status": "explicit_campaign_endpoint",
+          "endYear": 30009
         }
       ]
     },

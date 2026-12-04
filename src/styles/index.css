@@ -274,3 +274,28 @@
 .analytics-choice { flex: 1 1 155px; padding: 10px 12px; min-height: 44px; border: 1px solid #8e8067; border-radius: 6px; font-size: .875rem; color: #e1d6c4; background: #242c27; }
 .analytics-choice:hover { background: #313d32; }
 .analytics-choice:disabled { opacity: .5; cursor: default; }
+
+/* Align each reading label with its point on the axis. */
+.horizontal .below .event-tile { top: auto; bottom: 28px; }
+.horizontal .below .node-stem { top: -28px; }
+.horizontal .timeline-axis, .horizontal .timeline-node, .horizontal .calendar-tick { top: 57%; }
+.axis-caption { position: absolute; color: #d3bd96; font-size: .875rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.horizontal .axis-caption { top: 14px; left: -125px; width: 250px; text-align: center; }
+.vertical .event-tile { top: auto; bottom: 9px; min-height: 0; }
+.vertical .axis-caption { top: 9px; left: 24px; right: 0; max-width: 425px; }
+.today-mark { display: table; margin-top: 6px; padding: 3px 9px; border-radius: 4px; background: #294439; color: #daf3dc; font-weight: 600; font-size: .78rem; }
+.horizontal .today-mark { margin-inline: auto; }
+.contains-today .node-dot { background: #b6e0bd; box-shadow: 0 0 0 2px #87aa92, 0 0 0 6px #87aa9226; }
+.date-controls { display: flex; align-items: center; gap: 7px; margin-left: auto; flex-wrap: nowrap; white-space: nowrap; }
+.date-controls-label { color: #b1bdb5; font-size: .75rem; }
+.date-switch { display: flex; background: #101516; border: 1px solid #3a4541; border-radius: 6px; padding: 2px; }
+.date-switch button { font-size: .8rem; font-variant-numeric: tabular-nums; line-height: 1.4; padding: 5px 8px; color: #a7b6ac; border-radius: 4px; }
+.date-switch button[aria-pressed=true] { color: #f0d7b0; background: #34372d; }
+.calendar-help { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; width: 19px; height: 19px; border: 1px solid #77847c; border-radius: 50%; color: #bdc7be; font: 600 12px/1 sans-serif; margin-inline-start: 3px; }
+.calendar-explanation:popover-open { position: fixed; inset: auto; margin: 0; max-width: min(300px, calc(100vw - 16px)); padding: 10px 12px; border: 1px solid #56645c; border-radius: 6px; background: #202a27; color: #e2e8de; font-size: .8rem; line-height: 1.5; text-align: left; white-space: normal; }
+.calendar-tick .calendar-help { pointer-events: auto; }
+.timeline-toolbar { flex-wrap: wrap; column-gap: 12px; row-gap: 5px; }
+@media (max-width: 960px) { .timeline-toolbar .scale-caption { display: none; } }
+@media (max-width: 500px) { .date-controls { gap: 3px; } .date-controls-label { position: absolute; width: 1px; overflow: hidden; clip-path: inset(50%); } .date-switch button { padding: 5px 6px; } .timeline-toolbar { padding-inline: 10px; } }
+
+.date-switch small { display: block; font-size: .62rem; line-height: 1.2; }
