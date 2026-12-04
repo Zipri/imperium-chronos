@@ -5,7 +5,7 @@ export { imperialYear } from './dates';
 
 export type Zoom = 0 | 1 | 2 | 3;
 export type Orientation = 'horizontal' | 'vertical';
-export type TimelineNode = { id: string; title: string; subtitle: string; label: string; eventIds: string[]; eraId: string; position: number; kind: 'era' | 'event' | 'date' | 'undated' };
+export type TimelineNode = { id: string; title: string; subtitle: string; label: string; eventIds: string[]; eraId: string; eraLabel?: string; position: number; kind: 'era' | 'event' | 'date' | 'undated' };
 export type TimelineModel = { nodes: TimelineNode[]; extent: number; calendar: boolean; ticks: { position: number; label: string }[] };
 export const ZOOM_LABELS = ['Эпохи', 'События', 'Столетия', 'Годы'] as const;
 export function eventCount(count: number) {
@@ -22,7 +22,7 @@ export function calendarAnchor(event: ChronologyEvent) {
   return null;
 }
 
-export function makeTimeline(events: ChronologyEvent[], eras: Era[], zoom: Zoom, orientation: Orientation): TimelineModel {
+export function makeTimeline(events: ChronologyEvent[], eras: Era[], zoom: Zoom, orientation: Orientation, { showEraLabels = false } = {}): TimelineModel {
   const gap = orientation === 'horizontal' ? 290 : 230;
   if (zoom === 0) {
     const nodes: TimelineNode[] = eras.flatMap(era => {
@@ -35,7 +35,9 @@ export function makeTimeline(events: ChronologyEvent[], eras: Era[], zoom: Zoom,
     return { nodes, extent: Math.max(600, nodes.length * gap + 110), calendar: false, ticks: [] as { position: number; label: string }[] };
   }
   if (zoom === 1) {
+    const eraTitles = new Map(eras.map(era => [era.id, era.title.ru]));
     const nodes: TimelineNode[] = events.map((e, i) => ({ id: e.id, title: e.title.ru, subtitle: e.title.en,
+      eraLabel: showEraLabels && e.era !== events[i - 1]?.era ? eraTitles.get(e.era) : undefined,
       label: shortDate(e.date), eventIds: [e.id], eraId: e.era, position: 170 + i * gap, kind: 'event' }));
     return { nodes, extent: Math.max(600, nodes.length * gap + 110), calendar: false, ticks: [] as { position: number; label: string }[] };
   }

@@ -299,3 +299,13 @@
 @media (max-width: 500px) { .date-controls { gap: 3px; } .date-controls-label { position: absolute; width: 1px; overflow: hidden; clip-path: inset(50%); } .date-switch button { padding: 5px 6px; } .timeline-toolbar { padding-inline: 10px; } }
 
 .date-switch small { display: block; font-size: .62rem; line-height: 1.2; }
+
+.view-switch { display: inline-flex; flex: none; padding: 2px; border: 1px solid #3a4541; border-radius: 6px; background: #101516; }
+.view-switch button { padding: 7px 10px; border-radius: 4px; color: #b0bcb2; font-size: .8125rem; white-space: nowrap; }
+.view-switch button[aria-pressed=true] { color: #f0d7b0; background: #34372d; }
+.timeline-toolbar .timeline-breadcrumbs { flex: 1 0 100%; min-width: 0; border: 0; background: transparent; }
+.timeline-breadcrumbs ol { padding: 0; min-height: 0; }
+.timeline-breadcrumbs li:first-child { flex: none; }
+.timeline-breadcrumbs li svg { flex: none; }
+.era-boundary { position: absolute; bottom: calc(100% + 4px); left: 0; width: 100%; color: #b4c6ba; font-size: .73rem; font-weight: 500; line-height: 1.15; pointer-events: none; }
+@media (max-width: 500px) { .view-switch button { padding-inline: 8px; } }

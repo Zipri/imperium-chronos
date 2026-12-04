@@ -49,3 +49,14 @@ describe('historical coordinates and navigation', () => {
     expect(sourceUrl(repo.sourceById.get(reference.sourceId)!, reference)).toMatch(/#page=7$/);
   });
 });
+
+it('labels era changes in reading order before virtualizing the continuous timeline', () => {
+  const { events, eras } = repo.data;
+  const { nodes } = makeTimeline(events, eras, 1, 'vertical', { showEraLabels: true });
+  expect(nodes.map(node => node.id)).toEqual(events.map(event => event.id));
+  for (const [index, node] of nodes.entries()) {
+    const startsGroup = node.eraId !== nodes[index - 1]?.eraId;
+    expect(node.eraLabel).toBe(startsGroup ? eras.find(era => era.id === node.eraId)!.title.ru : undefined);
+  }
+  expect(visibleNodes(nodes, nodes[2].position, 240, 0)[0].eraLabel).toBeUndefined();
+});

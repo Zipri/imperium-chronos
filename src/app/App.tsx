@@ -43,6 +43,8 @@ export function App() {
   </div>;
 }
 
+type TimelineView = { kind: 'overview' } | { kind: 'era'; eraId: string } | { kind: 'all'; returnToOverview: boolean };
+
 function Explorer({ chronology, orientation, aboutOpen, onAbout }: {
   chronology: Chronology;
   orientation: 'horizontal' | 'vertical';
@@ -69,7 +71,9 @@ function Explorer({ chronology, orientation, aboutOpen, onAbout }: {
   const period = terra?.date.period;
   const millennium = Math.ceil(year / 1000);
   const todayId = period && millennium >= period.fromMillennium && millennium <= period.toMillennium ? terra?.id : undefined;
-  const [eraId, setEraId] = useState('all');
+  const [view, setView] = useState<TimelineView>({ kind: 'overview' });
+  const eraId = view.kind === 'era' ? view.eraId : null;
+  const allEvents = view.kind === 'all';
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [focusId, setFocusId] = useState(data.events[0].id);
   const [groupIds, setGroupIds] = useState<string[]>([]);
@@ -81,10 +85,10 @@ function Explorer({ chronology, orientation, aboutOpen, onAbout }: {
   const closeEventButton = useRef<HTMLButtonElement>(null);
   const selectedEvent = selectedId === null ? undefined : chronology.eventById.get(selectedId);
   const currentEra = data.eras.find(e => e.id === eraId);
-  const overview = eraId === 'all';
-  const activeEra = overview ? selectedEvent?.era ?? data.events[0].era : eraId;
-  const events = useMemo(() => overview ? data.events : data.events.filter(e => e.era === eraId), [data.events, eraId, overview]);
-  const model = useMemo(() => makeTimeline(events, data.eras, overview ? 0 : 1, orientation), [events, data.eras, overview, orientation]);
+  const overview = view.kind === 'overview';
+  const activeEra = eraId ?? selectedEvent?.era ?? data.events[0].era;
+  const events = useMemo(() => eraId === null ? data.events : data.events.filter(e => e.era === eraId), [data.events, eraId]);
+  const model = useMemo(() => makeTimeline(events, data.eras, overview ? 0 : 1, orientation, { showEraLabels: allEvents }), [events, data.eras, overview, orientation, allEvents]);
   const toggleNav = (expanded: boolean) => {
     trackGoal('panel_toggle', { panel: 'eras', expanded });
     setNavCollapsed(!expanded);
@@ -98,20 +102,33 @@ function Explorer({ chronology, orientation, aboutOpen, onAbout }: {
   const closeEvent = useCallback(() => toggleEvent(false), [toggleEvent]);
   const selectEra = (id: string) => {
     trackGoal('era_select', { era_id: id, interaction: 'open' });
-    setEraId(id);
+    setView(id === 'all' ? { kind: 'overview' } : { kind: 'era', eraId: id });
     const event = id === 'all' ? data.events[0] : chronology.eventsInEra(id)[0];
     setSelectedId(event.id); setFocusId(event.id); setGroupIds([event.id]);
   };
   const showOverview = () => {
     trackGoal('zoom_change', { level: 0, era_id: activeEra });
-    setEraId('all');
+    setView({ kind: 'overview' });
     if (selectedId !== null) setFocusId(selectedId);
+  };
+  const switchMode = () => {
+    if (view.kind === 'all') {
+      setView(view.returnToOverview ? { kind: 'overview' } : { kind: 'era', eraId: activeEra });
+    } else {
+      setView({ kind: 'all', returnToOverview: overview });
+    }
+    if (selectedId) setFocusId(selectedId);
+  };
+  const selectEvent = (id: string, ids: string[]) => {
+    if (view.kind === 'all' && view.returnToOverview) setView({ kind: 'all', returnToOverview: false });
+    setSelectedId(id);
+    setGroupIds(ids);
   };
   const selectNode = (node: TimelineNode) => {
     if (node.kind === 'era') { selectEra(node.eraId); return; }
     const id = selectedId !== null && node.eventIds.includes(selectedId) ? selectedId : node.eventIds[0];
     trackGoal('event_select', { event_id: id, interaction: 'timeline' });
-    setSelectedId(id); setGroupIds(node.eventIds); setPanelCollapsed(false);
+    selectEvent(id, node.eventIds); setPanelCollapsed(false);
   };
   const selectedEraIndex = data.eras.findIndex(era => era.id === activeEra);
   const eventNavigationIndex = events.findIndex(e => e.id === (selectedId ?? focusId));
@@ -126,7 +143,7 @@ function Explorer({ chronology, orientation, aboutOpen, onAbout }: {
       return;
     }
     const next = events[eventNavigationIndex + direction];
-    if (next) { trackGoal('event_select', { event_id: next.id, interaction: 'step' }); setSelectedId(next.id); setFocusId(next.id); setGroupIds([next.id]); }
+    if (next) { trackGoal('event_select', { event_id: next.id, interaction: 'step' }); selectEvent(next.id, [next.id]); setFocusId(next.id); }
   };
   const navigationIndex = overview ? selectedEraIndex : eventNavigationIndex;
   const navigationCount = overview ? data.eras.length : events.length;
@@ -137,7 +154,7 @@ function Explorer({ chronology, orientation, aboutOpen, onAbout }: {
       </button>
       <div className="era-scroll">
         <div className="era-options">
-          <button className={`era-link all-eras ${eraId === 'all' ? 'active' : ''}`} aria-current={eraId === 'all' ? 'true' : undefined} onClick={() => selectEra('all')}><Icon name="layers" size={18} /><span>Вся история</span><span className="era-count">{data.eras.length}</span></button>
+          <button className={`era-link all-eras ${overview ? 'active' : ''}`} aria-current={overview ? 'true' : undefined} onClick={() => selectEra('all')}><Icon name="layers" size={18} /><span>Вся история</span><span className="era-count">{data.eras.length}</span></button>
           <div className="era-list">{data.eras.map((era, i) => <button key={era.id} className={`era-link ${era.id === eraId ? 'active' : ''}`} aria-current={era.id === eraId ? 'true' : undefined} onClick={() => selectEra(era.id)}>
             <span>{displayDate(era.title.ru, format)}</span><span className="era-count">{chronology.eventsInEra(era.id).length}</span><span className="sr-only">Эпоха {i + 1}</span>
           </button>)}</div>
@@ -150,16 +167,14 @@ function Explorer({ chronology, orientation, aboutOpen, onAbout }: {
         <div className="section-heading">
           {navCollapsed && <button type="button" ref={openNavButton} className="icon-button panel-open panel-open--eras" aria-label="Показать эпохи" title="Показать эпохи" aria-expanded="false" aria-controls="era-navigation" onClick={() => toggleNav(true)}><Icon name="compass" /></button>}
           {panelCollapsed && <button type="button" ref={openEventButton} className="icon-button panel-open panel-open--event" aria-label="Показать карточку события" title="Показать карточку события" aria-expanded="false" aria-controls="event-panel event-dialog" onClick={() => toggleEvent(true)}><Icon name="book" /></button>}
-          <p className="eyebrow">Архив событий <span>/ {eraId === 'all' ? 'вся история' : 'выбранная эпоха'}</span></p><h1 id="timeline-title">{currentEra ? displayDate(currentEra.title.ru, format) : 'История далёкого будущего'}</h1>
-          <p className="section-description">{eraId === 'all' ? 'Проследите путь галактики — от древних войн до непроглядной тьмы 41-го тысячелетия.' : `${eventCount(events.length)} · Выберите событие, чтобы узнать его историю и проверить источники.`}</p>
+          <p className="eyebrow">Архив событий <span>/ {eraId === null ? 'вся история' : 'выбранная эпоха'}</span></p><h1 id="timeline-title">{currentEra ? displayDate(currentEra.title.ru, format) : allEvents ? 'Все события' : 'История далёкого будущего'}</h1>
+          <p className="section-description">{overview ? 'Проследите путь галактики — от древних войн до непроглядной тьмы 41-го тысячелетия.' : `${eventCount(events.length)} · Выберите событие, чтобы узнать его историю и проверить источники.`}</p>
         </div>
         <div className="timeline-toolbar">
-          <nav className="timeline-breadcrumbs" aria-label="Уровни хронологии">
-            <ol>
-              <li>{overview ? <span aria-current="page">Эпохи</span> : <button type="button" onClick={showOverview}>Эпохи</button>}</li>
-              {!overview && <li><Icon name="chevron-right" size={14} /><span aria-current="page">События</span></li>}
-            </ol>
-          </nav>
+          <div className="view-switch" role="group" aria-label="Режим просмотра">
+            <button type="button" aria-pressed={!allEvents} onClick={() => { if (allEvents) switchMode(); }}>По эпохам</button>
+            <button type="button" aria-pressed={allEvents} onClick={() => { if (!allEvents) switchMode(); }}>Все события</button>
+          </div>
           <span className="scale-caption">Условная шкала времени</span>
           <div className="date-controls">
             <span className="date-controls-label">Формат года</span>
@@ -173,6 +188,12 @@ function Explorer({ chronology, orientation, aboutOpen, onAbout }: {
             </div>
             <CalendarHelp explanation={`${imperialYear(year)} = ${year} год. Первые три цифры — год внутри тысячелетия, M${millennium} — номер тысячелетия. ${boundaryNote}`} />
           </div>
+          {currentEra && <nav className="timeline-breadcrumbs" aria-label="Уровни хронологии">
+            <ol>
+              <li><button type="button" onClick={showOverview}>Все эпохи</button></li>
+              <li><Icon name="chevron-right" size={14} /><span aria-current="page">{displayDate(currentEra.title.ru, format)}</span></li>
+            </ol>
+          </nav>}
         </div>
         <Timeline format={format} todayId={todayId} year={year} model={model} orientation={orientation} selectedId={selectedId} focusId={focusId} onSelect={selectNode} />
       </div>

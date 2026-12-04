@@ -40,13 +40,15 @@ test('orientation rows are clickable and the selection persists', async ({ page 
 test('breadcrumbs reflect the current timeline level and return to eras', async ({ page }) => {
   await page.goto('./');
   const crumbs = page.getByRole('navigation', { name: 'Уровни хронологии' });
-  await expect(crumbs.locator('[aria-current="page"]')).toHaveText('Эпохи');
+  await expect(crumbs).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'По эпохам', exact: true })).toHaveAttribute('aria-pressed', 'true');
   const timeline = page.getByTestId('timeline');
   await timeline.getByRole('button', { name: /^Древняя галактическая история/ }).click();
-  await expect(crumbs.locator('[aria-current="page"]')).toHaveText('События');
+  await expect(crumbs.locator('[aria-current="page"]')).toHaveText('Древняя галактическая история');
   await expect(timeline.getByRole('button', { name: /^Война в Небесах/ })).toBeVisible();
-  await crumbs.getByRole('button', { name: 'Эпохи', exact: true }).click();
-  await expect(crumbs.locator('[aria-current="page"]')).toHaveText('Эпохи');
+  await crumbs.getByRole('button', { name: 'Все эпохи', exact: true }).click();
+  await expect(crumbs).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'По эпохам', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(timeline.getByRole('button', { name: /^Древняя галактическая история/ })).toBeVisible();
 });
 
@@ -188,7 +190,7 @@ test('overview navigation counts eras and event navigation stays inside an era',
   await expect(page.getByLabel('Событие 1 из 5', { exact: true })).toHaveText('01 / 5');
   await page.getByRole('button', { name: 'Следующее событие' }).click();
   await expect(page.getByLabel('Событие 2 из 5', { exact: true })).toHaveText('02 / 5');
-  await page.getByRole('navigation', { name: 'Уровни хронологии' }).getByRole('button', { name: 'Эпохи', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Уровни хронологии' }).getByRole('button', { name: 'Все эпохи', exact: true }).click();
   await expect(page.getByLabel('Эпоха 2 из 7', { exact: true })).toHaveText('02 / 7');
   for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Следующая эпоха' }).click();
   await expect(page.getByLabel('Эпоха 7 из 7', { exact: true })).toHaveText('07 / 7');
@@ -232,4 +234,30 @@ test('today belongs to the existing era and date format survives navigation', as
   await expect(page.getByRole('button', { name: 'Земная запись' })).toHaveAttribute('aria-pressed', 'true');
   await page.locator('.date-controls .calendar-help').click();
   await expect(page.locator('.date-controls [role=tooltip]')).toContainText('3000 = 000.M3');
+});
+
+test('continuous timeline crosses era boundaries and returns to the selected event', async ({ page }) => {
+  await page.goto('./');
+  const all = page.getByRole('button', { name: 'Все события', exact: true });
+  const grouped = page.getByRole('button', { name: 'По эпохам', exact: true });
+  const timeline = page.getByTestId('timeline');
+  await all.click();
+  await expect(page.getByLabel('Событие 1 из 73', { exact: true })).toBeVisible();
+  await expect(timeline.locator('[data-node-id="war-in-heaven"] .era-boundary')).toHaveText('Древняя галактическая история');
+  await grouped.click();
+  await expect(page.getByLabel('Эпоха 1 из 7', { exact: true })).toBeVisible();
+  await all.click();
+  const next = page.getByRole('button', { name: 'Следующее событие', exact: true });
+  for (let i = 0; i < 5; i++) await next.click();
+  const terra = timeline.locator('[data-node-id="age-of-terra"]');
+  await expect(terra).toHaveAttribute('aria-pressed', 'true');
+  await expect(terra.locator('.era-boundary')).toHaveText('Человечество до Великого крестового похода');
+  await expect(page.getByLabel('Событие 6 из 73', { exact: true })).toBeVisible();
+  await grouped.click();
+  await expect(page.getByLabel('Событие 1 из 5', { exact: true })).toBeVisible();
+  await expect(terra).toHaveAttribute('aria-pressed', 'true');
+  await expect(timeline.locator('.era-boundary')).toHaveCount(0);
+  await all.click();
+  await expect(terra).toBeInViewport();
+  await expect(page.getByLabel('Событие 6 из 73', { exact: true })).toBeVisible();
 });

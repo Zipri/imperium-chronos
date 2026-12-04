@@ -11,6 +11,8 @@ export function Timeline({ format, todayId, year, model, orientation, selectedId
   const [view, setView] = useState({ offset: 0, size: 1000 });
   const [activeIndex, setActiveIndex] = useState(0);
   const horizontal = orientation === 'horizontal';
+  const previousLayout = useRef<{ model: TimelineModel; horizontal: boolean } | null>(null);
+  const scrollOffset = useRef(0);
   const drag = useRef<{ start: number; offset: number } | null>(null);
   const pendingFocus = useRef<string | null>(null);
   const rendered = useMemo(() => visibleNodes(model.nodes, view.offset, view.size), [model.nodes, view]);
@@ -19,7 +21,10 @@ export function Timeline({ format, todayId, year, model, orientation, selectedId
   useLayoutEffect(() => {
     const el = viewport.current;
     if (!el) return;
-    const measure = () => setView({ offset: horizontal ? el.scrollLeft : el.scrollTop, size: horizontal ? el.clientWidth : el.clientHeight });
+    const measure = () => {
+      scrollOffset.current = horizontal ? el.scrollLeft : el.scrollTop;
+      setView({ offset: scrollOffset.current, size: horizontal ? el.clientWidth : el.clientHeight });
+    };
     const observer = new ResizeObserver(measure);
     observer.observe(el); measure();
     el.addEventListener('scroll', measure, { passive: true });
@@ -39,9 +44,20 @@ export function Timeline({ format, todayId, year, model, orientation, selectedId
     setActiveIndex(index);
     const node = model.nodes[index];
     if (node && viewport.current) {
-      viewport.current.scrollTo({ left: horizontal ? Math.max(0, node.position - 170) : 0,
-        top: horizontal ? 0 : Math.max(0, node.position - 130), behavior: 'instant' });
+      const previous = previousLayout.current;
+      let inset = horizontal ? 170 : 130;
+      if (previous && previous.model !== model && previous.horizontal === horizontal && node.kind === 'event') {
+        const oldNode = previous.model.nodes.find(n => n.kind === 'event' && n.id === node.id);
+        const size = horizontal ? viewport.current.clientWidth : viewport.current.clientHeight;
+        if (oldNode) {
+          const oldInset = oldNode.position - scrollOffset.current;
+          if (oldInset >= 0 && oldInset < size) inset = oldInset;
+        }
+      }
+      const offset = Math.max(0, node.position - inset);
+      viewport.current.scrollTo({ left: horizontal ? offset : 0, top: horizontal ? 0 : offset, behavior: 'instant' });
     }
+    previousLayout.current = { model, horizontal };
   }, [model, horizontal, focusId]);
 
   useEffect(() => {
@@ -93,8 +109,10 @@ export function Timeline({ format, todayId, year, model, orientation, selectedId
           style={horizontal ? { left: node.position } : { top: node.position }}>
           <span className="node-stem" aria-hidden="true" /><span className="node-dot" aria-hidden="true" />
           <button className="event-tile" data-node-id={node.id} tabIndex={index === activeIndex ? 0 : -1}
+            aria-describedby={node.eraLabel ? `era-label-${node.id}` : undefined}
             aria-pressed={selected} aria-label={`${title}. ${displayDate(node.label, format)}${today ? '. Сегодня на Земле' : ''}`}
             onFocus={() => setActiveIndex(index)} onClick={() => onSelect(node)}>
+            {node.eraLabel && <span className="era-boundary" id={`era-label-${node.id}`}>{displayDate(node.eraLabel, format)}</span>}
             {node.kind === 'era' && <span className="tile-date">{eventCount(node.eventIds.length)}</span>}
             <span className="tile-title">{title}</span>
             <span className="tile-subtitle">{node.subtitle}</span>
