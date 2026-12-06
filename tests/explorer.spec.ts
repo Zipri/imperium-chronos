@@ -348,7 +348,8 @@ test('panels resize, navigate by keyboard, collapse together and respect source 
   await expect(panel.locator('.sources')).toHaveAttribute('open', '');
 });
 
-test('desktop era heading uses the available width and breadcrumbs overlay the timeline', async ({ page }) => {
+test('desktop era heading uses the available width and breadcrumbs overlay the timeline', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop-chromium', 'Desktop panel layout');
   await page.setViewportSize({ width: 1536, height: 900 });
   await page.goto('./');
   await page.getByTestId('timeline').getByRole('button', { name: /^Человечество до Великого/ }).click();
@@ -358,4 +359,20 @@ test('desktop era heading uses the available width and breadcrumbs overlay the t
   const viewport = await page.getByTestId('timeline').boundingBox();
   expect(crumbs!.y).toBeGreaterThanOrEqual(viewport!.y);
   expect(crumbs!.y - viewport!.y).toBeLessThan(24);
+  await page.getByRole('button', { name: 'Показать эпохи', exact: true }).click();
+  await page.getByRole('button', { name: 'Показать карточку события' }).click();
+  const nav = page.locator('#era-navigation'), panel = page.locator('#event-panel');
+  const baseWidth = (await nav.boundingBox())!.width;
+  for (const [selector, delta] of [['.resize-nav', 900], ['.resize-panel', -900]] as const) {
+    const handle = (await page.locator(selector).boundingBox())!;
+    const start = handle.x + handle.width / 2;
+    const y = handle.y + 35;
+    await page.mouse.move(start, y);
+    await page.mouse.down();
+    await page.mouse.move(start + delta, y, { steps: 4 });
+    await page.mouse.up();
+  }
+  expect((await nav.boundingBox())!.width).toBeCloseTo(baseWidth * 1.5, 0);
+  expect((await panel.boundingBox())!.width).toBeCloseTo(1536 * .4, 0);
+  expect((await page.getByTestId('timeline').boundingBox())!.width).toBeGreaterThan(300);
 });

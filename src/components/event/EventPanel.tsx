@@ -5,7 +5,7 @@ import { dateTypeLabel, sourceUrl } from '../../lib/chronology/timeline';
 import { Icon } from '../common/Icon';
 import { trackGoal } from '../../lib/analytics/metrica';
 
-import { DateLabel } from '../common/DateLabel';
+import { AxisDate, DateLabel } from '../common/DateLabel';
 import { displayDate, type DateFormat } from '../../lib/chronology/dates';
 
 import { PanelResize } from '../common/PanelResize';
@@ -65,7 +65,7 @@ export function EventPanel({ sourcesOpen, onPrevious, onNext, format, collapsed,
       </label>}
       <p className="eyebrow panel-era">{displayDate(era.title.ru, format)}</p>
       <h2>{event.title.ru}</h2><p className="english-title" lang="en">{event.title.en}</p>
-      <div className={`event-date ${event.date.type === 'disputed' ? 'disputed' : ''}`}><Icon name="clock" size={19} /><div><span className="date-status">{dateTypeLabel(event)}</span><p><DateLabel label={event.date.label} format={format} /></p></div></div>
+      <div className={`event-date ${event.date.type === 'disputed' ? 'disputed' : ''}`}><Icon name="clock" size={19} /><div><span className="date-status">{dateTypeLabel(event)}</span>{event.date.axis && <p><AxisDate label={event.date.axis} format={format} /></p>}<p><DateLabel label={event.date.label} format={format} /></p></div></div>
       <p className="event-description">{event.description.ru}</p>
       {event.date.note && <div className="date-note"><span>О датировке</span><p><DateLabel label={event.date.note} format={format} /></p></div>}
       {event.date.claims.length > 0 && <details className="claims"><summary>Версии датировки</summary><ul>{event.date.claims.map((claim, i) => <li key={i}><DateLabel label={claim.label} format={format} /><span>{chronology.sourceById.get(claim.sourceId)?.title}</span></li>)}</ul></details>}
