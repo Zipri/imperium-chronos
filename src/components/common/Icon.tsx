@@ -1,5 +1,7 @@
-type Name = 'settings' | 'plus' | 'minus' | 'chevron-left' | 'chevron-right' | 'close' | 'horizontal' | 'vertical' | 'clock' | 'book' | 'layers' | 'compass';
+type Name = 'search' | 'first' | 'last' | 'settings' | 'plus' | 'minus' | 'chevron-left' | 'chevron-right' | 'close' | 'horizontal' | 'vertical' | 'clock' | 'book' | 'layers' | 'compass';
 const paths: Record<Name, string> = {
+  search: 'M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
+  first: 'M5 5v14m12-13-6 6 6 6', last: 'M19 5v14M7 6l6 6-6 6',
   settings: 'M9 3h6l1 3 3 1 2 5-2 5-3 1-1 3H9l-1-3-3-1-2-5 2-5 3-1 1-3Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
   plus: 'M12 5v14M5 12h14', minus: 'M5 12h14',
   'chevron-left': 'm14 6-6 6 6 6', 'chevron-right': 'm10 6 6 6-6 6',

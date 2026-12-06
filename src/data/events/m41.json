@@ -1,14 +1,78 @@
 [
   {
+    "id": "gothic-war",
+    "order": 27900,
+    "kind": "campaign",
+    "title": {
+      "ru": "Готическая война",
+      "en": "Gothic War"
+    },
+    "description": {
+      "ru": "Во время XII Чёрного крестового похода Абаддон ведёт масштабную войну против Империума. Одним из её главных результатов становится захват двух Чёрнокаменных крепостей, одна из которых позднее сыграет роль в гибели Кадии. Борьба за крепости придаёт разрозненным на первый взгляд нападениям флота Хаоса общую цель."
+    },
+    "era": "m41",
+    "date": {
+      "point": null,
+      "start": {
+        "millennium": 41,
+        "yearWithinMillennium": 142,
+        "coordinate": 40142,
+        "partOfYear": null
+      },
+      "end": {
+        "millennium": 41,
+        "yearWithinMillennium": 160,
+        "coordinate": 40160,
+        "partOfYear": null
+      },
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [],
+      "note": "Датировка по указанному хронологическому источнику. 142–160.M41 — основные боевые действия. Предвоенные инциденты восходят к 139.M41.",
+      "type": "interval",
+      "label": "142.M41 — 160.M41",
+      "precision": "year_range",
+      "status": "referenced_chronology"
+    },
+    "references": [
+      {
+        "sourceId": "black_crusades",
+        "locator": "XII Black Crusade / Gothic War: продолжительность и захват Blackstone Fortresses; затем Кадия.",
+        "supports": [
+          "fact",
+          "sequence",
+          "duration"
+        ]
+      },
+      {
+        "sourceId": "lex_gothic",
+        "locator": "142–160.M41 — основные боевые действия. Предвоенные инциденты восходят к 139.M41.",
+        "supports": [
+          "date"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "black_crusades",
+      "lex_gothic"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
+  },
+  {
     "id": "first-armageddon",
     "kind": "campaign",
-    "order": 280,
+    "order": 28000,
     "title": {
       "ru": "Первая война за Армагеддон",
       "en": "First War for Armageddon"
     },
     "description": {
-      "ru": "Серые Рыцари противостоят Ангрону во время крупного вторжения сил Хаоса на Армагеддон."
+      "ru": "Серые Рыцари противостоят Ангрону во время крупного вторжения сил Хаоса на Армагеддон. Пока гвардия и Космические Волки удерживают фронт против сил Кхорна, Серые Рыцари вступают в бой с самим демон-примархом. Победа приносит защитникам планеты новые испытания со стороны Инквизиции."
     },
     "era": "m41",
     "date": {
@@ -58,67 +122,15 @@
     ]
   },
   {
-    "id": "gothic-war",
-    "order": 281,
-    "kind": "campaign",
-    "title": {
-      "ru": "Готическая война",
-      "en": "Gothic War"
-    },
-    "description": {
-      "ru": "Во время XII Чёрного крестового похода Абаддон ведёт масштабную войну против Империума. Одним из её главных результатов становится захват двух Чёрнокаменных крепостей, одна из которых позднее сыграет роль в гибели Кадии."
-    },
-    "era": "m41",
-    "date": {
-      "type": "relative",
-      "label": "До падения Кадии",
-      "precision": "relative",
-      "point": null,
-      "start": null,
-      "end": null,
-      "period": null,
-      "relative": {
-        "anchorEventId": "fall-of-cadia",
-        "anchorContext": null,
-        "relation": "before",
-        "offsetYears": null,
-        "approximate": false
-      },
-      "duration": null,
-      "status": "qualitative_relative",
-      "note": "Проверенный обзор говорит о вторжении продолжительностью более двух десятилетий. Точные годы начала и конца не подтверждены этим фрагментом.",
-      "claims": []
-    },
-    "references": [
-      {
-        "sourceId": "black_crusades",
-        "locator": "XII Black Crusade / Gothic War: продолжительность и захват Blackstone Fortresses; затем Кадия.",
-        "supports": [
-          "fact",
-          "sequence",
-          "duration"
-        ]
-      }
-    ],
-    "sourceIds": [
-      "black_crusades"
-    ],
-    "verification": {
-      "fact": "checked_against_official_content",
-      "date": "qualitative_relative",
-      "reviewedAt": "2026-12-01"
-    }
-  },
-  {
     "id": "ymgarl",
     "kind": "event",
-    "order": 290,
+    "order": 29000,
     "title": {
       "ru": "Ранний контакт с генокрадами на Имгарле",
       "en": "Ymgarl Genestealer Encounter"
     },
     "description": {
-      "ru": "Имперские корабли сталкиваются с генокрадами на лунах Имгарла — задолго до первых полномасштабных нашествий флотов-ульев."
+      "ru": "Имперские корабли сталкиваются с генокрадами на лунах Имгарла — задолго до первых полномасштабных нашествий флотов-ульев. Сначала их принимают за самостоятельную угрозу и связывают с местом первой известной встречи. Только с появлением флотов-ульев Империум узнаёт, к какому противнику они принадлежат."
     },
     "era": "m41",
     "date": {
@@ -162,13 +174,13 @@
   {
     "id": "damocles-crusade",
     "kind": "campaign",
-    "order": 300,
+    "order": 30000,
     "title": {
       "ru": "Дамоклов крестовый поход",
       "en": "Damocles Crusade"
     },
     "description": {
-      "ru": "Империум вступает в крупное военное столкновение с растущей державой Тау на восточных окраинах галактики."
+      "ru": "Империум вступает в крупное военное столкновение с растущей державой Тау на восточных окраинах галактики. После первых побед экспедиция упирается в оборону Дал’ита. Стороны прекращают бои на фоне новой угрозы: у восточных пределов уже появились флоты-ульи тиранидов."
     },
     "era": "m41",
     "date": {
@@ -219,14 +231,14 @@
   },
   {
     "id": "farsight-enclaves",
-    "order": 302,
+    "order": 30200,
     "kind": "event",
     "title": {
       "ru": "Возникновение анклавов Дальновидящего",
       "en": "Rise of the Farsight Enclaves"
     },
     "description": {
-      "ru": "После столкновения с демонами на Артас-Молохе и гибели сопровождавших его Эфирных Дальновидящий отвергает их руководство. Он уходит в изгнание в собственные анклавы, отделившиеся от остальной державы тау."
+      "ru": "После столкновения с демонами на Артас-Молохе и гибели сопровождавших его Эфирных Дальновидящий отвергает их руководство. Он уходит в изгнание в собственные анклавы, отделившиеся от остальной державы тау. Для тау это одновременно военный успех прославленного командира и политический раскол."
     },
     "era": "m41",
     "date": {
@@ -247,7 +259,9 @@
       "duration": null,
       "status": "qualitative_relative",
       "note": "Использован первый эпизод на Артас-Молохе, не позднейшее возвращение туда. Поздние кампании из этой обзорной статьи в запись не перенесены.",
-      "claims": []
+      "claims": [],
+      "axis": "С 742.M41*",
+      "detail": "После Дамоклова крестового похода"
     },
     "references": [
       {
@@ -271,13 +285,13 @@
   {
     "id": "first-tyrannic-war",
     "kind": "campaign",
-    "order": 310,
+    "order": 31000,
     "title": {
       "ru": "Первая тираническая война",
       "en": "First Tyrannic War"
     },
     "description": {
-      "ru": "Флот-улей Бегемот вторгается в Империум; Ультрамарины останавливают его у Макрагга, понеся огромные потери."
+      "ru": "Флот-улей Бегемот вторгается в Империум; Ультрамарины останавливают его у Макрагга, понеся огромные потери. На полярных крепостях Макрагга гибнут ветераны Первой роты. Даже после уничтожения основной массы Бегемота восстановление боеспособности ордена занимает десятилетия."
     },
     "era": "m41",
     "date": {
@@ -320,29 +334,34 @@
   },
   {
     "id": "sabbat-worlds-crusade",
-    "order": 311,
+    "order": 31100,
     "kind": "campaign",
     "title": {
       "ru": "Крестовый поход миров Саббат",
       "en": "Sabbat Worlds Crusade"
     },
     "description": {
-      "ru": "Имперские войска ведут новый поход за возвращение миров Саббат, захваченных силами Хаоса. В этой кампании сражаются Призраки Гаунта — Танитский Первый и Единственный полк."
+      "ru": "Имперские войска ведут новый поход за возвращение миров Саббат, захваченных силами Хаоса. В этой кампании сражаются Призраки Гаунта — Танитский Первый и Единственный полк. После гибели родного мира бойцы полка продолжают войну на чужих планетах."
     },
     "era": "m41",
     "date": {
-      "type": "unknown",
-      "label": "Поход эпохи Призраков Гаунта; точный год не установлен",
-      "precision": "unknown",
       "point": null,
-      "start": null,
+      "start": {
+        "millennium": 41,
+        "yearWithinMillennium": 755,
+        "coordinate": 40755,
+        "partOfYear": null
+      },
       "end": null,
       "period": null,
       "relative": null,
       "duration": null,
-      "status": "not_established",
-      "note": "Это второй поход, описанный в разделе The Sabbat Worlds Crusade. Его нельзя смешивать с первоначальным завоеванием святой Саббат, для которого статья приводит другую длительность.",
-      "claims": []
+      "claims": [],
+      "note": "Датировка по указанному хронологическому источнику. Открытие кампании операцией Redrake.",
+      "type": "interval",
+      "label": "С 755.M41",
+      "precision": "known_start",
+      "status": "referenced_chronology"
     },
     "references": [
       {
@@ -352,45 +371,63 @@
           "fact",
           "context"
         ]
+      },
+      {
+        "sourceId": "lex_redrake",
+        "locator": "Открытие кампании операцией Redrake.",
+        "supports": [
+          "date"
+        ]
       }
     ],
     "sourceIds": [
-      "crusades"
+      "crusades",
+      "lex_redrake"
     ],
     "verification": {
       "fact": "checked_against_official_content",
-      "date": "not_established",
-      "reviewedAt": "2026-12-01"
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
     }
   },
   {
     "id": "siege-of-vraks",
-    "order": 312,
+    "order": 31200,
     "kind": "campaign",
     "title": {
       "ru": "Осада Вракса",
       "en": "Siege of Vraks"
     },
     "description": {
-      "ru": "Астра Милитарум начинает осаду Вракса, чтобы подавить власть проповедника-отступника. Корпус Смерти Крига несёт огромные потери в затяжной борьбе, которая привлекает силы Хаоса."
+      "ru": "Астра Милитарум начинает осаду Вракса, чтобы подавить власть проповедника-отступника. Корпус Смерти Крига несёт огромные потери в затяжной борьбе, которая привлекает силы Хаоса. Вместо быстрого возвращения складов оружия имперская армия получает многолетний позиционный фронт."
     },
     "era": "m41",
     "date": {
-      "type": "unknown",
-      "label": "Осада продолжалась 17 лет; точные годы не установлены",
-      "precision": "unknown",
       "point": null,
-      "start": null,
-      "end": null,
+      "start": {
+        "millennium": 41,
+        "yearWithinMillennium": 813,
+        "coordinate": 40813,
+        "partOfYear": null
+      },
+      "end": {
+        "millennium": 41,
+        "yearWithinMillennium": 830,
+        "coordinate": 40830,
+        "partOfYear": null
+      },
       "period": null,
       "relative": null,
       "duration": {
         "years": 17,
         "precision": "explicit_duration"
       },
-      "status": "not_established",
-      "note": "Подтверждена длительность, но не конкретные календарные границы кампании.",
-      "claims": []
+      "claims": [],
+      "note": "Датировка по указанному хронологическому источнику. Imperial Armour: The Siege of Vraks; сводка осады.",
+      "type": "interval",
+      "label": "813.M41 — 830.M41",
+      "precision": "year_range",
+      "status": "referenced_chronology"
     },
     "references": [
       {
@@ -400,42 +437,60 @@
           "fact",
           "duration"
         ]
+      },
+      {
+        "sourceId": "lex_vraks",
+        "locator": "Imperial Armour: The Siege of Vraks; сводка осады.",
+        "supports": [
+          "date"
+        ]
       }
     ],
     "sourceIds": [
-      "krieg_fiction"
+      "krieg_fiction",
+      "lex_vraks"
     ],
     "verification": {
       "fact": "checked_against_official_content",
-      "date": "not_established",
-      "reviewedAt": "2026-12-01"
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
     }
   },
   {
     "id": "badab-war",
-    "order": 313,
+    "order": 31300,
     "kind": "campaign",
     "title": {
       "ru": "Бадабская война",
       "en": "Badab War"
     },
     "description": {
-      "ru": "Луфт Гурон, командующий Астральными Когтями, пытается добиться независимости и ввергает Бадабский сектор в гражданскую войну. После поражения он скрывается в Мальстриме и собирает вокруг себя пиратов и ренегатов."
+      "ru": "Луфт Гурон, командующий Астральными Когтями, пытается добиться независимости и ввергает Бадабский сектор в гражданскую войну. После поражения он скрывается в Мальстриме и собирает вокруг себя пиратов и ренегатов. С этого времени Гурон известен как Чёрное Сердце, предводитель Красных Корсаров."
     },
     "era": "m41",
     "date": {
-      "type": "unknown",
-      "label": "До возвышения Хурона Чёрное Сердце в Мальстриме",
-      "precision": "unknown",
       "point": null,
-      "start": null,
-      "end": null,
+      "start": {
+        "millennium": 41,
+        "yearWithinMillennium": 901,
+        "coordinate": 40901,
+        "partOfYear": null
+      },
+      "end": {
+        "millennium": 41,
+        "yearWithinMillennium": 912,
+        "coordinate": 40912,
+        "partOfYear": null
+      },
       "period": null,
       "relative": null,
       "duration": null,
-      "status": "not_established",
-      "note": "Точный диапазон лет не подтверждён доступным обзором. Карточка описывает войну и её непосредственное последствие, не позднейшие походы Красных Корсаров.",
-      "claims": []
+      "claims": [],
+      "note": "Датировка по указанному хронологическому источнику. Строка Date, ссылка 2g.",
+      "type": "interval",
+      "label": "901.M41 — 912.M41",
+      "precision": "year_range",
+      "status": "referenced_chronology"
     },
     "references": [
       {
@@ -445,48 +500,55 @@
           "fact",
           "sequence"
         ]
+      },
+      {
+        "sourceId": "lex_badab",
+        "locator": "Строка Date, ссылка 2g.",
+        "supports": [
+          "date"
+        ]
       }
     ],
     "sourceIds": [
-      "huron_badab"
+      "huron_badab",
+      "lex_badab"
     ],
     "verification": {
       "fact": "checked_against_official_content",
-      "date": "not_established",
-      "reviewedAt": "2026-12-01"
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
     }
   },
   {
     "id": "second-armageddon",
     "kind": "campaign",
-    "order": 320,
+    "order": 32000,
     "title": {
       "ru": "Вторая война за Армагеддон",
       "en": "Second War for Armageddon"
     },
     "description": {
-      "ru": "Газгкулл Трака атакует Армагеддон, но сталкивается с упорной обороной Империума и комиссара Яррика."
+      "ru": "Газгкулл Трака атакует Армагеддон, но сталкивается с упорной обороной Империума и комиссара Яррика. Главным испытанием становится осада улья Хадес. Его сопротивление задерживает орков и приносит Яррику известность далеко за пределами планеты, но соперничество комиссара и Газгкулла только начинается."
     },
     "era": "m41",
     "date": {
-      "type": "relative",
-      "label": "До Третьей войны за Армагеддон; точный год требует подтверждения",
-      "precision": "relative",
-      "point": null,
+      "point": {
+        "millennium": 41,
+        "yearWithinMillennium": 941,
+        "coordinate": 40941,
+        "partOfYear": null
+      },
       "start": null,
       "end": null,
       "period": null,
-      "relative": {
-        "anchorEventId": "third-armageddon",
-        "anchorContext": null,
-        "relation": "before",
-        "offsetYears": null,
-        "approximate": false
-      },
+      "relative": null,
       "duration": null,
-      "status": "qualitative_relative",
-      "note": "Прочитанная официальная статья подтверждает событие и последовательность, но не числовую дату.",
-      "claims": []
+      "claims": [],
+      "note": "Датировка по указанному хронологическому источнику. Строка Date; вторжение Газгкулла.",
+      "type": "point",
+      "label": "941.M41",
+      "precision": "year",
+      "status": "referenced_chronology"
     },
     "references": [
       {
@@ -496,27 +558,35 @@
           "fact",
           "sequence"
         ]
+      },
+      {
+        "sourceId": "lex_armageddon2",
+        "locator": "Строка Date; вторжение Газгкулла.",
+        "supports": [
+          "date"
+        ]
       }
     ],
     "verification": {
       "fact": "checked_against_official_content",
-      "date": "qualitative_relative",
-      "reviewedAt": "2026-11-30"
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
     },
     "sourceIds": [
-      "armageddon_wars"
+      "armageddon_wars",
+      "lex_armageddon2"
     ]
   },
   {
     "id": "second-tyrannic-war",
     "kind": "campaign",
-    "order": 330,
+    "order": 33000,
     "title": {
       "ru": "Вторая тираническая война",
       "en": "Second Tyrannic War"
     },
     "description": {
-      "ru": "Флот-улей Кракен атакует множество систем; среди тяжело пострадавших — мир-корабль Иянден."
+      "ru": "Флот-улей Кракен атакует множество систем; среди тяжело пострадавших — мир-корабль Иянден. Вместо единого направления удара Империум сталкивается с расходящимися щупальцами флота. На Ияндене потери настолько велики, что живым приходится всё чаще выходить в бой рядом с призрачными воинами."
     },
     "era": "m41",
     "date": {
@@ -565,13 +635,13 @@
   {
     "id": "third-tyrannic-war",
     "kind": "campaign",
-    "order": 340,
+    "order": 34000,
     "title": {
       "ru": "Третья тираническая война",
       "en": "Third Tyrannic War"
     },
     "description": {
-      "ru": "Вторжение флота-улья Левиафан приводит к длительной войне с Империумом, орками и другими силами галактики."
+      "ru": "Вторжение флота-улья Левиафан приводит к длительной войне с Империумом, орками и другими силами галактики. Щупальца Левиафана подходят к галактическому диску снизу. Разнесённые далеко друг от друга вторжения поначалу трудно распознать как части одной угрозы; среди целей флота окажется Баал."
     },
     "era": "m41",
     "date": {
@@ -614,14 +684,14 @@
   },
   {
     "id": "octarius-war",
-    "order": 341,
+    "order": 34100,
     "kind": "campaign",
     "title": {
       "ru": "Начало войны в Октариусе",
       "en": "Outbreak of the Octarius War"
     },
     "description": {
-      "ru": "Инквизитор Криптман направляет тиранидов Левиафана к орочьей империи Октариуса, рассчитывая столкнуть двух врагов Империума. Его замысел разжигает огромную войну, в которой противники продолжают усиливаться."
+      "ru": "Инквизитор Криптман направляет тиранидов Левиафана к орочьей империи Октариуса, рассчитывая столкнуть двух врагов Империума. Его замысел разжигает огромную войну, в которой противники продолжают усиливаться. Орки стекаются к войне, а тираниды получают новые запасы биомассы."
     },
     "era": "m41",
     "date": {
@@ -642,7 +712,9 @@
       "duration": null,
       "status": "qualitative_relative",
       "note": "Проверена последовательность действий Криптмана. Карточка не устанавливает год начала или завершения всего конфликта.",
-      "claims": []
+      "claims": [],
+      "axis": "С 997.M41*",
+      "detail": "После появления Левиафана"
     },
     "references": [
       {
@@ -666,34 +738,33 @@
   {
     "id": "third-armageddon",
     "kind": "campaign",
-    "order": 350,
+    "order": 35000,
     "title": {
       "ru": "Третья война за Армагеддон",
       "en": "Third War for Armageddon"
     },
     "description": {
-      "ru": "Газгкулл возвращается с ещё более мощной ордой; ожесточённые бои с имперскими армиями заканчиваются затяжным противостоянием."
+      "ru": "Газгкулл возвращается с ещё более мощной ордой; ожесточённые бои с имперскими армиями заканчиваются затяжным противостоянием. В промышленных пустошах и ульях сражаются полки с множества миров и несколько орденов астартес. Сам Армагеддон остаётся полем боя и после ухода главных противников."
     },
     "era": "m41",
     "date": {
-      "type": "relative",
-      "label": "После Второй войны за Армагеддон",
-      "precision": "relative",
       "point": null,
-      "start": null,
+      "start": {
+        "millennium": 41,
+        "yearWithinMillennium": 998,
+        "coordinate": 40998,
+        "partOfYear": null
+      },
       "end": null,
       "period": null,
-      "relative": {
-        "anchorEventId": "second-armageddon",
-        "anchorContext": null,
-        "relation": "after",
-        "offsetYears": null,
-        "approximate": false
-      },
+      "relative": null,
       "duration": null,
-      "status": "qualitative_relative",
-      "note": "Точный год в прочитанной статье не дан. Положение среди поздних событий M41 остаётся редакционным.",
-      "claims": []
+      "claims": [],
+      "note": "Датировка по указанному хронологическому источнику. 998.M41 — начало вторжения.",
+      "type": "interval",
+      "label": "С 998.M41",
+      "precision": "known_start",
+      "status": "referenced_chronology"
     },
     "references": [
       {
@@ -703,15 +774,23 @@
           "fact",
           "sequence"
         ]
+      },
+      {
+        "sourceId": "lex_armageddon3",
+        "locator": "998.M41 — начало вторжения.",
+        "supports": [
+          "date"
+        ]
       }
     ],
     "verification": {
       "fact": "checked_against_official_content",
-      "date": "qualitative_relative",
-      "reviewedAt": "2026-11-30"
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
     },
     "sourceIds": [
-      "armageddon_wars"
+      "armageddon_wars",
+      "lex_armageddon3"
     ]
   }
 ]

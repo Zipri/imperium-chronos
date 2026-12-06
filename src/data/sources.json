@@ -854,5 +854,615 @@
       "scope": "Проверены указанные в references фрагменты открытого официального материала; полные книги не проверялись.",
       "contentSha256": "81ea4fc94e854b945156a2f5f34f963591cbb3fa175f83a96ae4d55753f206e4"
     }
+  },
+  {
+    "id": "lex_heresy_timeline",
+    "title": "Horus Heresy Timeline",
+    "url": "https://wh40k.lexicanum.com/wiki/Horus_Heresy_Timeline",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "lex_emperor",
+    "title": "Emperor of Mankind",
+    "url": "https://wh40k.lexicanum.com/wiki/Emperor_of_Mankind",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "lex_first_luna",
+    "title": "First Pacification of Luna",
+    "url": "https://wh40k.lexicanum.com/wiki/First_Pacification_of_Luna",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "bio_horus",
+    "title": "Horus Lupercal",
+    "url": "https://wh40k.lexicanum.com/wiki/Horus_Lupercal",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "bio_russ",
+    "title": "Leman Russ",
+    "url": "https://wh40k.lexicanum.com/wiki/Leman_Russ_%28Primarch%29",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "bio_ferrus",
+    "title": "Ferrus Manus",
+    "url": "https://wh40k.lexicanum.com/wiki/Ferrus_Manus",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "bio_fulgrim",
+    "title": "Fulgrim",
+    "url": "https://wh40k.lexicanum.com/wiki/Fulgrim",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "bio_vulkan",
+    "title": "Vulkan",
+    "url": "https://wh40k.lexicanum.com/wiki/Vulkan",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "bio_dorn",
+    "title": "Rogal Dorn",
+    "url": "https://wh40k.lexicanum.com/wiki/Rogal_Dorn",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "bio_guilliman",
+    "title": "Roboute Guilliman",
+    "url": "https://wh40k.lexicanum.com/wiki/Roboute_Guilliman",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "bio_magnus",
+    "title": "Magnus the Red",
+    "url": "https://wh40k.lexicanum.com/wiki/Magnus_the_Red",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "bio_sanguinius",
+    "title": "Sanguinius",
+    "url": "https://wh40k.lexicanum.com/wiki/Sanguinius",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "bio_lion",
+    "title": "Lion El'Jonson",
+    "url": "https://wh40k.lexicanum.com/wiki/Lion_El%27Jonson",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "bio_perturabo",
+    "title": "Perturabo",
+    "url": "https://wh40k.lexicanum.com/wiki/Perturabo",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "bio_mortarion",
+    "title": "Mortarion",
+    "url": "https://wh40k.lexicanum.com/wiki/Mortarion",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "bio_lorgar",
+    "title": "Lorgar Aurelian",
+    "url": "https://wh40k.lexicanum.com/wiki/Lorgar",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "bio_khan",
+    "title": "Jaghatai Khan",
+    "url": "https://wh40k.lexicanum.com/wiki/Jaghatai_Khan",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "bio_curze",
+    "title": "Konrad Curze",
+    "url": "https://wh40k.lexicanum.com/wiki/Konrad_Curze",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "bio_angron",
+    "title": "Angron",
+    "url": "https://wh40k.lexicanum.com/wiki/Angron",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "bio_corax",
+    "title": "Corvus Corax",
+    "url": "https://wh40k.lexicanum.com/wiki/Corax",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "bio_alpharius",
+    "title": "Alpharius",
+    "url": "https://wh40k.lexicanum.com/wiki/Alpharius",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "lex_founding",
+    "title": "Founding",
+    "url": "https://wh40k.lexicanum.com/wiki/Second_Founding",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "lex_first_black",
+    "title": "1st Black Crusade",
+    "url": "https://wh40k.lexicanum.com/wiki/1st_Black_Crusade",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "lex_beast",
+    "title": "War of the Beast",
+    "url": "https://wh40k.lexicanum.com/wiki/War_of_the_Beast",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "lex_gothic",
+    "title": "12th Black Crusade",
+    "url": "https://wh40k.lexicanum.com/wiki/Gothic_War",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "lex_vraks",
+    "title": "Siege of Vraks",
+    "url": "https://wh40k.lexicanum.com/wiki/Siege_of_Vraks",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "lex_badab",
+    "title": "Badab War",
+    "url": "https://wh40k.lexicanum.com/wiki/Badab_War",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "lex_armageddon2",
+    "title": "Second War for Armageddon",
+    "url": "https://wh40k.lexicanum.com/wiki/Second_War_for_Armageddon",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "lex_armageddon3",
+    "title": "Third War for Armageddon",
+    "url": "https://wh40k.lexicanum.com/wiki/Third_War_for_Armageddon",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "lex_redrake",
+    "title": "Operation Redrake",
+    "url": "https://wh40k.lexicanum.com/wiki/Operation_Redrake",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "lex_sleep",
+    "title": "Great Sleep",
+    "url": "https://wh40k.lexicanum.com/wiki/Great_Sleep",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "lex_dark_imperium",
+    "title": "Age of the Dark Imperium",
+    "url": "https://wh40k.lexicanum.com/wiki/Age_of_the_Dark_Imperium",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "lex_krieg",
+    "title": "Krieg",
+    "url": "https://wh40k.lexicanum.com/wiki/Krieg",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "lex_tau",
+    "title": "T’au Empire",
+    "url": "https://wh40k.lexicanum.com/wiki/Portal:T%27au",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "lex_timeline",
+    "title": "Timeline",
+    "url": "https://wh40k.lexicanum.com/wiki/Timeline",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "lex_strife",
+    "title": "Age of Strife",
+    "url": "https://wh40k.lexicanum.com/wiki/Age_of_Strife",
+    "publisher": "Lexicanum",
+    "type": "annotated_reference",
+    "authority": "secondary",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web",
+      "scope": "Материал и указанные в нём ссылки на издания."
+    }
+  },
+  {
+    "id": "gw_bio_15",
+    "title": "Black Books — World Eaters",
+    "url": "https://assets.warhammer-community.com/eng_26-02_thehorusheresy_black_book_extract_world_eaters-pggsbjgjx6-madeuuozqm.pdf",
+    "publisher": "Games Workshop",
+    "authority": "official",
+    "type": "publisher_excerpt",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web"
+    }
+  },
+  {
+    "id": "gw_bio_9",
+    "title": "Black Books — Dark Angels",
+    "url": "https://assets.warhammer-community.com/12-02_thehorusheresy_black_book_extract_dark_angels-d7xbv9991j-3tksb0coey.pdf",
+    "publisher": "Games Workshop",
+    "authority": "official",
+    "type": "publisher_excerpt",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web"
+    }
+  },
+  {
+    "id": "gw_bio_6",
+    "title": "Black Books — Ultramarines",
+    "url": "https://assets.warhammer-community.com/eng_25-06_warhammer_the_horus_heresy_black_book_extract_the_ultramarines-yg3hegvy9l-n7b03kqqmb.pdf",
+    "publisher": "Games Workshop",
+    "authority": "official",
+    "type": "publisher_excerpt",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web"
+    }
+  },
+  {
+    "id": "gw_bio_17",
+    "title": "Black Books — Alpha Legion",
+    "url": "https://assets.warhammer-community.com/eng_23-04_the_horus_heresy_black_book_extract_alpha_legion-axk6hbfk9w-qbzfxivyqe.pdf",
+    "publisher": "Games Workshop",
+    "authority": "official",
+    "type": "publisher_excerpt",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web"
+    }
+  },
+  {
+    "id": "gw_bio_0",
+    "title": "Legions of the Horus Heresy — The Sons of Horus",
+    "url": "https://www.warhammer-community.com/en-gb/articles/71MXsCP4/legions-of-the-horus-heresy-the-sons-of-horus-are-the-real-first-legion/",
+    "publisher": "Games Workshop",
+    "authority": "official",
+    "type": "publisher_excerpt",
+    "linkType": "public_evidence",
+    "access": {
+      "checkedAt": "2026-12-06",
+      "status": "content_retrieved",
+      "method": "web"
+    }
   }
 ]

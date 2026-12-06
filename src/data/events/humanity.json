@@ -1,14 +1,66 @@
 [
   {
+    "id": "emperor-birth",
+    "era": "humanity",
+    "order": 5500,
+    "kind": "event",
+    "title": {
+      "ru": "Рождение будущего Императора",
+      "en": "Birth of the Emperor"
+    },
+    "description": {
+      "ru": "В раннем рассказе о происхождении Императора он рождается у смертных родителей в Анатолии, задолго до появления письменных хроник. В романе «Повелитель человечества» Ра Эндимион видит эпизод его детства; точный год из этого видения установить нельзя."
+    },
+    "date": {
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": {
+        "relation": "before",
+        "anchorEventId": "age-of-terra",
+        "anchorContext": null,
+        "offsetYears": null,
+        "approximate": true
+      },
+      "duration": null,
+      "claims": [],
+      "note": "Ориентир ранней версии Realm of Chaos: The Lost and the Damned. Дата предшествует имперскому летосчислению.",
+      "type": "relative",
+      "label": "Около 8000 г. до н. э.",
+      "axis": "8000 г. до н. э.*",
+      "precision": "approximate",
+      "status": "traditional_account"
+    },
+    "references": [
+      {
+        "sourceId": "lex_emperor",
+        "locator": "Origins; Realm of Chaos: The Lost and the Damned и The Master of Mankind в примечаниях статьи.",
+        "supports": [
+          "fact",
+          "date"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "lex_emperor"
+    ],
+    "verification": {
+      "fact": "compared_with_referenced_account",
+      "date": "traditional_account",
+      "reviewedAt": "2026-12-06"
+    }
+  },
+  {
     "id": "age-of-terra",
     "kind": "period",
-    "order": 60,
+    "order": 6000,
     "title": {
       "ru": "Эра Терры",
       "en": "Age of Terra"
     },
     "description": {
-      "ru": "Человечество развивается на Терре и заселяет Солнечную систему."
+      "ru": "Человечество развивается на Терре и заселяет Солнечную систему. Прежде чем межзвёздные экспедиции свяжут далёкие колонии, люди осваивают ближайшие к Земле миры. В общей истории человечества к этому раннему периоду относится и наш сегодняшний день."
     },
     "era": "humanity",
     "date": {
@@ -52,13 +104,13 @@
   {
     "id": "dark-age-technology",
     "kind": "period",
-    "order": 70,
+    "order": 7000,
     "title": {
       "ru": "Тёмная эра технологий",
       "en": "Dark Age of Technology"
     },
     "description": {
-      "ru": "Человечество расселяется по галактике и достигает технологического могущества, которое позднее утратит."
+      "ru": "Человечество расселяется по галактике и достигает технологического могущества, которое позднее утратит. Системы стандартных шаблонных конструкций помогают колонистам производить нужные машины вдали от Земли. Тысячелетия спустя поиски уцелевших фрагментов этих знаний станут важной задачей Механикума."
     },
     "era": "humanity",
     "date": {
@@ -102,13 +154,13 @@
   {
     "id": "age-of-strife",
     "kind": "period",
-    "order": 80,
+    "order": 8000,
     "title": {
       "ru": "Эра Раздора",
       "en": "Age of Strife"
     },
     "description": {
-      "ru": "Психические катастрофы, восстания машин и распад связей разрушают человеческую межзвёздную цивилизацию."
+      "ru": "Психические катастрофы, восстания машин и распад связей разрушают человеческую межзвёздную цивилизацию. Варп-штормы надолго отрезают колонии друг от друга. Где-то население сохраняет промышленность и управление, где-то голод и войны разрушают города. Позднее экспедиции с Терры обнаружат эти миры совершенно разными."
     },
     "era": "humanity",
     "date": {
@@ -129,7 +181,9 @@
           "label": "M15–M30",
           "status": "reported_not_adopted"
         }
-      ]
+      ],
+      "axis": "M15–M30*",
+      "detail": "В источниках различается начало Эры Раздора"
     },
     "references": [
       {
@@ -139,6 +193,13 @@
           "fact",
           "date_claim"
         ]
+      },
+      {
+        "sourceId": "lex_strife",
+        "locator": "Хронологические ориентиры; исходная формулировка и оговорки сохранены в карточке.",
+        "supports": [
+          "date_context"
+        ]
       }
     ],
     "verification": {
@@ -147,19 +208,20 @@
       "reviewedAt": "2026-11-30"
     },
     "sourceIds": [
-      "heresy_overview"
+      "heresy_overview",
+      "lex_strife"
     ]
   },
   {
     "id": "unification-wars",
     "kind": "campaign",
-    "order": 90,
+    "order": 9000,
     "title": {
       "ru": "Объединительные войны Терры",
       "en": "Unification Wars"
     },
     "description": {
-      "ru": "Император с Громовыми Воинами объединяет разрозненные государства Терры."
+      "ru": "Император с Громовыми Воинами объединяет разрозненные государства Терры. Его войска одно за другим подчиняют владения техноварваров. К концу кампаний рядом с Громовыми Воинами появляются первые астартес, а борьба за объединение человеческих миров выходит за пределы Земли."
     },
     "era": "humanity",
     "date": {
@@ -179,7 +241,9 @@
       "duration": null,
       "status": "explicit_period",
       "note": "Многовековая война; точные начало и конец в проверенном обзоре не приведены.",
-      "claims": []
+      "claims": [],
+      "axis": "M30*",
+      "detail": "До завершения объединения Терры"
     },
     "references": [
       {
@@ -203,13 +267,13 @@
   {
     "id": "fall-of-aeldari",
     "kind": "event",
-    "order": 100,
+    "order": 9050,
     "title": {
       "ru": "Падение эльдар и рождение Слаанеш",
       "en": "Fall of the Aeldari / Birth of Slaanesh"
     },
     "description": {
-      "ru": "Крайности и упадок империи эльдар вызывают рождение бога Хаоса Слаанеш и возникновение Ока Ужаса."
+      "ru": "Крайности и упадок империи эльдар вызывают рождение бога Хаоса Слаанеш и возникновение Ока Ужаса. Центральные миры эльдар погибают при прорыве варпа. Среди выживших оказываются переселенцы-экзодиты и обитатели ушедших миров-кораблей; каждому сообществу предстоит искать собственный способ уберечь души от Слаанеш."
     },
     "era": "humanity",
     "date": {
@@ -230,7 +294,9 @@
       "duration": null,
       "status": "explicit_relative",
       "note": "Сохранена приблизительная формулировка источника. Точный год и прежняя подпись «конец M30» не подтверждены этими статьями.",
-      "claims": []
+      "claims": [],
+      "axis": "M30*",
+      "detail": "Рождение Слаанеш и возникновение Ока Ужаса"
     },
     "references": [
       {
@@ -247,6 +313,13 @@
         "supports": [
           "fact"
         ]
+      },
+      {
+        "sourceId": "lex_timeline",
+        "locator": "Хронологические ориентиры; исходная формулировка и оговорки сохранены в карточке.",
+        "supports": [
+          "date_context"
+        ]
       }
     ],
     "verification": {
@@ -256,7 +329,65 @@
     },
     "sourceIds": [
       "aeldari",
-      "exodites"
+      "exodites",
+      "lex_timeline"
     ]
+  },
+  {
+    "id": "first-pacification-luna",
+    "era": "humanity",
+    "order": 9500,
+    "kind": "event",
+    "title": {
+      "ru": "Первое покорение Луны",
+      "en": "First Pacification of Luna"
+    },
+    "description": {
+      "ru": "Императору нужны генолаборатории Луны для создания новых астартес. XVI легион прорывает оборону селенар, открывая путь VII и XIII легионам. С просьбой побеждённых отозвать «волков» предание связывает имя Лунных Волков — будущего легиона Хоруса."
+    },
+    "date": {
+      "point": {
+        "millennium": 30,
+        "yearWithinMillennium": 703,
+        "coordinate": 29703,
+        "partOfYear": null
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [],
+      "note": null,
+      "type": "point",
+      "label": "703.M30",
+      "precision": "year",
+      "status": "referenced_chronology"
+    },
+    "references": [
+      {
+        "sourceId": "lex_first_luna",
+        "locator": "Battle и Aftermath; The Horus Heresy Book One — Betrayal.",
+        "supports": [
+          "fact"
+        ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "703.M30; ссылка 26 на Galaxy Timeline.",
+        "supports": [
+          "date"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "lex_first_luna",
+      "lex_heresy_timeline"
+    ],
+    "verification": {
+      "fact": "compared_with_referenced_account",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
   }
 ]

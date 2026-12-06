@@ -5,7 +5,16 @@ import { dateTypeLabel, sourceUrl } from '../../lib/chronology/timeline';
 import { Icon } from '../common/Icon';
 import { trackGoal } from '../../lib/analytics/metrica';
 
+import { AxisDate, DateLabel } from '../common/DateLabel';
+import { displayDate, type DateFormat } from '../../lib/chronology/dates';
+
+import { PanelResize } from '../common/PanelResize';
+
 type Props = {
+  sourcesOpen: boolean;
+  onPrevious?: () => void;
+  onNext?: () => void;
+  format: DateFormat;
   collapsed: boolean;
   chronology: Chronology;
   selectedId: string | null;
@@ -15,7 +24,7 @@ type Props = {
   onSelect: (id: string) => void;
 };
 
-export function EventPanel({ collapsed, chronology, selectedId, groupIds, closeButton, onClose, onSelect }: Props) {
+export function EventPanel({ sourcesOpen, onPrevious, onNext, format, collapsed, chronology, selectedId, groupIds, closeButton, onClose, onSelect }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const event = selectedId === null ? undefined : chronology.eventById.get(selectedId);
   const era = event && chronology.data.eras.find(e => e.id === event.era);
@@ -45,23 +54,27 @@ export function EventPanel({ collapsed, chronology, selectedId, groupIds, closeB
       <Icon name="chevron-right" size={16} />
     </button>
   );
+  const navigation = event && (<nav className="panel-event-nav" aria-label="Соседние события">
+        <button type="button" disabled={!onPrevious} onClick={onPrevious} aria-label="Предыдущее в карточке"><Icon name="chevron-left" />Предыдущее</button>
+        <button type="button" disabled={!onNext} onClick={onNext} aria-label="Следующее в карточке">Следующее<Icon name="chevron-right" /></button>
+      </nav>);
   const content = event && era ? (
     <div className="panel-scroll" key={event.id}>
       {groupIds.length > 1 && <label className="group-picker">События в выбранном периоде
         <select value={event.id} onChange={e => onSelect(e.target.value)}>{groupIds.map(id => <option key={id} value={id}>{chronology.eventById.get(id)?.title.ru}</option>)}</select>
       </label>}
-      <p className="eyebrow panel-era">{era.title.ru}</p>
+      <p className="eyebrow panel-era">{displayDate(era.title.ru, format)}</p>
       <h2>{event.title.ru}</h2><p className="english-title" lang="en">{event.title.en}</p>
-      <div className={`event-date ${event.date.type === 'disputed' ? 'disputed' : ''}`}><Icon name="clock" size={19} /><div><span className="date-status">{dateTypeLabel(event)}</span><p>{event.date.label}</p></div></div>
+      <div className={`event-date ${event.date.type === 'disputed' ? 'disputed' : ''}`}><Icon name="clock" size={19} /><div><span className="date-status">{dateTypeLabel(event)}</span>{event.date.axis && <p><AxisDate label={event.date.axis} format={format} /></p>}<p><DateLabel label={event.date.label} format={format} /></p></div></div>
       <p className="event-description">{event.description.ru}</p>
-      {event.date.note && <div className="date-note"><span>О датировке</span><p>{event.date.note}</p></div>}
-      {event.date.claims.length > 0 && <details className="claims"><summary>Версии датировки</summary><ul>{event.date.claims.map((claim, i) => <li key={i}>{claim.label}<span>{chronology.sourceById.get(claim.sourceId)?.title}</span></li>)}</ul></details>}
-      <details className="sources" open><summary>Источники <span>{event.references.length}</span></summary>
+      {event.date.note && <div className="date-note"><span>О датировке</span><p><DateLabel label={event.date.note} format={format} /></p></div>}
+      {event.date.claims.length > 0 && <details className="claims"><summary>Версии датировки</summary><ul>{event.date.claims.map((claim, i) => <li key={i}><DateLabel label={claim.label} format={format} /><span>{chronology.sourceById.get(claim.sourceId)?.title}</span></li>)}</ul></details>}
+      <details className="sources" key={String(sourcesOpen)} open={sourcesOpen}><summary>Источники <span>{event.references.length}</span></summary>
         <ol>{event.references.map((reference, i) => {
           const source = chronology.sourceById.get(reference.sourceId)!;
           return <li key={`${reference.sourceId}-${i}`}>
             <a href={sourceUrl(source, reference)} target="_blank" rel="noopener noreferrer" onClick={() => trackGoal('source_open', { event_id: event.id, source_id: source.id })}>{source.title}</a>
-            <p className="source-publisher">{source.publisher}</p>
+            <p className="source-publisher">{source.publisher}{source.authority === 'secondary' ? ' · вторичный справочник' : ''}</p>
             <p className="source-locator">{reference.locator}</p>
             {reference.note && <p className="source-locator">{reference.note}</p>}
             {source.linkType === 'edition_listing' && <p className="source-caution">Ссылка на карточку издания, не на текст книги.</p>}
@@ -76,11 +89,11 @@ export function EventPanel({ collapsed, chronology, selectedId, groupIds, closeB
   );
 
   return <>
-    <aside id="event-panel" className="event-panel" aria-label="Карточка события" hidden={collapsed}>{heading(false)}{content}</aside>
+    <aside id="event-panel" className="event-panel" aria-label="Карточка события" hidden={collapsed}>{heading(false)}{navigation}{content}<PanelResize side="panel" /></aside>
     {createPortal(
       <dialog id="event-dialog" className="event-dialog" ref={dialog} aria-label="Карточка события"
         onCancel={e => { e.preventDefault(); onClose(); }} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
-        <div className="dialog-inner">{heading(true)}{content}</div>
+        <div className="dialog-inner">{heading(true)}{navigation}{content}</div>
       </dialog>, document.body)}
   </>;
 }

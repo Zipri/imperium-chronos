@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../common/Icon';
 import type { Orientation } from '../../lib/chronology/timeline';
 
-export function Settings({ orientation, onChange, onAbout }: { orientation: Orientation; onChange: (o: Orientation) => void; onAbout: () => void }) {
+export function Settings({ orientation, onChange, onAbout, sourcesOpen, onSources }: { sourcesOpen: boolean; onSources: (value: boolean) => void; orientation: Orientation; onChange: (o: Orientation) => void; onAbout: () => void }) {
   const [open, setOpen] = useState(false);
   const container = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -25,6 +25,7 @@ export function Settings({ orientation, onChange, onAbout }: { orientation: Orie
           <span className="orientation-indicator" aria-hidden="true" />
         </label>)}
       </fieldset>
+      <label className="source-setting"><input type="checkbox" checked={sourcesOpen} onChange={e => onSources(e.target.checked)} />Разворачивать источники</label>
       <button className="settings-about" type="button" aria-haspopup="dialog" aria-controls="about-project" onClick={() => {
         trigger.current?.focus();
         setOpen(false);

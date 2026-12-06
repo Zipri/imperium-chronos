@@ -2,6 +2,16 @@ import { describe, it, expect } from 'vitest';
 import { readData } from '../../../scripts/read-data';
 import { createChronology } from '../data/repository';
 import { calendarAnchor, imperialYear, makeTimeline, sourceUrl, visibleNodes } from './timeline';
+import { coordinate, displayDate } from './dates';
+
+it('round trips the adopted millennium boundary and preserves disputed alternatives', () => {
+  for (const [year, value] of [[2999, '999.M3'], [3000, '000.M3'], [3001, '001.M4']] as const) {
+    expect(imperialYear(year)).toBe(value);
+    expect(displayDate(value, 'earth')).toBe(String(year));
+  }
+  expect(coordinate(3, 0)).toBe(3000);
+  expect(displayDate('008 или 009.M31', 'earth').replace(/\s/g, '')).toBe('30008или30009');
+});
 const repo = createChronology(readData());
 describe('historical coordinates and navigation', () => {
   it('never turns approximate or relative dates into absolute years', () => {
@@ -38,4 +48,15 @@ describe('historical coordinates and navigation', () => {
     const reference = repo.eventById.get('burning-prospero')!.references[0];
     expect(sourceUrl(repo.sourceById.get(reference.sourceId)!, reference)).toMatch(/#page=7$/);
   });
+});
+
+it('labels era changes in reading order before virtualizing the continuous timeline', () => {
+  const { events, eras } = repo.data;
+  const { nodes } = makeTimeline(events, eras, 1, 'vertical', { showEraLabels: true });
+  expect(nodes.map(node => node.id)).toEqual(events.map(event => event.id));
+  for (const [index, node] of nodes.entries()) {
+    const startsGroup = node.eraId !== nodes[index - 1]?.eraId;
+    expect(node.eraLabel).toBe(startsGroup ? eras.find(era => era.id === node.eraId)!.title.ru : undefined);
+  }
+  expect(visibleNodes(nodes, nodes[2].position, 240, 0)[0].eraLabel).toBeUndefined();
 });
