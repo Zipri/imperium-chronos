@@ -1,14 +1,81 @@
 [
   {
+    "id": "treaty-of-mars",
+    "order": 10900,
+    "kind": "event",
+    "title": {
+      "ru": "Союз Терры и Марса",
+      "en": "Treaty of Mars"
+    },
+    "description": {
+      "ru": "Император заключает союз с Механикумом Марса. Военная и промышленная мощь Марса становится опорой Великого крестового похода; договор предусматривает службу боевых когорт Легио Кибернетика. Взамен красная планета сохраняет собственную иерархию и культ Бога-Машины."
+    },
+    "era": "m30_m31",
+    "date": {
+      "point": {
+        "millennium": 30,
+        "yearWithinMillennium": 739,
+        "coordinate": 29739,
+        "partOfYear": null
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [],
+      "note": "Датировка по указанному хронологическому источнику. 739.M30; хронология и ссылки на издания.",
+      "type": "point",
+      "label": "739.M30",
+      "precision": "year",
+      "status": "referenced_chronology"
+    },
+    "references": [
+      {
+        "sourceId": "cybernetica_union",
+        "locator": "Вводный текст о договоре Механикума с Императором и службе когорт.",
+        "supports": [
+          "fact",
+          "context"
+        ],
+        "pdfPage": 1
+      },
+      {
+        "sourceId": "crusades",
+        "locator": "The Great Crusade: договор с Марсом перед выходом за пределы Солнечной системы.",
+        "supports": [
+          "sequence"
+        ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "739.M30; хронология и ссылки на издания.",
+        "supports": [
+          "date"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "cybernetica_union",
+      "crusades",
+      "lex_heresy_timeline"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
+  },
+  {
     "id": "great-crusade",
     "kind": "campaign",
-    "order": 110,
+    "order": 11000,
     "title": {
       "ru": "Великий крестовый поход",
       "en": "Great Crusade"
     },
     "description": {
-      "ru": "Император и легионы космодесанта начинают объединять разрозненные человеческие миры, расширяя новый Империум по галактике."
+      "ru": "Император и легионы космодесанта начинают объединять разрозненные человеческие миры, расширяя новый Империум по галактике. Экспедиционные флоты везут солдат, итераторов и техножрецов. Одни человеческие государства принимают объединение переговорами, другие сопротивляются. Найденные примархи постепенно принимают командование легионами, созданными из их генетического материала."
     },
     "era": "m30_m31",
     "date": {
@@ -28,7 +95,9 @@
       "duration": null,
       "status": "explicit_period",
       "note": "Период указан обзорно; точные границы не присваиваются.",
-      "claims": []
+      "claims": [],
+      "axis": "798.M30–005.M31*",
+      "detail": "От объявления похода до открытого мятежа"
     },
     "references": [
       {
@@ -45,6 +114,13 @@
           "date"
         ],
         "pdfPage": 3
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "Хронологические ориентиры; исходная формулировка и оговорки сохранены в карточке.",
+        "supports": [
+          "date_context"
+        ]
       }
     ],
     "verification": {
@@ -54,100 +130,1058 @@
     },
     "sourceIds": [
       "crusades",
-      "epoch_koronus"
+      "epoch_koronus",
+      "lex_heresy_timeline"
     ]
   },
   {
-    "id": "treaty-of-mars",
-    "order": 111,
+    "id": "reunion-horus",
+    "era": "m30_m31",
+    "order": 11100,
     "kind": "event",
     "title": {
-      "ru": "Союз Терры и Марса",
-      "en": "Treaty of Mars"
+      "ru": "Встреча с Императором: Хорус Луперкаль",
+      "en": "Horus Lupercal meets the Emperor"
     },
     "description": {
-      "ru": "Император заключает союз с Механикумом Марса. Военная и промышленная мощь Марса становится опорой Великого крестового похода; договор предусматривает службу боевых когорт Легио Кибернетика."
+      "ru": "До прихода Империума Хорус жил среди банд шахтёрского мира Хтония. Официальная история называет его первым найденным сыном: рядом с Императором он осваивал командование, пока большинство его братьев ещё ничего не знали о легионах."
     },
-    "era": "m30_m31",
     "date": {
-      "type": "relative",
-      "label": "Начало Великого крестового похода",
-      "precision": "relative",
-      "point": null,
+      "point": {
+        "millennium": 30,
+        "yearWithinMillennium": 801,
+        "coordinate": 29801,
+        "partOfYear": null
+      },
       "start": null,
       "end": null,
       "period": null,
-      "relative": {
-        "anchorEventId": "great-crusade",
-        "anchorContext": null,
-        "relation": "during",
-        "offsetYears": null,
-        "approximate": false
-      },
+      "relative": null,
       "duration": null,
-      "status": "qualitative_relative",
-      "note": "Точный год заключения договора в проверенных фрагментах не указан.",
-      "claims": []
+      "claims": [],
+      "note": null,
+      "type": "point",
+      "label": "801.M30",
+      "precision": "year",
+      "status": "referenced_chronology"
     },
     "references": [
       {
-        "sourceId": "cybernetica_union",
-        "locator": "Вводный текст о договоре Механикума с Императором и службе когорт.",
+        "sourceId": "bio_horus",
+        "locator": "Биография: детство, родной мир и обстоятельства воссоединения.",
         "supports": [
           "fact",
           "context"
-        ],
-        "pdfPage": 1
+        ]
       },
       {
-        "sourceId": "crusades",
-        "locator": "The Great Crusade: договор с Марсом перед выходом за пределы Солнечной системы.",
+        "sourceId": "lex_heresy_timeline",
+        "locator": "801.M30; Galaxy Timeline (ссылка 26).",
         "supports": [
-          "sequence"
+          "date"
+        ]
+      },
+      {
+        "sourceId": "gw_bio_0",
+        "locator": "Ранние годы на Хтонии.",
+        "supports": [
+          "fact"
         ]
       }
     ],
     "sourceIds": [
-      "cybernetica_union",
-      "crusades"
+      "bio_horus",
+      "lex_heresy_timeline",
+      "gw_bio_0"
     ],
     "verification": {
-      "fact": "checked_against_official_content",
-      "date": "qualitative_relative",
-      "reviewedAt": "2026-12-01"
+      "fact": "compared_with_referenced_account",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
+  },
+  {
+    "id": "reunion-russ",
+    "era": "m30_m31",
+    "order": 11104,
+    "kind": "event",
+    "title": {
+      "ru": "Встреча с Императором: Леман Русс",
+      "en": "Leman Russ meets the Emperor"
+    },
+    "description": {
+      "ru": "На Фенрисе Русса сначала выкормила волчица, а затем принял в свой дом местный король. По сагам, пришелец бросил выросшему вождю вызов: Русс обошёл гостя за пиршественным столом, но уступил в поединке и признал в нём Императора."
+    },
+    "date": {
+      "point": {
+        "millennium": 30,
+        "yearWithinMillennium": 819,
+        "coordinate": 29819,
+        "partOfYear": null
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [],
+      "note": null,
+      "type": "point",
+      "label": "819.M30",
+      "precision": "year",
+      "status": "referenced_chronology"
+    },
+    "references": [
+      {
+        "sourceId": "bio_russ",
+        "locator": "Биография: детство, родной мир и обстоятельства воссоединения.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "819.M30; Galaxy Timeline (ссылка 26).",
+        "supports": [
+          "date"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "bio_russ",
+      "lex_heresy_timeline"
+    ],
+    "verification": {
+      "fact": "compared_with_referenced_account",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
+  },
+  {
+    "id": "reunion-ferrus",
+    "era": "m30_m31",
+    "order": 11108,
+    "kind": "event",
+    "title": {
+      "ru": "Встреча с Императором: Феррус Манус",
+      "en": "Ferrus Manus meets the Emperor"
+    },
+    "description": {
+      "ru": "На Медузе Феррус странствовал между кланами и испытывал себя в схватках с чудовищами. Предание связывает металл на его руках с победой над серебряным змеем. Встреча с Императором тоже началась с поединка, после которого Феррус принял X легион."
+    },
+    "date": {
+      "point": {
+        "millennium": 30,
+        "yearWithinMillennium": 824,
+        "coordinate": 29824,
+        "partOfYear": null
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [],
+      "note": null,
+      "type": "point",
+      "label": "824.M30",
+      "precision": "year",
+      "status": "referenced_chronology"
+    },
+    "references": [
+      {
+        "sourceId": "bio_ferrus",
+        "locator": "Биография: детство, родной мир и обстоятельства воссоединения.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "824.M30; Galaxy Timeline (ссылка 26).",
+        "supports": [
+          "date"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "bio_ferrus",
+      "lex_heresy_timeline"
+    ],
+    "verification": {
+      "fact": "compared_with_referenced_account",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
+  },
+  {
+    "id": "reunion-fulgrim",
+    "era": "m30_m31",
+    "order": 11112,
+    "kind": "event",
+    "title": {
+      "ru": "Встреча с Императором: Фулгрим",
+      "en": "Fulgrim meets the Emperor"
+    },
+    "description": {
+      "ru": "На Хемосе даже дети работали на изношенных фабриках. Фулгрим наладил производство настолько успешно, что у жителей вновь появилось время для искусства. Когда на планету прибыли корабли Императора, он признал в незнакомце отца и принял III легион."
+    },
+    "date": {
+      "point": {
+        "millennium": 30,
+        "yearWithinMillennium": 830,
+        "coordinate": 29830,
+        "partOfYear": null
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [],
+      "note": null,
+      "type": "point",
+      "label": "830.M30",
+      "precision": "year",
+      "status": "referenced_chronology"
+    },
+    "references": [
+      {
+        "sourceId": "bio_fulgrim",
+        "locator": "Биография: детство, родной мир и обстоятельства воссоединения.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "830.M30; Galaxy Timeline (ссылка 26).",
+        "supports": [
+          "date"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "bio_fulgrim",
+      "lex_heresy_timeline"
+    ],
+    "verification": {
+      "fact": "compared_with_referenced_account",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
+  },
+  {
+    "id": "reunion-vulkan",
+    "era": "m30_m31",
+    "order": 11116,
+    "kind": "event",
+    "title": {
+      "ru": "Встреча с Императором: Вулкан",
+      "en": "Vulkan meets the Emperor"
+    },
+    "description": {
+      "ru": "Кузнец Вулкан защищал поселения Ноктюрна от налётчиков. По местному преданию, во время охоты незнакомец бросил добычу, чтобы вытащить Вулкана из огня. Когда гость открылся как Император, для Вулкана этот поступок значил больше победы в состязании."
+    },
+    "date": {
+      "point": {
+        "millennium": 30,
+        "yearWithinMillennium": 832,
+        "coordinate": 29832,
+        "partOfYear": null
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [],
+      "note": null,
+      "type": "point",
+      "label": "832.M30",
+      "precision": "year",
+      "status": "referenced_chronology"
+    },
+    "references": [
+      {
+        "sourceId": "bio_vulkan",
+        "locator": "Биография: детство, родной мир и обстоятельства воссоединения.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "832.M30; Galaxy Timeline (ссылка 26).",
+        "supports": [
+          "date"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "bio_vulkan",
+      "lex_heresy_timeline"
+    ],
+    "verification": {
+      "fact": "compared_with_referenced_account",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
+  },
+  {
+    "id": "reunion-dorn",
+    "era": "m30_m31",
+    "order": 11120,
+    "kind": "event",
+    "title": {
+      "ru": "Встреча с Императором: Рогал Дорн",
+      "en": "Rogal Dorn meets the Emperor"
+    },
+    "description": {
+      "ru": "Приёмная семья Дорна правила на ледяном Инвите. К приходу Империума он уже возглавлял межзвёздную державу. Дорн встретил отца на борту гигантской крепости «Фаланга» и предложил её Императору в дар; впоследствии она стала домом Имперских Кулаков."
+    },
+    "date": {
+      "point": {
+        "millennium": 30,
+        "yearWithinMillennium": 835,
+        "coordinate": 29835,
+        "partOfYear": null
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [],
+      "note": null,
+      "type": "point",
+      "label": "835.M30",
+      "precision": "year",
+      "status": "referenced_chronology"
+    },
+    "references": [
+      {
+        "sourceId": "bio_dorn",
+        "locator": "Биография: детство, родной мир и обстоятельства воссоединения.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "835.M30; Galaxy Timeline (ссылка 26).",
+        "supports": [
+          "date"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "bio_dorn",
+      "lex_heresy_timeline"
+    ],
+    "verification": {
+      "fact": "compared_with_referenced_account",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
+  },
+  {
+    "id": "reunion-guilliman",
+    "era": "m30_m31",
+    "order": 11124,
+    "kind": "event",
+    "title": {
+      "ru": "Встреча с Императором: Робаут Жиллиман",
+      "en": "Roboute Guilliman meets the Emperor"
+    },
+    "description": {
+      "ru": "На Макрагге Жиллимана воспитал консул Конор. После гибели приёмного отца примарх подавил мятеж и продолжил его реформы. Император нашёл здесь процветающий мир с собственными войсками и торговыми связями, а в его правителе — будущего повелителя Ультрамаринов."
+    },
+    "date": {
+      "point": {
+        "millennium": 30,
+        "yearWithinMillennium": 837,
+        "coordinate": 29837,
+        "partOfYear": null
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [],
+      "note": null,
+      "type": "point",
+      "label": "837.M30",
+      "precision": "year",
+      "status": "referenced_chronology"
+    },
+    "references": [
+      {
+        "sourceId": "bio_guilliman",
+        "locator": "Биография: детство, родной мир и обстоятельства воссоединения.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "837.M30; Galaxy Timeline (ссылка 26).",
+        "supports": [
+          "date"
+        ]
+      },
+      {
+        "sourceId": "gw_bio_6",
+        "locator": "The Son of Macragge: воспитание Жиллимана.",
+        "supports": [
+          "fact"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "bio_guilliman",
+      "lex_heresy_timeline",
+      "gw_bio_6"
+    ],
+    "verification": {
+      "fact": "compared_with_referenced_account",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
+  },
+  {
+    "id": "reunion-magnus",
+    "era": "m30_m31",
+    "order": 11128,
+    "kind": "event",
+    "title": {
+      "ru": "Встреча с Императором: Магнус Красный",
+      "en": "Magnus the Red meets the Emperor"
+    },
+    "description": {
+      "ru": "На Просперо Магнус учился у местных псайкеров и возглавил общину учёных Тизки. С отцом он общался мысленно ещё до прибытия имперского флота. Дата относится к их личной встрече на Просперо; вслед за ней Магнус возглавил Тысячу Сынов."
+    },
+    "date": {
+      "point": {
+        "millennium": 30,
+        "yearWithinMillennium": 840,
+        "coordinate": 29840,
+        "partOfYear": null
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [],
+      "note": null,
+      "type": "point",
+      "label": "840.M30",
+      "precision": "year",
+      "status": "referenced_chronology"
+    },
+    "references": [
+      {
+        "sourceId": "bio_magnus",
+        "locator": "Биография: детство, родной мир и обстоятельства воссоединения.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "840.M30; Magnus the Red: Master of Prospero, гл. 2.",
+        "supports": [
+          "date"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "bio_magnus",
+      "lex_heresy_timeline"
+    ],
+    "verification": {
+      "fact": "compared_with_referenced_account",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
+  },
+  {
+    "id": "reunion-sanguinius",
+    "era": "m30_m31",
+    "order": 11132,
+    "kind": "event",
+    "title": {
+      "ru": "Встреча с Императором: Сангвиний",
+      "en": "Sanguinius meets the Emperor"
+    },
+    "description": {
+      "ru": "Жители облучённой луны Ваал Секундус приняли крылатого ребёнка в своё племя. Сангвиний вырос его защитником. При встрече с Императором он попросил оставить его людей жить по своим обычаям и только после этого согласился отправиться к IX легиону."
+    },
+    "date": {
+      "point": {
+        "millennium": 30,
+        "yearWithinMillennium": 843,
+        "coordinate": 29843,
+        "partOfYear": null
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [],
+      "note": null,
+      "type": "point",
+      "label": "843.M30",
+      "precision": "year",
+      "status": "referenced_chronology"
+    },
+    "references": [
+      {
+        "sourceId": "bio_sanguinius",
+        "locator": "Биография: детство, родной мир и обстоятельства воссоединения.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "843.M30; Galaxy Timeline (ссылка 26).",
+        "supports": [
+          "date"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "bio_sanguinius",
+      "lex_heresy_timeline"
+    ],
+    "verification": {
+      "fact": "compared_with_referenced_account",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
+  },
+  {
+    "id": "reunion-lion",
+    "era": "m30_m31",
+    "order": 11136,
+    "kind": "event",
+    "title": {
+      "ru": "Встреча с Императором: Лев Эль’Джонсон",
+      "en": "Lion El'Jonson meets the Emperor"
+    },
+    "description": {
+      "ru": "Первые годы Лев выживал один в лесах Калибана. Лютер привёл его к рыцарям Ордена, и вместе они очистили леса от великих зверей. На Калибан Император прибыл с почётным караулом I легиона, командование которым принял Лев."
+    },
+    "date": {
+      "point": {
+        "millennium": 30,
+        "yearWithinMillennium": 846,
+        "coordinate": 29846,
+        "partOfYear": null
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [],
+      "note": null,
+      "type": "point",
+      "label": "846.M30",
+      "precision": "year",
+      "status": "referenced_chronology"
+    },
+    "references": [
+      {
+        "sourceId": "bio_lion",
+        "locator": "Биография: детство, родной мир и обстоятельства воссоединения.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "846.M30; Galaxy Timeline (ссылка 26).",
+        "supports": [
+          "date"
+        ]
+      },
+      {
+        "sourceId": "gw_bio_9",
+        "locator": "A Blade Reforged: прибытие Императора на Калибан.",
+        "supports": [
+          "fact"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "bio_lion",
+      "lex_heresy_timeline",
+      "gw_bio_9"
+    ],
+    "verification": {
+      "fact": "compared_with_referenced_account",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
+  },
+  {
+    "id": "reunion-perturabo",
+    "era": "m30_m31",
+    "order": 11140,
+    "kind": "event",
+    "title": {
+      "ru": "Встреча с Императором: Пертурабо",
+      "en": "Perturabo meets the Emperor"
+    },
+    "description": {
+      "ru": "На Олимпии Пертурабо оказался при дворе Даммекоса, тирана Лохоса. Его дар инженера и полководца помогал приёмному отцу подчинять соседние города. Прибывшему Императору Пертурабо поклялся в верности и покинул Олимпию, чтобы возглавить Железных Воинов."
+    },
+    "date": {
+      "point": {
+        "millennium": 30,
+        "yearWithinMillennium": 849,
+        "coordinate": 29849,
+        "partOfYear": null
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [],
+      "note": null,
+      "type": "point",
+      "label": "849.M30",
+      "precision": "year",
+      "status": "referenced_chronology"
+    },
+    "references": [
+      {
+        "sourceId": "bio_perturabo",
+        "locator": "Биография: детство, родной мир и обстоятельства воссоединения.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "849.M30; Galaxy Timeline (ссылка 26).",
+        "supports": [
+          "date"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "bio_perturabo",
+      "lex_heresy_timeline"
+    ],
+    "verification": {
+      "fact": "compared_with_referenced_account",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
+  },
+  {
+    "id": "reunion-mortarion",
+    "era": "m30_m31",
+    "order": 11144,
+    "kind": "event",
+    "title": {
+      "ru": "Встреча с Императором: Мортарион",
+      "en": "Mortarion meets the Emperor"
+    },
+    "description": {
+      "ru": "На Барбарусе Мортарион собрал жителей долин против хозяев гор, живших в ядовитом тумане. Во время последнего штурма примарх едва не погиб. Император спас его и сам убил последнего владыку; воспоминание об отнятой победе преследовало Мортариона и после встречи."
+    },
+    "date": {
+      "point": {
+        "millennium": 30,
+        "yearWithinMillennium": 854,
+        "coordinate": 29854,
+        "partOfYear": null
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [],
+      "note": null,
+      "type": "point",
+      "label": "854.M30",
+      "precision": "year",
+      "status": "referenced_chronology"
+    },
+    "references": [
+      {
+        "sourceId": "bio_mortarion",
+        "locator": "Биография: детство, родной мир и обстоятельства воссоединения.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "854.M30; Galaxy Timeline (ссылка 26).",
+        "supports": [
+          "date"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "bio_mortarion",
+      "lex_heresy_timeline"
+    ],
+    "verification": {
+      "fact": "compared_with_referenced_account",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
+  },
+  {
+    "id": "reunion-lorgar",
+    "era": "m30_m31",
+    "order": 11148,
+    "kind": "event",
+    "title": {
+      "ru": "Встреча с Императором: Лоргар Аврелиан",
+      "en": "Lorgar Aurelian meets the Emperor"
+    },
+    "description": {
+      "ru": "На Колхиде проповедник Лоргар, воспитанник Кор Фаэрона, предсказывал приход золотого божества. Его последователи победили в религиозной войне. Когда на планету ступил Император, Лоргар увидел в отце исполнение пророчества и перенёс эту веру в XVII легион."
+    },
+    "date": {
+      "point": {
+        "millennium": 30,
+        "yearWithinMillennium": 857,
+        "coordinate": 29857,
+        "partOfYear": null
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [],
+      "note": null,
+      "type": "point",
+      "label": "857.M30",
+      "precision": "year",
+      "status": "referenced_chronology"
+    },
+    "references": [
+      {
+        "sourceId": "bio_lorgar",
+        "locator": "Биография: детство, родной мир и обстоятельства воссоединения.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "857.M30; Galaxy Timeline (ссылка 26).",
+        "supports": [
+          "date"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "bio_lorgar",
+      "lex_heresy_timeline"
+    ],
+    "verification": {
+      "fact": "compared_with_referenced_account",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
+  },
+  {
+    "id": "reunion-khan",
+    "era": "m30_m31",
+    "order": 11152,
+    "kind": "event",
+    "title": {
+      "ru": "Встреча с Императором: Джагатай Хан",
+      "en": "Jaghatai Khan meets the Emperor"
+    },
+    "description": {
+      "ru": "Среди кочевников Чогориса Джагатай объединил племена степи и сломил власть палатина. К появлению Императора его уже признали Великим ханом. Приняв V легион, он привнёс в него культуру степных воинов и привычку вести войну в движении."
+    },
+    "date": {
+      "point": {
+        "millennium": 30,
+        "yearWithinMillennium": 865,
+        "coordinate": 29865,
+        "partOfYear": null
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [],
+      "note": null,
+      "type": "point",
+      "label": "865.M30",
+      "precision": "year",
+      "status": "referenced_chronology"
+    },
+    "references": [
+      {
+        "sourceId": "bio_khan",
+        "locator": "Биография: детство, родной мир и обстоятельства воссоединения.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "865.M30; Galaxy Timeline (ссылка 26).",
+        "supports": [
+          "date"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "bio_khan",
+      "lex_heresy_timeline"
+    ],
+    "verification": {
+      "fact": "compared_with_referenced_account",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
+  },
+  {
+    "id": "reunion-curze",
+    "era": "m30_m31",
+    "order": 11156,
+    "kind": "event",
+    "title": {
+      "ru": "Встреча с Императором: Конрад Кёрз",
+      "en": "Konrad Curze meets the Emperor"
+    },
+    "description": {
+      "ru": "На окутанном тьмой Нострамо Кёрз вырос без семьи. Он стал Ночным Призраком и подчинил преступные города страхом наказания. Прибытие Императора и братьев сопровождалось для Кёрза мучительным видением будущего; вскоре он принял командование VIII легионом."
+    },
+    "date": {
+      "point": {
+        "millennium": 30,
+        "yearWithinMillennium": 896,
+        "coordinate": 29896,
+        "partOfYear": null
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [],
+      "note": null,
+      "type": "point",
+      "label": "896.M30",
+      "precision": "year",
+      "status": "referenced_chronology"
+    },
+    "references": [
+      {
+        "sourceId": "bio_curze",
+        "locator": "Биография: детство, родной мир и обстоятельства воссоединения.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "896.M30; Galaxy Timeline (ссылка 26).",
+        "supports": [
+          "date"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "bio_curze",
+      "lex_heresy_timeline"
+    ],
+    "verification": {
+      "fact": "compared_with_referenced_account",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
+  },
+  {
+    "id": "reunion-angron",
+    "era": "m30_m31",
+    "order": 11160,
+    "kind": "event",
+    "title": {
+      "ru": "Встреча с Императором: Ангрон",
+      "en": "Angron meets the Emperor"
+    },
+    "description": {
+      "ru": "На Нуцерии Ангрона превратили в гладиатора и вживили ему Гвозди Мясника. Он поднял восстание рабов и отказался покинуть товарищей перед последней битвой. Император перенёс на корабль одного Ангрона; гибели соратников примарх отцу не простил."
+    },
+    "date": {
+      "point": {
+        "millennium": 30,
+        "yearWithinMillennium": 899,
+        "coordinate": 29899,
+        "partOfYear": null
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [],
+      "note": null,
+      "type": "point",
+      "label": "899.M30",
+      "precision": "year",
+      "status": "referenced_chronology"
+    },
+    "references": [
+      {
+        "sourceId": "bio_angron",
+        "locator": "Биография: детство, родной мир и обстоятельства воссоединения.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "899.M30; Galaxy Timeline (ссылка 26).",
+        "supports": [
+          "date"
+        ]
+      },
+      {
+        "sourceId": "gw_bio_15",
+        "locator": "The Primarch of Wrath: восстание и реакция Ангрона на вмешательство Императора.",
+        "supports": [
+          "fact"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "bio_angron",
+      "lex_heresy_timeline",
+      "gw_bio_15"
+    ],
+    "verification": {
+      "fact": "compared_with_referenced_account",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
+  },
+  {
+    "id": "reunion-corax",
+    "era": "m30_m31",
+    "order": 11164,
+    "kind": "event",
+    "title": {
+      "ru": "Встреча с Императором: Корвус Коракс",
+      "en": "Corvus Corax meets the Emperor"
+    },
+    "description": {
+      "ru": "На тюремной луне Ликей Коракса вырастили заключённые. Он возглавил их восстание против хозяев Киавара, и после победы луну назвали Освобождением. Здесь Коракс встретился с Императором, прежде чем принять XIX легион, будущую Гвардию Ворона."
+    },
+    "date": {
+      "point": {
+        "millennium": 30,
+        "yearWithinMillennium": 922,
+        "coordinate": 29922,
+        "partOfYear": null
+      },
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [],
+      "note": null,
+      "type": "point",
+      "label": "922.M30",
+      "precision": "year",
+      "status": "referenced_chronology"
+    },
+    "references": [
+      {
+        "sourceId": "bio_corax",
+        "locator": "Биография: детство, родной мир и обстоятельства воссоединения.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "922.M30; Galaxy Timeline (ссылка 26).",
+        "supports": [
+          "date"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "bio_corax",
+      "lex_heresy_timeline"
+    ],
+    "verification": {
+      "fact": "compared_with_referenced_account",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
     }
   },
   {
     "id": "monarchia-censure",
-    "order": 112,
+    "order": 11500,
     "kind": "event",
     "title": {
       "ru": "Разрушение Монархии",
       "en": "Censure of Monarchia"
     },
     "description": {
-      "ru": "Ультрамарины уничтожают Монархию на Хуре. Император порицает Лоргара и Несущих Слово за поклонение ему как богу; унижение становится поворотным моментом в истории легиона."
+      "ru": "Ультрамарины уничтожают Монархию на Хуре. Император порицает Лоргара и Несущих Слово за поклонение ему как богу; унижение становится поворотным моментом в истории легиона. Лоргар начинает искать богов, которые готовы принять его поклонение."
     },
     "era": "m30_m31",
     "date": {
-      "type": "relative",
-      "label": "Во время Великого крестового похода",
-      "precision": "relative",
-      "point": null,
+      "point": {
+        "millennium": 30,
+        "yearWithinMillennium": 964,
+        "coordinate": 29964,
+        "partOfYear": null
+      },
       "start": null,
       "end": null,
       "period": null,
-      "relative": {
-        "anchorEventId": "great-crusade",
-        "anchorContext": null,
-        "relation": "during",
-        "offsetYears": null,
-        "approximate": false
-      },
+      "relative": null,
       "duration": null,
-      "status": "qualitative_relative",
-      "note": "Источник описывает последующие десятилетия, но точный год разрушения здесь не установлен.",
-      "claims": []
+      "claims": [],
+      "note": "Датировка по указанному хронологическому источнику. 964.M30; хронология и ссылки на издания.",
+      "type": "point",
+      "label": "964.M30",
+      "precision": "year",
+      "status": "referenced_chronology"
     },
     "references": [
       {
@@ -158,27 +1192,109 @@
           "sequence"
         ],
         "pdfPage": 3
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "964.M30; хронология и ссылки на издания.",
+        "supports": [
+          "date"
+        ]
       }
     ],
     "sourceIds": [
-      "word_bearers_censure_extract"
+      "word_bearers_censure_extract",
+      "lex_heresy_timeline"
     ],
     "verification": {
       "fact": "checked_against_official_content",
-      "date": "qualitative_relative",
-      "reviewedAt": "2026-12-01"
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
+  },
+  {
+    "id": "reunion-alpharius",
+    "era": "m30_m31",
+    "order": 11550,
+    "kind": "event",
+    "title": {
+      "ru": "Встреча с Императором: Альфарий",
+      "en": "Alpharius meets the Emperor"
+    },
+    "description": {
+      "ru": "По собственному рассказу Альфария, его капсула упала на Терре: Император нашёл его ещё ребёнком, а Малкадор помогал скрывать и обучать его. Публичная история называет его последним найденным примархом. Год официального появления XX легиона с примархом не датирует тайную встречу."
+    },
+    "date": {
+      "point": null,
+      "start": null,
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [
+        {
+          "sourceId": "bio_alpharius",
+          "status": "narrator_account",
+          "label": "Тайное детство на Терре после рассеяния примархов."
+        },
+        {
+          "sourceId": "lex_heresy_timeline",
+          "status": "public_record",
+          "label": "981.M30 — официальное принятие командования XX легионом."
+        }
+      ],
+      "note": null,
+      "type": "disputed",
+      "label": "M30; первая встреча спорна",
+      "axis": "M30*",
+      "detail": "981.M30 — публичное принятие командования",
+      "precision": "disputed",
+      "status": "competing_accounts"
+    },
+    "references": [
+      {
+        "sourceId": "bio_alpharius",
+        "locator": "Биография: детство, родной мир и обстоятельства воссоединения.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "981.M30; The Horus Heresy Book Two — Massacre, с. 19; Head of the Hydra, гл. 1.",
+        "supports": [
+          "date_claim"
+        ]
+      },
+      {
+        "sourceId": "gw_bio_17",
+        "locator": "The Head of the Serpent: версии происхождения Альфария.",
+        "supports": [
+          "fact"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "bio_alpharius",
+      "lex_heresy_timeline",
+      "gw_bio_17"
+    ],
+    "verification": {
+      "fact": "compared_with_referenced_account",
+      "date": "competing_accounts",
+      "reviewedAt": "2026-12-06"
     }
   },
   {
     "id": "horus-named-warmaster",
     "kind": "event",
-    "order": 120,
+    "order": 12000,
     "title": {
       "ru": "Хорус становится Воителем",
       "en": "Horus Named Warmaster"
     },
     "description": {
-      "ru": "Император передаёт Хорусу руководство Великим крестовым походом, а сам возвращается на Терру для работы над собственными планами."
+      "ru": "Император передаёт Хорусу руководство Великим крестовым походом, а сам возвращается на Терру для работы над собственными планами. Назначение происходит после победы над орками на Улланоре. Отныне именно Воитель координирует экспедиционные флоты и отдаёт приказы братьям-примархам, пока Император занят проектом Паутины."
     },
     "era": "m30_m31",
     "date": {
@@ -199,7 +1315,9 @@
       "duration": null,
       "status": "qualitative_relative",
       "note": null,
-      "claims": []
+      "claims": [],
+      "axis": "Рубеж M30–M31*",
+      "detail": "После триумфа на Улланоре"
     },
     "references": [
       {
@@ -209,6 +1327,13 @@
           "fact",
           "sequence"
         ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "Хронологические ориентиры; исходная формулировка и оговорки сохранены в карточке.",
+        "supports": [
+          "date_context"
+        ]
       }
     ],
     "verification": {
@@ -217,40 +1342,40 @@
       "reviewedAt": "2026-11-30"
     },
     "sourceIds": [
-      "crusades"
+      "crusades",
+      "lex_heresy_timeline"
     ]
   },
   {
     "id": "council-of-nikaea",
-    "order": 121,
+    "order": 12100,
     "kind": "event",
     "title": {
       "ru": "Никейский собор",
       "en": "Council of Nikaea"
     },
     "description": {
-      "ru": "Император выслушивает спор о легионных боевых псайкерах и запрещает их использование. Решение особенно тяжело отражается на Тысяче Сынов и становится важной предпосылкой конфликта вокруг Магнуса."
+      "ru": "Император выслушивает спор о легионных боевых псайкерах и запрещает их использование. Решение особенно тяжело отражается на Тысяче Сынов и становится важной предпосылкой конфликта вокруг Магнуса. Магнусу приказано прекратить прежние исследования варпа, а легионным библиариям — вернуться в строй."
     },
     "era": "m30_m31",
     "date": {
-      "type": "relative",
-      "label": "До Сожжения Просперо",
-      "precision": "relative",
-      "point": null,
+      "point": {
+        "millennium": 31,
+        "yearWithinMillennium": 1,
+        "coordinate": 30001,
+        "partOfYear": null
+      },
       "start": null,
       "end": null,
       "period": null,
-      "relative": {
-        "anchorEventId": "burning-prospero",
-        "anchorContext": null,
-        "relation": "before",
-        "offsetYears": null,
-        "approximate": false
-      },
+      "relative": null,
       "duration": null,
-      "status": "qualitative_relative",
-      "note": "Точный год собора не присвоен: проверены решение и его место в последовательности событий.",
-      "claims": []
+      "claims": [],
+      "note": "Датировка по указанному хронологическому источнику. 001.M31; хронология и ссылки на издания.",
+      "type": "point",
+      "label": "001.M31",
+      "precision": "year",
+      "status": "referenced_chronology"
     },
     "references": [
       {
@@ -266,49 +1391,56 @@
         "supports": [
           "sequence"
         ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "001.M31; хронология и ссылки на издания.",
+        "supports": [
+          "date"
+        ]
       }
     ],
     "sourceIds": [
       "nikaea_edict",
-      "thousand_sons_heresy"
+      "thousand_sons_heresy",
+      "lex_heresy_timeline"
     ],
     "verification": {
       "fact": "checked_against_official_content",
-      "date": "qualitative_relative",
-      "reviewedAt": "2026-12-01"
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
     }
   },
   {
     "id": "horus-fall-davin",
-    "order": 122,
+    "order": 12200,
     "kind": "event",
     "title": {
       "ru": "Падение Хоруса на Давине",
       "en": "The Fall of Horus on Davin"
     },
     "description": {
-      "ru": "Хорус получает отравленную рану на луне Давина. По совету Эреба его переносят в храм Змеиной ложи, где ритуал исцеления становится началом его обращения к Хаосу."
+      "ru": "Хорус получает отравленную рану на луне Давина. По совету Эреба его переносят в храм Змеиной ложи, где ритуал исцеления становится началом его обращения к Хаосу. В видениях раненому примарху показывают будущее, где Императора чтут как бога, а самого Хоруса забыли."
     },
     "era": "m30_m31",
     "date": {
-      "type": "relative",
-      "label": "После назначения Хоруса Воителем",
-      "precision": "relative",
-      "point": null,
+      "point": {
+        "millennium": 31,
+        "yearWithinMillennium": 4,
+        "coordinate": 30004,
+        "partOfYear": null
+      },
       "start": null,
       "end": null,
       "period": null,
-      "relative": {
-        "anchorEventId": "horus-named-warmaster",
-        "anchorContext": null,
-        "relation": "after",
-        "offsetYears": null,
-        "approximate": false
-      },
+      "relative": null,
       "duration": null,
-      "status": "qualitative_relative",
-      "note": "Статья помещает эпизод после Улланора. Не смешивать с более ранним покорением Давина.",
-      "claims": []
+      "claims": [],
+      "note": "Датировка по указанному хронологическому источнику. 004.M31; хронология и ссылки на издания.",
+      "type": "point",
+      "label": "004.M31",
+      "precision": "year",
+      "status": "referenced_chronology"
     },
     "references": [
       {
@@ -318,15 +1450,23 @@
           "fact",
           "sequence"
         ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "004.M31; хронология и ссылки на издания.",
+        "supports": [
+          "date"
+        ]
       }
     ],
     "sourceIds": [
-      "davin_fall"
+      "davin_fall",
+      "lex_heresy_timeline"
     ],
     "verification": {
       "fact": "checked_against_official_content",
-      "date": "qualitative_relative",
-      "reviewedAt": "2026-12-01"
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
     }
   }
 ]

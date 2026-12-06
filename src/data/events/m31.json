@@ -2,13 +2,13 @@
   {
     "id": "horus-heresy",
     "kind": "period",
-    "order": 130,
+    "order": 13000,
     "title": {
       "ru": "Ересь Хоруса",
       "en": "Horus Heresy"
     },
     "description": {
-      "ru": "Мятеж Хоруса и союзных ему легионов превращается в гражданскую войну, завершающуюся катастрофой на Терре."
+      "ru": "Мятеж Хоруса и союзных ему легионов превращается в гражданскую войну, завершающуюся катастрофой на Терре. Вместе с легионами раскалываются армии, флот и Механикум. Война разгорается открыто на Истваане и заканчивается поединком отца с сыном на борту флагмана Воителя."
     },
     "era": "m31",
     "date": {
@@ -76,35 +76,34 @@
   },
   {
     "id": "imperial-webway-breach",
-    "order": 131,
+    "order": 13100,
     "kind": "event",
     "title": {
       "ru": "Прорыв в имперский проект Паутины",
       "en": "Breach of the Imperial Webway Project"
     },
     "description": {
-      "ru": "Магнус пытается предупредить Императора о предательстве Хоруса с помощью колдовства. Его послание разрушает защиту тайного проекта Паутины и открывает путь демонам."
+      "ru": "Магнус пытается предупредить Императора о предательстве Хоруса с помощью колдовства. Его послание разрушает защиту тайного проекта Паутины и открывает путь демонам. Кустодиям и Сёстрам Безмолвия приходится удерживать проход под дворцом. Сам Император остаётся у Золотого Трона."
     },
     "era": "m31",
     "date": {
-      "type": "relative",
-      "label": "До Сожжения Просперо",
-      "precision": "relative",
-      "point": null,
+      "point": {
+        "millennium": 31,
+        "yearWithinMillennium": 4,
+        "coordinate": 30004,
+        "partOfYear": null
+      },
       "start": null,
       "end": null,
       "period": null,
-      "relative": {
-        "anchorEventId": "burning-prospero",
-        "anchorContext": null,
-        "relation": "before",
-        "offsetYears": null,
-        "approximate": false
-      },
+      "relative": null,
       "duration": null,
-      "status": "qualitative_relative",
-      "note": "Карточка описывает прорыв защиты, а не всю последовавшую войну в Паутине.",
-      "claims": []
+      "claims": [],
+      "note": "Датировка по указанному хронологическому источнику. 004.M31; хронология и ссылки на издания.",
+      "type": "point",
+      "label": "004.M31",
+      "precision": "year",
+      "status": "referenced_chronology"
     },
     "references": [
       {
@@ -114,27 +113,35 @@
           "fact",
           "sequence"
         ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "004.M31; хронология и ссылки на издания.",
+        "supports": [
+          "date"
+        ]
       }
     ],
     "sourceIds": [
-      "thousand_sons_heresy"
+      "thousand_sons_heresy",
+      "lex_heresy_timeline"
     ],
     "verification": {
       "fact": "checked_against_official_content",
-      "date": "qualitative_relative",
-      "reviewedAt": "2026-12-01"
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
     }
   },
   {
     "id": "burning-prospero",
     "kind": "event",
-    "order": 140,
+    "order": 14000,
     "title": {
       "ru": "Сожжение Просперо",
       "en": "Burning of Prospero"
     },
     "description": {
-      "ru": "Карательное войско во главе с Космическими Волками разоряет Просперо; уцелевшие Тысяча Сынов уходят в варп."
+      "ru": "Карательное войско во главе с Космическими Волками разоряет Просперо; уцелевшие Тысяча Сынов уходят в варп. Для Лемана Русса поход против обители Тысячи Сынов оборачивается войной с братом. Библиотеки Тизки гибнут вместе с городом, а Магнус спасает остатки легиона ценой сделки с силами варпа."
     },
     "era": "m31",
     "date": {
@@ -187,34 +194,33 @@
   {
     "id": "istvaan-iii",
     "kind": "event",
-    "order": 150,
+    "order": 15000,
     "title": {
       "ru": "Резня на Истваане III",
       "en": "Isstvan III Atrocity"
     },
     "description": {
-      "ru": "Мятежные легионы уничтожают значительную часть собственных воинов, оставшихся верными Императору, чтобы очистить свои ряды от лоялистов."
+      "ru": "Мятежные легионы уничтожают значительную часть собственных воинов, оставшихся верными Императору, чтобы очистить свои ряды от лоялистов. На поверхность Истваана III отправляют воинов сразу нескольких легионов. Часть переживает орбитальную бомбардировку в укрытиях, поэтому Хорусу приходится задержаться и добивать сопротивление на земле."
     },
     "era": "m31",
     "date": {
-      "type": "relative",
-      "label": "Ранний этап открытой Ереси; до Истваана V",
-      "precision": "relative",
-      "point": null,
+      "point": {
+        "millennium": 31,
+        "yearWithinMillennium": 5,
+        "coordinate": 30005,
+        "partOfYear": null
+      },
       "start": null,
       "end": null,
       "period": null,
-      "relative": {
-        "anchorEventId": "istvaan-v",
-        "anchorContext": null,
-        "relation": "before",
-        "offsetYears": null,
-        "approximate": false
-      },
+      "relative": null,
       "duration": null,
-      "status": "qualitative_relative",
-      "note": "Точный год в принятом основном описании не указан.",
-      "claims": []
+      "claims": [],
+      "note": "Датировка по указанному хронологическому источнику. 005.M31; хронология и ссылки на издания.",
+      "type": "point",
+      "label": "005.M31",
+      "precision": "year",
+      "status": "referenced_chronology"
     },
     "references": [
       {
@@ -224,48 +230,113 @@
           "fact",
           "sequence"
         ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "005.M31; хронология и ссылки на издания.",
+        "supports": [
+          "date"
+        ]
       }
     ],
     "verification": {
       "fact": "checked_against_official_content",
-      "date": "qualitative_relative",
-      "reviewedAt": "2026-11-30"
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
     },
     "sourceIds": [
-      "dropsite_history"
+      "dropsite_history",
+      "lex_heresy_timeline"
     ]
+  },
+  {
+    "id": "schism-of-mars",
+    "order": 15500,
+    "kind": "campaign",
+    "title": {
+      "ru": "Раскол Марса",
+      "en": "Schism of Mars"
+    },
+    "description": {
+      "ru": "Во время Ереси Хоруса Механикум раскалывается между сторонниками Императора и Воителя. Марс становится ареной гражданской войны, в которой техножрецы обращают накопленное оружие друг против друга. Лоялисты пытаются вывезти с планеты запасы оружия для будущей обороны Терры."
+    },
+    "era": "m31",
+    "date": {
+      "point": null,
+      "start": {
+        "millennium": 31,
+        "yearWithinMillennium": 5,
+        "coordinate": 30005,
+        "partOfYear": null
+      },
+      "end": null,
+      "period": null,
+      "relative": null,
+      "duration": null,
+      "claims": [],
+      "note": "Датировка по указанному хронологическому источнику. 005.M31 — начало раскола.",
+      "type": "interval",
+      "label": "С 005.M31",
+      "precision": "known_start",
+      "status": "referenced_chronology"
+    },
+    "references": [
+      {
+        "sourceId": "martian_civil_war",
+        "locator": "Вступление и описание кампании The Martian Civil War.",
+        "supports": [
+          "fact",
+          "context"
+        ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "005.M31 — начало раскола.",
+        "supports": [
+          "date"
+        ]
+      }
+    ],
+    "sourceIds": [
+      "martian_civil_war",
+      "lex_heresy_timeline"
+    ],
+    "verification": {
+      "fact": "checked_against_official_content",
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    }
   },
   {
     "id": "istvaan-v",
     "kind": "event",
-    "order": 160,
+    "order": 16000,
     "title": {
       "ru": "Резня в Зоне Высадки на Истваане V",
       "en": "Dropsite Massacre / Isstvan V"
     },
     "description": {
-      "ru": "Легионы, отправленные остановить восстание, попадают в масштабную ловушку: часть подкреплений оказывается на стороне Хоруса."
+      "ru": "Легионы, отправленные остановить восстание, попадают в масштабную ловушку: часть подкреплений оказывается на стороне Хоруса. Железные Руки, Гвардия Ворона и Саламандры оказываются под огнём с двух сторон. Феррус Манус погибает от руки Фулгрима; уцелевшим отрядам ещё долго приходится воевать разрозненно."
     },
     "era": "m31",
     "date": {
-      "type": "relative",
-      "label": "После Истваана III; ранний этап открытой Ереси",
-      "precision": "relative",
-      "point": null,
+      "point": {
+        "millennium": 31,
+        "yearWithinMillennium": 6,
+        "coordinate": 30006,
+        "partOfYear": null
+      },
       "start": null,
       "end": null,
       "period": null,
-      "relative": {
-        "anchorEventId": "istvaan-iii",
-        "anchorContext": null,
-        "relation": "after",
-        "offsetYears": null,
-        "approximate": false
-      },
+      "relative": null,
       "duration": null,
-      "status": "qualitative_relative",
-      "note": "В Conquest сообщения о резне достигают Короновых Глубин к концу 006.M31; дата получения известий не превращена в дату самой битвы.",
-      "claims": []
+      "claims": [],
+      "note": "Датировка по указанному хронологическому источнику. 006.M31; хронология и ссылки на издания.",
+      "type": "point",
+      "label": "006.M31",
+      "precision": "year",
+      "status": "referenced_chronology"
     },
     "references": [
       {
@@ -283,100 +354,56 @@
           "date_constraint"
         ],
         "pdfPage": 4
-      }
-    ],
-    "verification": {
-      "fact": "checked_against_official_content",
-      "date": "qualitative_relative",
-      "reviewedAt": "2026-11-30"
-    },
-    "sourceIds": [
-      "dropsite_history",
-      "conquest_hour_extract"
-    ]
-  },
-  {
-    "id": "schism-of-mars",
-    "order": 161,
-    "kind": "campaign",
-    "title": {
-      "ru": "Раскол Марса",
-      "en": "Schism of Mars"
-    },
-    "description": {
-      "ru": "Во время Ереси Хоруса Механикум раскалывается между сторонниками Императора и Воителя. Марс становится ареной гражданской войны, в которой техножрецы обращают накопленное оружие друг против друга."
-    },
-    "era": "m31",
-    "date": {
-      "type": "relative",
-      "label": "Во время Ереси Хоруса",
-      "precision": "relative",
-      "point": null,
-      "start": null,
-      "end": null,
-      "period": null,
-      "relative": {
-        "anchorEventId": "horus-heresy",
-        "anchorContext": null,
-        "relation": "during",
-        "offsetYears": null,
-        "approximate": false
       },
-      "duration": null,
-      "status": "qualitative_relative",
-      "note": "Точный год начала марсианской гражданской войны в этом обзоре не указан.",
-      "claims": []
-    },
-    "references": [
       {
-        "sourceId": "martian_civil_war",
-        "locator": "Вступление и описание кампании The Martian Civil War.",
+        "sourceId": "lex_heresy_timeline",
+        "locator": "006.M31; хронология и ссылки на издания.",
         "supports": [
-          "fact",
-          "context"
+          "date"
         ]
       }
     ],
-    "sourceIds": [
-      "martian_civil_war"
-    ],
     "verification": {
       "fact": "checked_against_official_content",
-      "date": "qualitative_relative",
-      "reviewedAt": "2026-12-01"
-    }
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
+    },
+    "sourceIds": [
+      "dropsite_history",
+      "conquest_hour_extract",
+      "lex_heresy_timeline"
+    ]
   },
   {
     "id": "signus-prime",
-    "order": 162,
+    "order": 16200,
     "kind": "event",
     "title": {
       "ru": "Битва на Сигнус Прайм",
       "en": "Battle of Signus Prime"
     },
     "description": {
-      "ru": "Отправленные Хорусом в дальний поход Кровавые Ангелы попадают в демоническую ловушку. Сангвиний сражается с Ка’Бандхой, а победивший легион узнаёт о предательстве Воителя."
+      "ru": "Отправленные Хорусом в дальний поход Кровавые Ангелы попадают в демоническую ловушку. Сангвиний сражается с Ка’Бандхой, а победивший легион узнаёт о предательстве Воителя. Даже после гибели демонов память о пережитом остаётся с сыновьями Сангвиния."
     },
     "era": "m31",
     "date": {
-      "type": "relative",
-      "label": "До основания Imperium Secundus",
-      "precision": "relative",
-      "point": null,
+      "point": {
+        "millennium": 31,
+        "yearWithinMillennium": 6,
+        "coordinate": 30006,
+        "partOfYear": null
+      },
       "start": null,
       "end": null,
       "period": null,
-      "relative": {
-        "anchorEventId": "imperium-secundus",
-        "anchorContext": null,
-        "relation": "before",
-        "offsetYears": null,
-        "approximate": false
-      },
+      "relative": null,
       "duration": null,
-      "status": "qualitative_relative",
-      "note": "Подтверждена последовательность Сигнус → встреча Сангвиния, Льва и Жиллимана; точный год битвы не назначен.",
-      "claims": []
+      "claims": [],
+      "note": "Битва при Сигнус Прайм — 006.M31; отправка экспедиции предшествует битве.",
+      "type": "point",
+      "label": "006.M31",
+      "precision": "year",
+      "status": "referenced_chronology"
     },
     "references": [
       {
@@ -386,27 +413,35 @@
           "fact",
           "sequence"
         ]
+      },
+      {
+        "sourceId": "lex_heresy_timeline",
+        "locator": "006.M31; Fulgrim, гл. 5, и материалы Horus Heresy Weekender.",
+        "supports": [
+          "date"
+        ]
       }
     ],
     "sourceIds": [
-      "blood_angels_heresy"
+      "blood_angels_heresy",
+      "lex_heresy_timeline"
     ],
     "verification": {
       "fact": "checked_against_official_content",
-      "date": "qualitative_relative",
-      "reviewedAt": "2026-12-01"
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
     }
   },
   {
     "id": "betrayal-calth",
     "kind": "event",
-    "order": 170,
+    "order": 17000,
     "title": {
       "ru": "Предательство на Калте",
       "en": "Battle of Calth / Betrayal at Calth"
     },
     "description": {
-      "ru": "Несущие Слово нападают на силы Ультрамаринов в системе Калта, открывая масштабную кампанию против владений Ультрамара."
+      "ru": "Несущие Слово нападают на силы Ультрамаринов в системе Калта, открывая масштабную кампанию против владений Ультрамара. Жиллиман ожидает совместного сбора легионов, поэтому первый удар застаёт защитников врасплох. Разрушение флота и поражение звезды Калта загоняют выживших в подземные убежища."
     },
     "era": "m31",
     "date": {
@@ -465,14 +500,14 @@
   },
   {
     "id": "shadow-crusade-ruinstorm",
-    "order": 171,
+    "order": 17100,
     "kind": "campaign",
     "title": {
       "ru": "Теневой крестовый поход и Гибельный шторм",
       "en": "Shadow Crusade and Ruinstorm"
     },
     "description": {
-      "ru": "Несущие Слово и Пожиратели Миров опустошают Ультрамар. Кампания сопровождается возникновением Гибельного шторма, который разрывает связи между областями Империума и изолирует многие лоялистские силы."
+      "ru": "Несущие Слово и Пожиратели Миров опустошают Ультрамар. Кампания сопровождается возникновением Гибельного шторма, который разрывает связи между областями Империума и изолирует многие лоялистские силы. Ультрамар теряет надёжный путь к Терре именно тогда, когда там нуждаются в подкреплениях."
     },
     "era": "m31",
     "date": {
@@ -540,14 +575,14 @@
   },
   {
     "id": "imperium-secundus",
-    "order": 172,
+    "order": 17200,
     "kind": "event",
     "title": {
       "ru": "Основание Imperium Secundus",
       "en": "Founding of Imperium Secundus"
     },
     "description": {
-      "ru": "Отрезанный от Терры Гибельным штормом, Жиллиман создаёт в Ультрамаре Imperium Secundus. Сангвиний и Лев Эль’Джонсон присоединяются к попытке сохранить империум человечества в условиях неизвестности о судьбе Терры."
+      "ru": "Отрезанный от Терры Гибельным штормом, Жиллиман создаёт в Ультрамаре Imperium Secundus. Сангвиний и Лев Эль’Джонсон присоединяются к попытке сохранить империум человечества в условиях неизвестности о судьбе Терры. Ключевой вопрос для трёх примархов — жив ли ещё Император и можно ли пробиться к нему через шторм."
     },
     "era": "m31",
     "date": {
@@ -601,13 +636,13 @@
   {
     "id": "siege-of-terra",
     "kind": "campaign",
-    "order": 180,
+    "order": 18000,
     "title": {
       "ru": "Осада Терры",
       "en": "Siege of Terra"
     },
     "description": {
-      "ru": "Силы предателей достигают Солнечной системы и штурмуют Императорский дворец, пытаясь уничтожить центр Империума."
+      "ru": "Силы предателей достигают Солнечной системы и штурмуют Императорский дворец, пытаясь уничтожить центр Империума. Обороной руководит Рогал Дорн. Пока защитники отступают за новые рубежи, Хорус и Император готовятся к последней встрече, которая произойдёт уже за пределами дворцовых стен."
     },
     "era": "m31",
     "date": {
@@ -658,13 +693,13 @@
   {
     "id": "emperor-golden-throne",
     "kind": "event",
-    "order": 190,
+    "order": 19000,
     "title": {
       "ru": "Гибель Хоруса и Золотой Трон",
       "en": "Horus Defeated / Emperor Enthroned"
     },
     "description": {
-      "ru": "Император побеждает Хоруса, но получает смертельные раны; Сангуиний погибает, а Императора помещают на Золотой Трон."
+      "ru": "Император побеждает Хоруса, но получает смертельные раны; Сангвиний погибает, а Императора помещают на Золотой Трон. Последний бой происходит на флагмане Воителя. Возвращение раненого Императора на Терру сохраняет его жизнь, но лишает Империум правителя, способного лично вести армии и говорить с подданными."
     },
     "era": "m31",
     "date": {
@@ -715,13 +750,13 @@
   {
     "id": "the-scouring",
     "kind": "period",
-    "order": 200,
+    "order": 20000,
     "title": {
       "ru": "Очищение",
       "en": "The Scouring"
     },
     "description": {
-      "ru": "Империум переходит в наступление, преследуя разбитые армии предателей и постепенно оттесняя их к Оку Ужаса."
+      "ru": "Империум переходит в наступление, преследуя разбитые армии предателей и постепенно оттесняя их к Оку Ужаса. Уцелевшим легионам предстоит вернуть и ближайшие миры Солнечной системы, и далёкие владения. Кампании разворачиваются по отдельности, поэтому далеко не у каждой из них известны обе календарные границы."
     },
     "era": "m31",
     "date": {
@@ -768,13 +803,13 @@
   {
     "id": "battle-of-luna",
     "kind": "event",
-    "order": 210,
+    "order": 21000,
     "title": {
       "ru": "Битва за Луну в эпоху Очищения",
       "en": "Battle of Luna"
     },
     "description": {
-      "ru": "Лоялисты сражаются за Луну после завершения Осады Терры."
+      "ru": "Лоялисты сражаются за Луну после завершения Осады Терры. Терра пережила штурм, но это ещё не означает, что её ближайший спутник безопасен. Возвращение Луны входит в послевоенную кампанию лоялистов в Солнечной системе."
     },
     "era": "m31",
     "date": {
@@ -818,13 +853,13 @@
   {
     "id": "liberation-of-mars",
     "kind": "campaign",
-    "order": 220,
+    "order": 22000,
     "title": {
       "ru": "Освобождение Марса",
       "en": "Liberation of Mars"
     },
     "description": {
-      "ru": "После Ереси лоялисты освобождают Марс от сил предателей."
+      "ru": "После Ереси лоялисты освобождают Марс от сил предателей. Кузницы красной планеты были расколоты гражданской войной техножрецов. За обладание ими теперь сражаются уже после гибели Хоруса: от восстановления производства зависит снабжение армий Очищения."
     },
     "era": "m31",
     "date": {
@@ -868,13 +903,13 @@
   {
     "id": "iron-cage",
     "kind": "event",
-    "order": 230,
+    "order": 23000,
     "title": {
       "ru": "Железная Клетка",
       "en": "The Iron Cage"
     },
     "description": {
-      "ru": "Железная Клетка становится одним из крупных столкновений эпохи Очищения."
+      "ru": "Железная Клетка становится одним из крупных столкновений эпохи Очищения. На Себастусе IV Имперские Кулаки Рогала Дорна атакуют укрепления Железных Воинов. Пертурабо подготовил их как ловушку: с каждым взятым рубежом наступающие несут новые потери."
     },
     "era": "m31",
     "date": {
@@ -917,14 +952,14 @@
   },
   {
     "id": "destruction-of-caliban",
-    "order": 231,
+    "order": 23100,
     "kind": "event",
     "title": {
       "ru": "Разрушение Калибана",
       "en": "Destruction of Caliban"
     },
     "description": {
-      "ru": "Вернувшийся на Калибан Лев сталкивается с предательством оставшихся там воинов. Война уничтожает родной мир Тёмных Ангелов; уцелевшая крепость становится Скалою, а судьба Падших — тайной ордена."
+      "ru": "Вернувшийся на Калибан Лев сталкивается с предательством оставшихся там воинов. Война уничтожает родной мир Тёмных Ангелов; уцелевшая крепость становится Скалою, а судьба Падших — тайной ордена. Для будущих орденов-наследников поиски выживших на Калибане становятся общей тайной."
     },
     "era": "m31",
     "date": {
@@ -945,7 +980,9 @@
       "duration": null,
       "status": "qualitative_relative",
       "note": "Проверенный обзор подтверждает послевоенную последовательность, но не устанавливает точный год.",
-      "claims": []
+      "claims": [],
+      "axis": "M31*",
+      "detail": "После Ереси Хоруса"
     },
     "references": [
       {

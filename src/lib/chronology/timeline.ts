@@ -5,7 +5,7 @@ export { imperialYear } from './dates';
 
 export type Zoom = 0 | 1 | 2 | 3;
 export type Orientation = 'horizontal' | 'vertical';
-export type TimelineNode = { id: string; title: string; subtitle: string; label: string; eventIds: string[]; eraId: string; eraLabel?: string; position: number; kind: 'era' | 'event' | 'date' | 'undated' };
+export type TimelineNode = { id: string; title: string; subtitle: string; label: string; eventIds: string[]; eraId: string; eraLabel?: string; dateDetail?: string; position: number; kind: 'era' | 'event' | 'date' | 'undated' };
 export type TimelineModel = { nodes: TimelineNode[]; extent: number; calendar: boolean; ticks: { position: number; label: string }[] };
 export const ZOOM_LABELS = ['Эпохи', 'События', 'Столетия', 'Годы'] as const;
 export function eventCount(count: number) {
@@ -28,7 +28,7 @@ export function makeTimeline(events: ChronologyEvent[], eras: Era[], zoom: Zoom,
     const nodes: TimelineNode[] = eras.flatMap(era => {
       const items = events.filter(e => e.era === era.id);
       return items.length ? [{ id: `era-${era.id}`, title: era.title.ru, subtitle: era.title.en,
-        label: era.dating?.label ?? 'Период не установлен', eventIds: items.map(e => e.id),
+        dateDetail: era.dating?.detail, label: era.dating?.label ?? 'Период не установлен', eventIds: items.map(e => e.id),
         eraId: era.id, position: 0, kind: 'era' as const }] : [];
     });
     nodes.forEach((n, i) => { n.position = 170 + i * gap; });
@@ -38,7 +38,7 @@ export function makeTimeline(events: ChronologyEvent[], eras: Era[], zoom: Zoom,
     const eraTitles = new Map(eras.map(era => [era.id, era.title.ru]));
     const nodes: TimelineNode[] = events.map((e, i) => ({ id: e.id, title: e.title.ru, subtitle: e.title.en,
       eraLabel: showEraLabels && e.era !== events[i - 1]?.era ? eraTitles.get(e.era) : undefined,
-      label: shortDate(e.date), eventIds: [e.id], eraId: e.era, position: 170 + i * gap, kind: 'event' }));
+      dateDetail: e.date.detail ?? (e.date.type === 'interval' && e.date.duration ? e.date.label : undefined), label: shortDate(e.date), eventIds: [e.id], eraId: e.era, position: 170 + i * gap, kind: 'event' }));
     return { nodes, extent: Math.max(600, nodes.length * gap + 110), calendar: false, ticks: [] as { position: number; label: string }[] };
   }
   const dated = events.flatMap(e => { const anchor = calendarAnchor(e); return anchor ? [{ event: e, ...anchor }] : []; });

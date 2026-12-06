@@ -2,34 +2,33 @@
   {
     "id": "second-founding",
     "kind": "event",
-    "order": 240,
+    "order": 24000,
     "title": {
       "ru": "Второе Основание орденов космодесанта",
       "en": "Second Founding"
     },
     "description": {
-      "ru": "После Ереси единые легионы лоялистов разделяют на меньшие ордены; реформы определяют устройство космодесанта на тысячелетия вперёд."
+      "ru": "После Ереси единые легионы лоялистов разделяют на меньшие ордены; реформы определяют устройство космодесанта на тысячелетия вперёд. На смену силам, которые один примарх мог целиком повести за собой, приходят самостоятельные командования. Часть братьев сохраняет прежнюю геральдику, часть получает новые имена и собственные традиции."
     },
     "era": "imperium",
     "date": {
-      "type": "relative",
-      "label": "После Ереси Хоруса; M31",
-      "precision": "relative",
-      "point": null,
+      "point": {
+        "millennium": 31,
+        "yearWithinMillennium": 21,
+        "coordinate": 30021,
+        "partOfYear": null
+      },
       "start": null,
       "end": null,
       "period": null,
-      "relative": {
-        "anchorEventId": "horus-heresy",
-        "anchorContext": null,
-        "relation": "after",
-        "offsetYears": null,
-        "approximate": false
-      },
+      "relative": null,
       "duration": null,
-      "status": "qualitative_relative",
-      "note": "Точный год реформы не подтверждён прочитанной статьёй; положение относительно Железной Клетки не объявляется точной датировкой.",
-      "claims": []
+      "claims": [],
+      "note": "Датировка по указанному хронологическому источнику. Таблица оснований, строка 2nd.",
+      "type": "point",
+      "label": "021.M31",
+      "precision": "year",
+      "status": "referenced_chronology"
     },
     "references": [
       {
@@ -39,27 +38,35 @@
           "fact",
           "sequence"
         ]
+      },
+      {
+        "sourceId": "lex_founding",
+        "locator": "Таблица оснований, строка 2nd.",
+        "supports": [
+          "date"
+        ]
       }
     ],
     "verification": {
       "fact": "checked_against_official_content",
-      "date": "qualitative_relative",
-      "reviewedAt": "2026-11-30"
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
     },
     "sourceIds": [
-      "crusades"
+      "crusades",
+      "lex_founding"
     ]
   },
   {
     "id": "rubric-of-ahriman",
-    "order": 241,
+    "order": 24100,
     "kind": "event",
     "title": {
       "ru": "Рубрика Аримана",
       "en": "Rubric of Ahriman"
     },
     "description": {
-      "ru": "Пытаясь остановить мутации Тысячи Сынов, Ариман совершает могущественный ритуал. Колдуны легиона усиливаются, но многие их братья превращаются в прах, навеки заключённый в доспехах."
+      "ru": "Пытаясь остановить мутации Тысячи Сынов, Ариман совершает могущественный ритуал. Колдуны легиона усиливаются, но многие их братья превращаются в прах, навеки заключённый в доспехах. Так появляются рубрикаторы — безмолвные воины, которыми в бою управляют колдуны."
     },
     "era": "imperium",
     "date": {
@@ -80,7 +87,9 @@
       "duration": null,
       "status": "qualitative_relative",
       "note": "Точный год ритуала в прочитанном обзоре не указан.",
-      "claims": []
+      "claims": [],
+      "axis": "M31*",
+      "detail": "После отступления Тысячи Сынов"
     },
     "references": [
       {
@@ -103,35 +112,34 @@
   },
   {
     "id": "first-black-crusade",
-    "order": 242,
+    "order": 24200,
     "kind": "campaign",
     "title": {
       "ru": "Первый Чёрный крестовый поход",
       "en": "First Black Crusade"
     },
     "description": {
-      "ru": "Абаддон начинает череду Чёрных крестовых походов против Империума. В ходе первого похода он получает демонический меч Драх’ниен, извлечённый из Башни Безмолвия."
+      "ru": "Абаддон начинает череду Чёрных крестовых походов против Империума. В ходе первого похода он получает демонический меч Драх’ниен, извлечённый из Башни Безмолвия. Для защитников Кадии это начало череды вторжений через один из главных выходов из Ока Ужаса."
     },
     "era": "imperium",
     "date": {
-      "type": "relative",
-      "label": "До Готической войны — XII Чёрного похода",
-      "precision": "relative",
       "point": null,
-      "start": null,
+      "start": {
+        "millennium": 31,
+        "yearWithinMillennium": 781,
+        "coordinate": 30781,
+        "partOfYear": null
+      },
       "end": null,
       "period": null,
-      "relative": {
-        "anchorEventId": "gothic-war",
-        "anchorContext": null,
-        "relation": "before",
-        "offsetYears": null,
-        "approximate": false
-      },
+      "relative": null,
       "duration": null,
-      "status": "qualitative_relative",
-      "note": "Точный год первого похода не подтверждён проверенным обзором.",
-      "claims": []
+      "claims": [],
+      "note": "Датировка по указанному хронологическому источнику. Первая битва за Кадию, начало похода.",
+      "type": "interval",
+      "label": "С 781.M31",
+      "precision": "known_start",
+      "status": "referenced_chronology"
     },
     "references": [
       {
@@ -141,48 +149,60 @@
           "fact",
           "sequence"
         ]
+      },
+      {
+        "sourceId": "lex_first_black",
+        "locator": "Первая битва за Кадию, начало похода.",
+        "supports": [
+          "date"
+        ]
       }
     ],
     "sourceIds": [
-      "black_crusades"
+      "black_crusades",
+      "lex_first_black"
     ],
     "verification": {
       "fact": "checked_against_official_content",
-      "date": "qualitative_relative",
-      "reviewedAt": "2026-12-01"
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
     }
   },
   {
     "id": "war-of-the-beast",
-    "order": 243,
+    "order": 24300,
     "kind": "campaign",
     "title": {
       "ru": "Война Зверя",
       "en": "War of the Beast"
     },
     "description": {
-      "ru": "Объединённая орочья орда под началом Зверя обрушивается на Империум. Вторжение достигает такого размаха, что даже космодесант не может легко остановить его, и существование Империума оказывается под угрозой."
+      "ru": "Объединённая орочья орда под началом Зверя обрушивается на Империум. Вторжение достигает такого размаха, что даже космодесант не может легко остановить его, и существование Империума оказывается под угрозой. Орочьи боевые луны способны угрожать самой Терре; война доходит до мира Улланор."
     },
     "era": "imperium",
     "date": {
-      "type": "relative",
-      "label": "После Ереси Хоруса",
-      "precision": "relative",
       "point": null,
-      "start": null,
-      "end": null,
-      "period": null,
-      "relative": {
-        "anchorEventId": "horus-heresy",
-        "anchorContext": null,
-        "relation": "after",
-        "offsetYears": null,
-        "approximate": false
+      "start": {
+        "millennium": 32,
+        "yearWithinMillennium": 544,
+        "coordinate": 31544,
+        "partOfYear": null
       },
+      "end": {
+        "millennium": 32,
+        "yearWithinMillennium": 546,
+        "coordinate": 31546,
+        "partOfYear": null
+      },
+      "period": null,
+      "relative": null,
       "duration": null,
-      "status": "qualitative_relative",
-      "note": "Открытая статья подтверждает послевоенный контекст. M32 найдено в индексированной аннотации Black Library, но её прямой текст сейчас недоступен; числовая датировка не принята.",
-      "claims": []
+      "claims": [],
+      "note": "Датировка по указанному хронологическому источнику. Датировка войны в сводке кампании.",
+      "type": "interval",
+      "label": "544.M32 — 546.M32",
+      "precision": "year_range",
+      "status": "referenced_chronology"
     },
     "references": [
       {
@@ -192,27 +212,35 @@
           "fact",
           "sequence"
         ]
+      },
+      {
+        "sourceId": "lex_beast",
+        "locator": "Датировка войны в сводке кампании.",
+        "supports": [
+          "date"
+        ]
       }
     ],
     "sourceIds": [
-      "beast_arises_overview"
+      "beast_arises_overview",
+      "lex_beast"
     ],
     "verification": {
       "fact": "checked_against_official_content",
-      "date": "qualitative_relative",
-      "reviewedAt": "2026-12-01"
+      "date": "referenced_chronology",
+      "reviewedAt": "2026-12-06"
     }
   },
   {
     "id": "age-of-apostasy",
     "kind": "period",
-    "order": 250,
+    "order": 25000,
     "title": {
       "ru": "Эпоха Отступничества",
       "en": "Age of Apostasy"
     },
     "description": {
-      "ru": "Правление Гога Вандира и его кровавый режим вызывают масштабные потрясения и гражданские конфликты внутри Империума."
+      "ru": "Правление Гога Вандира и его кровавый режим вызывают масштабные потрясения и гражданские конфликты внутри Империума. Вандир соединяет власть Экклезиархии с полномочиями Администратума. Его противники собираются вокруг Себастьяна Тора; решающими становятся события на Терре, где собственная стража отворачивается от Вандира."
     },
     "era": "imperium",
     "date": {
@@ -238,7 +266,9 @@
           "label": "100–600.M36",
           "status": "source_specific_range_not_adopted"
         }
-      ]
+      ],
+      "axis": "M36*",
+      "detail": "Точные границы спорны"
     },
     "references": [
       {
@@ -278,13 +308,13 @@
   {
     "id": "sororitas-founding",
     "kind": "event",
-    "order": 260,
+    "order": 26000,
     "title": {
       "ru": "Становление Адепта Сороритас",
       "en": "Adepta Sororitas Established"
     },
     "description": {
-      "ru": "После свержения Вандира верные Императору воительницы становятся основой Адепта Сороритас — военной силы имперской церкви."
+      "ru": "После свержения Вандира верные Императору воительницы становятся основой Адепта Сороритас — военной силы имперской церкви. Их предшественницы, Дочери Императора, служили личной стражей Вандира. Теперь воительницам предстоит защищать веру на мирах Империума в составе отдельных орденов."
     },
     "era": "imperium",
     "date": {
@@ -304,7 +334,9 @@
       "duration": null,
       "status": "explicit_period",
       "note": "Речь о становлении организации и первых орденов, а не об одновременном основании всех шести крупных орденов.",
-      "claims": []
+      "claims": [],
+      "axis": "M36*",
+      "detail": "После свержения Вандира"
     },
     "references": [
       {
@@ -335,14 +367,14 @@
   },
   {
     "id": "tau-unification",
-    "order": 261,
+    "order": 26100,
     "kind": "event",
     "title": {
       "ru": "Объединение тау под властью Эфирных",
       "en": "Unification of the T’au"
     },
     "description": {
-      "ru": "Эфирные прекращают междоусобные войны тау и объединяют их племена вокруг идеи Высшего Блага. Общество разделяется на касты, сотрудничество которых создаёт основу будущей межзвёздной державы."
+      "ru": "Эфирные прекращают междоусобные войны тау и объединяют их племена вокруг идеи Высшего Блага. Общество разделяется на касты, сотрудничество которых создаёт основу будущей межзвёздной державы. Объединение предшествует экспансии тау за пределы родной планеты."
     },
     "era": "imperium",
     "date": {
@@ -363,7 +395,9 @@
       "duration": null,
       "status": "qualitative_relative",
       "note": "Источник описывает объединение до космической экспансии и столкновения с Империумом. Точный год и тысячелетие здесь не установлены.",
-      "claims": []
+      "claims": [],
+      "axis": "Конец M37*",
+      "detail": "Появление Эфирных"
     },
     "references": [
       {
@@ -373,10 +407,18 @@
           "fact",
           "sequence"
         ]
+      },
+      {
+        "sourceId": "lex_tau",
+        "locator": "Хронологические ориентиры; исходная формулировка и оговорки сохранены в карточке.",
+        "supports": [
+          "date_context"
+        ]
       }
     ],
     "sourceIds": [
-      "tau"
+      "tau",
+      "lex_tau"
     ],
     "verification": {
       "fact": "checked_against_official_content",
@@ -386,14 +428,14 @@
   },
   {
     "id": "krieg-civil-war",
-    "order": 269,
+    "order": 26900,
     "kind": "campaign",
     "title": {
       "ru": "Гражданская война на Криге",
       "en": "Krieg Civil War"
     },
     "description": {
-      "ru": "Мятеж на Криге приводит к войне между сепаратистами и лоялистами. Решение Юртена применить оружие массового уничтожения превращает планету в радиоактивную пустошь; многовековая борьба формирует Корпус Смерти."
+      "ru": "Мятеж на Криге приводит к войне между сепаратистами и лоялистами. Решение Юртена применить оружие массового уничтожения превращает планету в радиоактивную пустошь; многовековая борьба формирует Корпус Смерти. Позднее именно выходцев из этих подземных поселений станут набирать в осадные полки."
     },
     "era": "imperium",
     "date": {
@@ -408,7 +450,9 @@
       "duration": null,
       "status": "not_established",
       "note": "Официальный обзор указывает более 500 лет войны и возвращение Крига под контроль Империума в последние годы M40. Из этих сведений нельзя вывести точный стартовый год.",
-      "claims": []
+      "claims": [],
+      "axis": "С 433.M40",
+      "detail": "Завершение — конец M40"
     },
     "references": [
       {
@@ -419,10 +463,18 @@
           "date_constraint",
           "duration"
         ]
+      },
+      {
+        "sourceId": "lex_krieg",
+        "locator": "Хронологические ориентиры; исходная формулировка и оговорки сохранены в карточке.",
+        "supports": [
+          "date_context"
+        ]
       }
     ],
     "sourceIds": [
-      "krieg_history"
+      "krieg_history",
+      "lex_krieg"
     ],
     "verification": {
       "fact": "checked_against_official_content",
@@ -433,13 +485,13 @@
   {
     "id": "macharian-crusade",
     "kind": "campaign",
-    "order": 270,
+    "order": 27000,
     "title": {
       "ru": "Махарианский крестовый поход",
       "en": "Macharian Crusade"
     },
     "description": {
-      "ru": "Лорд Солар Махарий проводит один из самых успешных походов Империума, за семь лет подчинив почти тысячу миров."
+      "ru": "Лорд Солар Махарий проводит один из самых успешных походов Империума, за семь лет подчинив почти тысячу миров. Его армии продвигаются всё дальше от знакомых маршрутов и баз снабжения. После смерти полководца удержать завоёванное оказывается труднее, чем вести наступление под единым командованием."
     },
     "era": "imperium",
     "date": {
@@ -469,7 +521,9 @@
           "label": "Начало M41 в аннотации издателя",
           "status": "indexed_only_direct_access_blocked"
         }
-      ]
+      ],
+      "axis": "M40–M41*",
+      "detail": "Источники расходятся"
     },
     "references": [
       {

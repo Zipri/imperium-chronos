@@ -12,6 +12,7 @@ test('overview, event details and precise official source links', async ({ page,
   await page.getByTestId('timeline').getByRole('button', { name: /^Сожжение Просперо|^Разорение Просперо/ }).click();
   const panel = isMobile ? page.getByRole('dialog') : page.getByRole('complementary');
   await expect(panel.getByText('004.M31', { exact: true })).toBeVisible();
+  await panel.locator('.sources summary').click();
   await expect(panel.getByRole('link').first()).toHaveAttribute('href', /#page=7$/);
   await page.screenshot({ path: testInfo.outputPath('event-card.png') });
   if (isMobile) {
@@ -187,9 +188,9 @@ test('overview navigation counts eras and event navigation stays inside an era',
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('История далёкого будущего');
   await page.getByTestId('timeline').getByRole('button', { name: /^Человечество до Великого крестового похода/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Человечество до Великого крестового похода');
-  await expect(page.getByLabel('Событие 1 из 5', { exact: true })).toHaveText('01 / 5');
+  await expect(page.getByLabel('Событие 1 из 7', { exact: true })).toHaveText('01 / 7');
   await page.getByRole('button', { name: 'Следующее событие' }).click();
-  await expect(page.getByLabel('Событие 2 из 5', { exact: true })).toHaveText('02 / 5');
+  await expect(page.getByLabel('Событие 2 из 7', { exact: true })).toHaveText('02 / 7');
   await page.getByRole('navigation', { name: 'Уровни хронологии' }).getByRole('button', { name: 'Все эпохи', exact: true }).click();
   await expect(page.getByLabel('Эпоха 2 из 7', { exact: true })).toHaveText('02 / 7');
   for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Следующая эпоха' }).click();
@@ -212,6 +213,7 @@ test('expanded era reaches its last added event and retains its source and uncer
   const panel = isMobile ? page.getByRole('dialog', { name: 'Карточка события' }) : page.getByRole('complementary');
   await expect(panel.getByRole('heading', { name: 'Разрушение Калибана' })).toBeVisible();
   await expect(panel.getByText('После Ереси Хоруса', { exact: true })).toBeVisible();
+  await panel.locator('.sources summary').click();
   await expect(panel.getByRole('link').first()).toHaveAttribute('href',
     'https://www.warhammer-community.com/en-gb/articles/MSy9Sbix/how-the-dark-angels-lost-a-homeworld-and-gained-the-rock/');
   if (isMobile) await page.getByRole('button', { name: 'Скрыть карточку события' }).click();
@@ -227,12 +229,12 @@ test('today belongs to the existing era and date format survives navigation', as
   await expect(marked.locator('.today-mark')).toHaveText('Сегодня на Земле · 026.M3');
   await page.getByRole('button', { name: 'Земная запись' }).click();
   await expect(marked.locator('.today-mark')).toHaveText('Сегодня на Земле · 2026');
-  await marked.locator('.event-tile').click();
+  await marked.locator('.today-mark').click();
   await expect(marked.locator('.tile-title')).toHaveText('Эра Терры');
-  await expect(marked.locator('.axis-caption')).toContainText(/Примерно 1–15\s000/);
+  await expect(marked.locator('.axis-caption')).toContainText(/1–15\s000\*/);
   await page.reload();
   await expect(page.getByRole('button', { name: 'Земная запись' })).toHaveAttribute('aria-pressed', 'true');
-  await page.locator('.date-controls .calendar-help').click();
+  await page.locator('.date-controls .text-hint').click();
   await expect(page.locator('.date-controls [role=tooltip]')).toContainText('3000 = 000.M3');
 });
 
@@ -242,24 +244,24 @@ test('continuous timeline crosses era boundaries and returns to the selected eve
   const grouped = page.getByRole('button', { name: 'По эпохам', exact: true });
   const timeline = page.getByTestId('timeline');
   await all.click();
-  await expect(page.getByLabel('Событие 1 из 73', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Событие 1 из 93', { exact: true })).toBeVisible();
   await expect(timeline.locator('[data-node-id="war-in-heaven"] .era-boundary')).toHaveText('Древняя галактическая история');
   await grouped.click();
   await expect(page.getByLabel('Эпоха 1 из 7', { exact: true })).toBeVisible();
   await all.click();
   const next = page.getByRole('button', { name: 'Следующее событие', exact: true });
-  for (let i = 0; i < 5; i++) await next.click();
+  for (let i = 0; i < 6; i++) await next.click();
   const terra = timeline.locator('[data-node-id="age-of-terra"]');
   await expect(terra).toHaveAttribute('aria-pressed', 'true');
-  await expect(terra.locator('.era-boundary')).toHaveText('Человечество до Великого крестового похода');
-  await expect(page.getByLabel('Событие 6 из 73', { exact: true })).toBeVisible();
+  await expect(terra.locator('.era-boundary')).toHaveCount(0);
+  await expect(page.getByLabel('Событие 7 из 93', { exact: true })).toBeVisible();
   await grouped.click();
-  await expect(page.getByLabel('Событие 1 из 5', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Событие 2 из 7', { exact: true })).toBeVisible();
   await expect(terra).toHaveAttribute('aria-pressed', 'true');
   await expect(timeline.locator('.era-boundary')).toHaveCount(0);
   await all.click();
   await expect(terra).toBeInViewport();
-  await expect(page.getByLabel('Событие 6 из 73', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Событие 7 из 93', { exact: true })).toBeVisible();
 });
 
 test('boundary controls follow the current scope and keep details closed', async ({ page }) => {
@@ -276,9 +278,9 @@ test('boundary controls follow the current scope and keep details closed', async
   await expect(page.getByLabel('Событие 1 из 5', { exact: true })).toBeVisible();
   await button('Все события').click();
   await button('К последнему событию истории').click();
-  await expect(page.getByLabel('Событие 73 из 73', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Событие 93 из 93', { exact: true })).toBeVisible();
   await button('К первому событию истории').click();
-  await expect(page.getByLabel('Событие 1 из 73', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Событие 1 из 93', { exact: true })).toBeVisible();
   await expect(button('Показать карточку события')).toBeVisible();
 });
 
@@ -314,4 +316,33 @@ test('global live search supports both languages and opens results in the curren
   await page.getByRole('button', { name: 'Скрыть карточку события' }).click();
   await expect(page.getByRole('button', { name: 'Все события', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByTestId('timeline').locator('[data-node-id="burning-prospero"]')).toBeInViewport();
+});
+
+test('panels resize, navigate by keyboard, collapse together and respect source preferences', async ({ page, isMobile }) => {
+  await page.goto('./');
+  const timeline = page.getByTestId('timeline');
+  await timeline.focus();
+  const orientation = await timeline.getAttribute('data-orientation');
+  await page.keyboard.press(orientation === 'vertical' ? 'ArrowDown' : 'ArrowRight');
+  await expect(page.getByLabel('Эпоха 2 из 7', { exact: true })).toBeVisible();
+  await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: 'Показать эпохи', exact: true }).click();
+  await page.getByRole('button', { name: 'Показать карточку события' }).click();
+  const panel = isMobile ? page.getByRole('dialog') : page.getByRole('complementary');
+  await expect(panel.locator('.sources')).not.toHaveAttribute('open', '');
+  await panel.getByRole('button', { name: 'Следующее в карточке' }).click();
+  await expect(panel.getByRole('heading', { name: 'Эра Терры' })).toBeVisible();
+  if (!isMobile) {
+    const initial = await panel.boundingBox();
+    await panel.getByRole('button', { name: 'Изменить ширину карточки события' }).press('ArrowLeft');
+    expect((await panel.boundingBox())!.width).toBeGreaterThan(initial!.width);
+  }
+  await page.keyboard.press('Escape');
+  await expect(panel).not.toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Эпохи истории' })).not.toBeVisible();
+  await page.getByRole('button', { name: 'Настройки', exact: true }).click();
+  await page.getByLabel('Разворачивать источники').check();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Показать карточку события' }).click();
+  await expect(panel.locator('.sources')).toHaveAttribute('open', '');
 });

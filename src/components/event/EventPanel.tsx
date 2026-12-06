@@ -8,7 +8,12 @@ import { trackGoal } from '../../lib/analytics/metrica';
 import { DateLabel } from '../common/DateLabel';
 import { displayDate, type DateFormat } from '../../lib/chronology/dates';
 
+import { PanelResize } from '../common/PanelResize';
+
 type Props = {
+  sourcesOpen: boolean;
+  onPrevious?: () => void;
+  onNext?: () => void;
   format: DateFormat;
   collapsed: boolean;
   chronology: Chronology;
@@ -19,7 +24,7 @@ type Props = {
   onSelect: (id: string) => void;
 };
 
-export function EventPanel({ format, collapsed, chronology, selectedId, groupIds, closeButton, onClose, onSelect }: Props) {
+export function EventPanel({ sourcesOpen, onPrevious, onNext, format, collapsed, chronology, selectedId, groupIds, closeButton, onClose, onSelect }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const event = selectedId === null ? undefined : chronology.eventById.get(selectedId);
   const era = event && chronology.data.eras.find(e => e.id === event.era);
@@ -51,6 +56,10 @@ export function EventPanel({ format, collapsed, chronology, selectedId, groupIds
   );
   const content = event && era ? (
     <div className="panel-scroll" key={event.id}>
+      <nav className="panel-event-nav" aria-label="Соседние события">
+        <button type="button" disabled={!onPrevious} onClick={onPrevious} aria-label="Предыдущее в карточке"><Icon name="chevron-left" />Предыдущее</button>
+        <button type="button" disabled={!onNext} onClick={onNext} aria-label="Следующее в карточке">Следующее<Icon name="chevron-right" /></button>
+      </nav>
       {groupIds.length > 1 && <label className="group-picker">События в выбранном периоде
         <select value={event.id} onChange={e => onSelect(e.target.value)}>{groupIds.map(id => <option key={id} value={id}>{chronology.eventById.get(id)?.title.ru}</option>)}</select>
       </label>}
@@ -60,7 +69,7 @@ export function EventPanel({ format, collapsed, chronology, selectedId, groupIds
       <p className="event-description">{event.description.ru}</p>
       {event.date.note && <div className="date-note"><span>О датировке</span><p><DateLabel label={event.date.note} format={format} /></p></div>}
       {event.date.claims.length > 0 && <details className="claims"><summary>Версии датировки</summary><ul>{event.date.claims.map((claim, i) => <li key={i}><DateLabel label={claim.label} format={format} /><span>{chronology.sourceById.get(claim.sourceId)?.title}</span></li>)}</ul></details>}
-      <details className="sources" open><summary>Источники <span>{event.references.length}</span></summary>
+      <details className="sources" key={String(sourcesOpen)} open={sourcesOpen}><summary>Источники <span>{event.references.length}</span></summary>
         <ol>{event.references.map((reference, i) => {
           const source = chronology.sourceById.get(reference.sourceId)!;
           return <li key={`${reference.sourceId}-${i}`}>
@@ -80,7 +89,7 @@ export function EventPanel({ format, collapsed, chronology, selectedId, groupIds
   );
 
   return <>
-    <aside id="event-panel" className="event-panel" aria-label="Карточка события" hidden={collapsed}>{heading(false)}{content}</aside>
+    <aside id="event-panel" className="event-panel" aria-label="Карточка события" hidden={collapsed}>{heading(false)}{content}<PanelResize side="panel" /></aside>
     {createPortal(
       <dialog id="event-dialog" className="event-dialog" ref={dialog} aria-label="Карточка события"
         onCancel={e => { e.preventDefault(); onClose(); }} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>

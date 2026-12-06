@@ -1,12 +1,12 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { visibleNodes, type Orientation, type TimelineModel, type TimelineNode } from '../../lib/chronology/timeline';
 
-import { DateLabel } from '../common/DateLabel';
+import { AxisDate, DateLabel } from '../common/DateLabel';
 import { imperialYear, displayDate, type DateFormat } from '../../lib/chronology/dates';
 import { eventCount } from '../../lib/chronology/timeline';
 
-type Props = { focusRequest: number; format: DateFormat; todayId?: string; year: number; model: TimelineModel; orientation: Orientation; selectedId: string | null; focusId: string; onSelect: (node: TimelineNode) => void };
-export function Timeline({ focusRequest, format, todayId, year, model, orientation, selectedId, focusId, onSelect }: Props) {
+type Props = { onToday: () => void; onActivate: (index: number) => void; focusRequest: number; format: DateFormat; todayId?: string; year: number; model: TimelineModel; orientation: Orientation; selectedId: string | null; focusId: string; onSelect: (node: TimelineNode) => void };
+export function Timeline({ onToday, onActivate, focusRequest, format, todayId, year, model, orientation, selectedId, focusId, onSelect }: Props) {
   const viewport = useRef<HTMLDivElement>(null);
   const [view, setView] = useState({ offset: 0, size: 1000 });
   const [activeIndex, setActiveIndex] = useState(0);
@@ -79,12 +79,14 @@ export function Timeline({ focusRequest, format, todayId, year, model, orientati
   return <div className={`timeline-viewport ${orientation}`} ref={viewport} role="region" aria-label="Интерактивная хронология" tabIndex={0}
     data-testid="timeline" data-orientation={orientation}
     onKeyDown={e => {
+      if ((e.target as HTMLElement).closest('.text-hint, .calendar-help')) return;
+      if (e.key === 'Enter' && e.target === viewport.current) { e.preventDefault(); onSelect(model.nodes[activeIndex]); return; }
       let next: number | null = null;
       if (e.key === 'Home') next = 0;
       if (e.key === 'End') next = model.nodes.length - 1;
       if (e.key === (horizontal ? 'ArrowRight' : 'ArrowDown')) next = Math.min(model.nodes.length - 1, activeIndex + 1);
       if (e.key === (horizontal ? 'ArrowLeft' : 'ArrowUp')) next = Math.max(0, activeIndex - 1);
-      if (next !== null) { e.preventDefault(); moveFocus(next); }
+      if (next !== null) { e.preventDefault(); onActivate(next); moveFocus(next); }
     }}
     onPointerDown={e => {
       if (e.pointerType !== 'mouse' || e.button !== 0 || (e.target as HTMLElement).closest('button')) return;
@@ -118,8 +120,10 @@ export function Timeline({ focusRequest, format, todayId, year, model, orientati
             <span className="tile-subtitle">{node.subtitle}</span>
             <span className="tile-action">{node.kind === 'era' ? 'Рассмотреть эпоху' : node.eventIds.length > 1 ? 'Выбрать событие' : 'О событии'}<span aria-hidden="true">＋</span></span>
           </button>
-          <div className="axis-caption"><DateLabel label={node.label} format={format} />
-            {today && <span className="today-mark">Сегодня на Земле · {displayDate(imperialYear(year), format)}</span>}
+          <div className="axis-caption"><AxisDate label={node.label} format={format} />{node.dateDetail && <small className="date-detail">{displayDate(node.dateDetail, format)}</small>}
+            {today && (node.kind === 'era'
+              ? <button type="button" className="today-mark" onClick={onToday}>Сегодня на Земле · {displayDate(imperialYear(year), format)}</button>
+              : <span className="today-mark">Сегодня на Земле · {displayDate(imperialYear(year), format)}</span>)}
           </div>
         </div>;
       })}

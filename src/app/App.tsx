@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { PanelResize } from '../components/common/PanelResize';
 import { EventSearch } from '../components/common/EventSearch';
 import type { ChronologyEvent } from '../lib/validation/schema';
 import { loadChronology, type Chronology } from '../lib/data/repository';
@@ -7,7 +7,7 @@ import { eventCount, makeTimeline, type TimelineNode } from '../lib/chronology/t
 import { useOrientation } from '../hooks/useOrientation';
 import { Settings } from '../components/settings/Settings';
 import { imperialYear, displayDate, type DateFormat } from '../lib/chronology/dates';
-import { CalendarHelp, boundaryNote } from '../components/common/DateLabel';
+import { AxisDate, CalendarHelp, boundaryNote } from '../components/common/DateLabel';
 import { Timeline } from '../components/timeline/Timeline';
 import { EventPanel } from '../components/event/EventPanel';
 import { Icon } from '../components/common/Icon';
@@ -17,7 +17,13 @@ import { analyticsAvailable, getAnalyticsConsent, setAnalyticsConsent, startAnal
 
 export function App() {
   const [chronology, setChronology] = useState<Chronology | null>(null);
-  const [searchHost, setSearchHost] = useState<HTMLDivElement | null>(null);
+  const [sourcesOpen, setSourcesOpen] = useState(() => {
+    try { return localStorage.getItem('imperium-chronos.sources-open') === 'true'; } catch { return false; }
+  });
+  const chooseSources = (value: boolean) => {
+    setSourcesOpen(value);
+    try { localStorage.setItem('imperium-chronos.sources-open', String(value)); } catch { /* Optional storage */ }
+  };
   const [error, setError] = useState(false);
   const [orientation, setOrientation] = useOrientation();
   const [aboutOpen, setAboutOpen] = useState(false);
@@ -36,10 +42,9 @@ export function App() {
     <header className="app-header">
       <div className="brand"><img src={`${import.meta.env.BASE_URL}favicon.svg`} width="38" height="38" alt="" /><div><span>IMPERIUM</span><strong>CHRONOS</strong></div></div>
       <span className="header-description">Хроника далёкого будущего</span>
-      <div className="header-search-slot" ref={setSearchHost} />
-      <div className="header-tools"><span className="universe-label">WARHAMMER 40,000</span><Settings orientation={orientation} onAbout={() => setAboutOpen(true)} onChange={value => { setOrientation(value); trackGoal('orientation_change', { orientation: value }); }} /></div>
+      <div className="header-tools"><span className="universe-label">WARHAMMER 40,000</span><Settings sourcesOpen={sourcesOpen} onSources={chooseSources} orientation={orientation} onAbout={() => setAboutOpen(true)} onChange={value => { setOrientation(value); trackGoal('orientation_change', { orientation: value }); }} /></div>
     </header>
-    {chronology ? <Explorer searchHost={searchHost} chronology={chronology} orientation={orientation} aboutOpen={aboutOpen} onAbout={() => setAboutOpen(true)} /> : <main id="main" className="loading-state" aria-live="polite">
+    {chronology ? <Explorer sourcesOpen={sourcesOpen} chronology={chronology} orientation={orientation} aboutOpen={aboutOpen} onAbout={() => setAboutOpen(true)} /> : <main id="main" className="loading-state" aria-live="polite">
       {error ? <><h1>Не удалось открыть хронологию</h1><p>Данные недоступны или не прошли проверку. Попробуйте загрузить их ещё раз.</p><button className="primary-button" onClick={() => window.location.reload()}>Повторить загрузку</button></> : <><span className="loading-symbol" aria-hidden="true" /><h1>Открываем хронологию…</h1><p>События и официальные источники</p></>}
     </main>}
     <AboutProject open={aboutOpen} onClose={() => setAboutOpen(false)}
@@ -50,8 +55,8 @@ export function App() {
 
 type TimelineView = { kind: 'overview' } | { kind: 'era'; eraId: string } | { kind: 'all'; returnToOverview: boolean };
 
-function Explorer({ searchHost, chronology, orientation, aboutOpen, onAbout }: {
-  searchHost: HTMLDivElement | null;
+function Explorer({ sourcesOpen, chronology, orientation, aboutOpen, onAbout }: {
+  sourcesOpen: boolean;
   chronology: Chronology;
   orientation: 'horizontal' | 'vertical';
   aboutOpen: boolean;
@@ -163,15 +168,38 @@ function Explorer({ searchHost, chronology, orientation, aboutOpen, onAbout }: {
   };
   const navigationIndex = overview ? selectedEraIndex : eventNavigationIndex;
   const navigationCount = overview ? data.eras.length : events.length;
+  const browsePanel = (index: number) => {
+    const event = events[index];
+    if (overview) setView({ kind: 'era', eraId: event.era });
+    selectEvent(event.id, [event.id]); setFocusId(event.id); requestFocus(n => n + 1);
+  };
+  useEffect(() => {
+    const keydown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !aboutOpen && (!navCollapsed || !panelCollapsed)) {
+        e.preventDefault();
+        setNavCollapsed(true); setPanelCollapsed(true);
+        requestAnimationFrame(() => (panelCollapsed ? openNavButton : openEventButton).current?.focus());
+      }
+      if (e.target !== document.body || aboutOpen || e.altKey || e.ctrlKey || e.metaKey) return;
+      const previous = orientation === 'horizontal' ? 'ArrowLeft' : 'ArrowUp';
+      const next = orientation === 'horizontal' ? 'ArrowRight' : 'ArrowDown';
+      if (e.key === previous || e.key === next) {
+        e.preventDefault(); navigateTo(Math.min(navigationCount - 1, Math.max(0, navigationIndex + (e.key === next ? 1 : -1))));
+      } else if (e.key === 'Enter' && model.nodes[navigationIndex]) {
+        e.preventDefault(); selectNode(model.nodes[navigationIndex]);
+      }
+    };
+    document.addEventListener('keydown', keydown);
+    return () => document.removeEventListener('keydown', keydown);
+  });
   const firstLabel = overview ? 'К первой эпохе' : allEvents ? 'К первому событию истории' : 'К первому событию эпохи';
   const lastLabel = overview ? 'К последней эпохе' : allEvents ? 'К последнему событию истории' : 'К последнему событию эпохи';
   return <main id="main" className="explorer" data-nav-collapsed={navCollapsed} data-panel-collapsed={panelCollapsed}>
-    {searchHost && createPortal(<EventSearch events={data.events} eras={data.eras} currentEra={eraId}
-      format={format} onSelect={openSearchResult} />, searchHost)}
     <nav id="era-navigation" className="era-nav" aria-label="Эпохи истории" hidden={navCollapsed}>
       <button type="button" ref={closeNavButton} className="eyebrow nav-heading panel-collapse" title="Скрыть эпохи" aria-label="Скрыть эпохи — Навигация по эпохам" aria-expanded="true" aria-controls="era-navigation" onClick={() => toggleNav(false)}>
         <Icon name="chevron-left" size={16} /><span>Навигация по эпохам</span><Icon name="compass" size={17} />
       </button>
+      <PanelResize side="nav" />
       <div className="era-scroll">
         <div className="era-options">
           <button className={`era-link all-eras ${overview ? 'active' : ''}`} aria-current={overview ? 'true' : undefined} onClick={() => selectEra('all')}><Icon name="layers" size={18} /><span>Вся история</span><span className="era-count">{data.eras.length}</span></button>
@@ -188,6 +216,7 @@ function Explorer({ searchHost, chronology, orientation, aboutOpen, onAbout }: {
           {navCollapsed && <button type="button" ref={openNavButton} className="icon-button panel-open panel-open--eras" aria-label="Показать эпохи" title="Показать эпохи" aria-expanded="false" aria-controls="era-navigation" onClick={() => toggleNav(true)}><Icon name="compass" /></button>}
           {panelCollapsed && <button type="button" ref={openEventButton} className="icon-button panel-open panel-open--event" aria-label="Показать карточку события" title="Показать карточку события" aria-expanded="false" aria-controls="event-panel event-dialog" onClick={() => toggleEvent(true)}><Icon name="book" /></button>}
           <p className="eyebrow">Архив событий <span>/ {eraId === null ? 'вся история' : 'выбранная эпоха'}</span></p><h1 id="timeline-title">{currentEra ? displayDate(currentEra.title.ru, format) : allEvents ? 'Все события' : 'История далёкого будущего'}</h1>
+          {currentEra?.dating && <div className="era-heading-date"><AxisDate label={currentEra.dating.label} format={format} /></div>}
           <p className="section-description">{overview ? 'Проследите путь галактики — от древних войн до непроглядной тьмы 41-го тысячелетия.' : `${eventCount(events.length)} · Выберите событие, чтобы узнать его историю и проверить источники.`}</p>
         </div>
         <div className="timeline-toolbar">
@@ -195,9 +224,9 @@ function Explorer({ searchHost, chronology, orientation, aboutOpen, onAbout }: {
             <button type="button" aria-pressed={!allEvents} onClick={() => { if (allEvents) switchMode(); }}>По эпохам</button>
             <button type="button" aria-pressed={allEvents} onClick={() => { if (!allEvents) switchMode(); }}>Все события</button>
           </div>
-          <span className="scale-caption">Условная шкала времени</span>
+          <div className="timeline-search"><EventSearch events={data.events} eras={data.eras} currentEra={eraId} format={format} onSelect={openSearchResult} /></div>
           <div className="date-controls">
-            <span className="date-controls-label">Формат года</span>
+            <CalendarHelp label="Формат года*" explanation={`${imperialYear(year)} = ${year} год. Первые три цифры — год внутри тысячелетия, M${millennium} — номер тысячелетия. ${boundaryNote}`} />
             <div className="date-switch" role="group" aria-label="Формат года">
               {(['imperial', 'earth'] as const).map(value => <button key={value} type="button"
                 aria-pressed={format === value} onClick={() => chooseFormat(value)}
@@ -206,18 +235,19 @@ function Explorer({ searchHost, chronology, orientation, aboutOpen, onAbout }: {
                 <small>{value === 'imperial' ? 'Имперский' : 'Земной'}</small>
               </button>)}
             </div>
-            <CalendarHelp explanation={`${imperialYear(year)} = ${year} год. Первые три цифры — год внутри тысячелетия, M${millennium} — номер тысячелетия. ${boundaryNote}`} />
           </div>
+        </div>
+        <div className="timeline-stage">
           {currentEra && <nav className="timeline-breadcrumbs" aria-label="Уровни хронологии">
             <ol>
               <li><button type="button" onClick={showOverview}>Все эпохи</button></li>
               <li><Icon name="chevron-right" size={14} /><span aria-current="page">{displayDate(currentEra.title.ru, format)}</span></li>
             </ol>
           </nav>}
+        <Timeline onToday={() => { if (terra) { setView({ kind: 'era', eraId: terra.era }); selectEvent(terra.id, [terra.id]); setFocusId(terra.id); } }} onActivate={navigateTo} focusRequest={focusRequest} format={format} todayId={todayId} year={year} model={model} orientation={orientation} selectedId={selectedId} focusId={focusId} onSelect={selectNode} />
         </div>
-        <Timeline focusRequest={focusRequest} format={format} todayId={todayId} year={year} model={model} orientation={orientation} selectedId={selectedId} focusId={focusId} onSelect={selectNode} />
       </div>
-      <div className="timeline-bottom"><div className="timeline-legend"><span className="legend-dot" />{overview ? 'Выберите эпоху для приближения' : 'Порядок условный · промежутки не пропорциональны времени'}</div>
+      <div className="timeline-bottom"><div className="timeline-legend"><span className="legend-dot" />{overview ? 'Выберите эпоху для приближения' : <CalendarHelp label="Порядок условный*" explanation="Промежутки не пропорциональны времени" />}</div>
         <div className="event-navigation" data-orientation={orientation}>
           <button type="button" className="icon-button" title={firstLabel} aria-label={firstLabel} disabled={navigationIndex <= 0} onClick={() => navigateTo(0)}><Icon name="first" /></button>
           <button type="button" className="icon-button" aria-label={overview ? 'Предыдущая эпоха' : 'Предыдущее событие'} disabled={navigationIndex <= 0} onClick={() => navigateTo(navigationIndex - 1)}><Icon name="chevron-left" /></button>
@@ -229,6 +259,8 @@ function Explorer({ searchHost, chronology, orientation, aboutOpen, onAbout }: {
           aria-controls="about-project" onClick={onAbout}>?</button>
       </div>
     </section>
-    <EventPanel format={format} collapsed={panelCollapsed} chronology={chronology} selectedId={selectedId} groupIds={groupIds} closeButton={closeEventButton} onClose={closeEvent} onSelect={id => { trackGoal('event_select', { event_id: id, interaction: 'group' }); setSelectedId(id); }} />
+    <EventPanel sourcesOpen={sourcesOpen}
+      onPrevious={selectedId && eventNavigationIndex > 0 ? () => browsePanel(eventNavigationIndex - 1) : undefined}
+      onNext={selectedId && eventNavigationIndex + 1 < events.length ? () => browsePanel(eventNavigationIndex + 1) : undefined} format={format} collapsed={panelCollapsed} chronology={chronology} selectedId={selectedId} groupIds={groupIds} closeButton={closeEventButton} onClose={closeEvent} onSelect={id => { trackGoal('event_select', { event_id: id, interaction: 'group' }); setSelectedId(id); }} />
   </main>;
 }

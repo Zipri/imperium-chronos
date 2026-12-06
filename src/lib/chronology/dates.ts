@@ -35,16 +35,17 @@ function pointLabel(point: NonNullable<EventDate['point']>) {
 }
 
 export function shortDate(date: EventDate) {
+  if (date.axis) return date.axis;
   if (date.point) return pointLabel(date.point);
   if (date.start && date.end) return pointLabel(date.start) + ' — ' + pointLabel(date.end);
-  if (date.end) return 'Завершение · ' + pointLabel(date.end);
-  if (date.start) return 'Начало · ' + pointLabel(date.start);
+  if (date.end) return 'До ' + pointLabel(date.end).replace('Середина ', 'середины ').replace('Конец ', 'конца ').replace('Начало ', 'начала ');
+  if (date.start) return 'С ' + pointLabel(date.start).replace('Середина ', 'середины ').replace('Конец ', 'конца ').replace('Начало ', 'начала ');
   const claims = date.claims.filter(c => c.endYear !== undefined);
   if (date.type === 'disputed' && claims.length > 1) {
     return 'Завершение · ' + claims.map(c => imperialYear(c.endYear!)).join(' или ');
   }
   if (date.period && date.period.fromMillennium !== date.period.toMillennium && date.period.meaning === 'approximate_extent' && !date.period.part && date.label.startsWith('Приблизительно')) {
-    return `Примерно M${date.period.fromMillennium}–M${date.period.toMillennium}`;
+    return `M${date.period.fromMillennium}–M${date.period.toMillennium}*`;
   }
   return date.label;
 }

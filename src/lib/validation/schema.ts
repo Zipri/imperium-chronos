@@ -13,7 +13,7 @@ const point = z.object({
 
 export const dateSchema = z.object({
   type: z.enum(['point', 'interval', 'period', 'relative', 'unknown', 'disputed']),
-  label: text,
+  label: text, axis: text.optional(), detail: text.optional(),
   precision: text,
   point: point.nullable(),
   start: point.nullable(),
@@ -63,7 +63,7 @@ export const eventSchema = z.object({
 export const datasetSchema = z.object({
   schemaVersion: z.literal('2.0.0'), datasetVersion: text, researchAsOf: z.iso.date(), readerNotice: text,
   originOfUniverse: z.object({ displayLabel: text, date: text, timelineTreatment: text, isHistoricalEventInDataset: z.literal(false) }),
-  eras: z.array(z.object({ id, title, dating: z.object({ label: text, evidenceEvents: z.array(id).min(1) }).optional() })).min(1),
+  eras: z.array(z.object({ id, title, dating: z.object({ label: text, detail: text.optional(), evidenceEvents: z.array(id).min(1) }).optional() })).min(1),
   dateModel: z.object({ relativeContexts: z.record(z.string(), text) }).passthrough(),
   events: z.array(eventSchema).min(1), sources: z.array(sourceSchema).min(1),
 }).passthrough().superRefine((data, ctx) => {
