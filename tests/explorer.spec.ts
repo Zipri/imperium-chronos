@@ -11,13 +11,13 @@ test('overview, event details and precise official source links', async ({ page,
   await page.getByRole('navigation', { name: 'Эпохи истории' }).getByRole('button', { name: /Ересь Хоруса и Очищение/ }).click();
   await page.getByTestId('timeline').getByRole('button', { name: /^Сожжение Просперо|^Разорение Просперо/ }).click();
   const panel = isMobile ? page.getByRole('dialog') : page.getByRole('complementary');
+  await expect(panel.getByRole('heading', { name: 'Сожжение Просперо' })).toBeInViewport();
   await expect(panel.getByText('004.M31', { exact: true })).toBeVisible();
   await panel.locator('.sources summary').click();
   await expect(panel.getByRole('link').first()).toHaveAttribute('href', /#page=7$/);
   await page.screenshot({ path: testInfo.outputPath('event-card.png') });
   if (isMobile) {
     await expect(panel).toBeInViewport();
-    await expect(panel.getByRole('heading', { name: 'Сожжение Просперо' })).toBeInViewport();
     await page.getByRole('button', { name: 'Скрыть карточку события' }).click();
     await expect(page.getByRole('dialog')).not.toBeVisible();
   }
@@ -288,6 +288,7 @@ test('global live search supports both languages and opens results in the curren
   await page.goto('./');
   const input = page.getByRole('combobox', { name: 'Поиск событий' });
   const startSearch = async () => {
+    await expect(page.locator('.timeline-search')).toBeVisible();
     if (!await input.isVisible()) await page.getByRole('button', { name: 'Найти событие', exact: true }).click();
   };
   await startSearch();
@@ -345,4 +346,16 @@ test('panels resize, navigate by keyboard, collapse together and respect source 
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Показать карточку события' }).click();
   await expect(panel.locator('.sources')).toHaveAttribute('open', '');
+});
+
+test('desktop era heading uses the available width and breadcrumbs overlay the timeline', async ({ page }) => {
+  await page.setViewportSize({ width: 1536, height: 900 });
+  await page.goto('./');
+  await page.getByTestId('timeline').getByRole('button', { name: /^Человечество до Великого/ }).click();
+  const heading = page.locator('#timeline-title');
+  expect(await heading.evaluate(el => el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight))).toBeLessThan(1.2);
+  const crumbs = await page.getByRole('navigation', { name: 'Уровни хронологии' }).boundingBox();
+  const viewport = await page.getByTestId('timeline').boundingBox();
+  expect(crumbs!.y).toBeGreaterThanOrEqual(viewport!.y);
+  expect(crumbs!.y - viewport!.y).toBeLessThan(24);
 });

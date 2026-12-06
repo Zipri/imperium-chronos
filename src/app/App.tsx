@@ -45,7 +45,7 @@ export function App() {
       <div className="header-tools"><span className="universe-label">WARHAMMER 40,000</span><Settings sourcesOpen={sourcesOpen} onSources={chooseSources} orientation={orientation} onAbout={() => setAboutOpen(true)} onChange={value => { setOrientation(value); trackGoal('orientation_change', { orientation: value }); }} /></div>
     </header>
     {chronology ? <Explorer sourcesOpen={sourcesOpen} chronology={chronology} orientation={orientation} aboutOpen={aboutOpen} onAbout={() => setAboutOpen(true)} /> : <main id="main" className="loading-state" aria-live="polite">
-      {error ? <><h1>Не удалось открыть хронологию</h1><p>Данные недоступны или не прошли проверку. Попробуйте загрузить их ещё раз.</p><button className="primary-button" onClick={() => window.location.reload()}>Повторить загрузку</button></> : <><span className="loading-symbol" aria-hidden="true" /><h1>Открываем хронологию…</h1><p>События и официальные источники</p></>}
+      {error ? <><h1>Не удалось открыть хронологию</h1><p>Данные недоступны или не прошли проверку. Попробуйте загрузить их ещё раз.</p><button className="primary-button" onClick={() => window.location.reload()}>Повторить загрузку</button></> : <><span className="loading-symbol" aria-hidden="true" /><h1>Открываем хронологию…</h1><p>События и источники</p></>}
     </main>}
     <AboutProject open={aboutOpen} onClose={() => setAboutOpen(false)}
       analyticsEnabled={analyticsEnabled} consent={consent} onConsent={chooseConsent} />

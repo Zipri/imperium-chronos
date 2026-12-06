@@ -54,12 +54,12 @@ export function EventPanel({ sourcesOpen, onPrevious, onNext, format, collapsed,
       <Icon name="chevron-right" size={16} />
     </button>
   );
-  const content = event && era ? (
-    <div className="panel-scroll" key={event.id}>
-      <nav className="panel-event-nav" aria-label="Соседние события">
+  const navigation = event && (<nav className="panel-event-nav" aria-label="Соседние события">
         <button type="button" disabled={!onPrevious} onClick={onPrevious} aria-label="Предыдущее в карточке"><Icon name="chevron-left" />Предыдущее</button>
         <button type="button" disabled={!onNext} onClick={onNext} aria-label="Следующее в карточке">Следующее<Icon name="chevron-right" /></button>
-      </nav>
+      </nav>);
+  const content = event && era ? (
+    <div className="panel-scroll" key={event.id}>
       {groupIds.length > 1 && <label className="group-picker">События в выбранном периоде
         <select value={event.id} onChange={e => onSelect(e.target.value)}>{groupIds.map(id => <option key={id} value={id}>{chronology.eventById.get(id)?.title.ru}</option>)}</select>
       </label>}
@@ -74,7 +74,7 @@ export function EventPanel({ sourcesOpen, onPrevious, onNext, format, collapsed,
           const source = chronology.sourceById.get(reference.sourceId)!;
           return <li key={`${reference.sourceId}-${i}`}>
             <a href={sourceUrl(source, reference)} target="_blank" rel="noopener noreferrer" onClick={() => trackGoal('source_open', { event_id: event.id, source_id: source.id })}>{source.title}</a>
-            <p className="source-publisher">{source.publisher}</p>
+            <p className="source-publisher">{source.publisher}{source.authority === 'secondary' ? ' · вторичный справочник' : ''}</p>
             <p className="source-locator">{reference.locator}</p>
             {reference.note && <p className="source-locator">{reference.note}</p>}
             {source.linkType === 'edition_listing' && <p className="source-caution">Ссылка на карточку издания, не на текст книги.</p>}
@@ -89,11 +89,11 @@ export function EventPanel({ sourcesOpen, onPrevious, onNext, format, collapsed,
   );
 
   return <>
-    <aside id="event-panel" className="event-panel" aria-label="Карточка события" hidden={collapsed}>{heading(false)}{content}<PanelResize side="panel" /></aside>
+    <aside id="event-panel" className="event-panel" aria-label="Карточка события" hidden={collapsed}>{heading(false)}{navigation}{content}<PanelResize side="panel" /></aside>
     {createPortal(
       <dialog id="event-dialog" className="event-dialog" ref={dialog} aria-label="Карточка события"
         onCancel={e => { e.preventDefault(); onClose(); }} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
-        <div className="dialog-inner">{heading(true)}{content}</div>
+        <div className="dialog-inner">{heading(true)}{navigation}{content}</div>
       </dialog>, document.body)}
   </>;
 }
