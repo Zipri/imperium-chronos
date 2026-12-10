@@ -422,14 +422,14 @@
   z-index: 1;
   bottom: 8px;
   right: 8px;
-  color: rgb(255 255 255 / 73%);
+  color: white;
+  opacity: .5;
   font-size: 11px;
   line-height: 1;
   font-weight: 400;
   text-shadow: 0 1px 3px #000, 0 0 3px #000;
 }
-.horizontal .cover-art .art-credit { bottom: 43px; }
-.vertical .era .tile-subtitle { padding-right: 42px; }
+.cover-art .art-credit { top: 8px; bottom: auto; }
 .era .tile-subtitle, .era .tile-action { color: #cbd2cc; }
 .section-heading .panel-open { background-color: rgb(18 21 22 / 88%); }
 @container (max-width: 860px) {
