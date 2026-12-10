@@ -1,3 +1,4 @@
+import { ChronologyArt } from '../components/common/ChronologyArt';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PanelResize } from '../components/common/PanelResize';
 import { EventSearch } from '../components/common/EventSearch';
@@ -213,6 +214,7 @@ function Explorer({ sourcesOpen, chronology, orientation, aboutOpen, onAbout }: 
     <section className="timeline-section" aria-labelledby="timeline-title">
       <div className="timeline-content">
         <div className="section-heading">
+          <ChronologyArt key={view.kind === 'era' ? view.eraId : view.kind} id={view.kind === 'era' ? view.eraId : allEvents ? 'all-events' : 'overview'} />
           {navCollapsed && <button type="button" ref={openNavButton} className="icon-button panel-open panel-open--eras" aria-label="Показать эпохи" title="Показать эпохи" aria-expanded="false" aria-controls="era-navigation" onClick={() => toggleNav(true)}><Icon name="compass" /></button>}
           {panelCollapsed && <button type="button" ref={openEventButton} className="icon-button panel-open panel-open--event" aria-label="Показать карточку события" title="Показать карточку события" aria-expanded="false" aria-controls="event-panel event-dialog" onClick={() => toggleEvent(true)}><Icon name="book" /></button>}
           <p className="eyebrow">Архив событий <span>/ {eraId === null ? 'вся история' : 'выбранная эпоха'}</span></p><h1 id="timeline-title">{currentEra ? displayDate(currentEra.title.ru, format) : allEvents ? 'Все события' : 'История далёкого будущего'}</h1>

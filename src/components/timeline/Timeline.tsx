@@ -1,3 +1,4 @@
+import { ChronologyArt } from '../common/ChronologyArt';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { visibleNodes, type Orientation, type TimelineModel, type TimelineNode } from '../../lib/chronology/timeline';
 
@@ -114,6 +115,7 @@ export function Timeline({ onToday, onActivate, focusRequest, format, todayId, y
             aria-describedby={node.eraLabel ? `era-label-${node.id}` : undefined}
             aria-pressed={selected} aria-label={`${title}. ${displayDate(node.label, format)}${today ? '. Сегодня на Земле' : ''}`}
             onFocus={() => setActiveIndex(index)} onClick={() => onSelect(node)}>
+            {node.kind === 'era' && <ChronologyArt id={node.eraId} cover />}
             {node.eraLabel && <span className="era-boundary" id={`era-label-${node.id}`}>{displayDate(node.eraLabel, format)}</span>}
             {node.kind === 'era' && <span className="tile-date">{eventCount(node.eventIds.length)}</span>}
             <span className="tile-title">{title}</span>
