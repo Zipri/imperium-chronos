@@ -14,7 +14,7 @@ test('overview, event details and precise official source links', async ({ page,
   await expect(panel.getByRole('heading', { name: 'Сожжение Просперо' })).toBeInViewport();
   await expect(panel.getByText('004.M31', { exact: true })).toBeVisible();
   await panel.locator('.sources summary').click();
-  await expect(panel.getByRole('link').first()).toHaveAttribute('href', /#page=7$/);
+  await expect(panel.locator('.sources').getByRole('link').first()).toHaveAttribute('href', /#page=7$/);
   await page.screenshot({ path: testInfo.outputPath('event-card.png') });
   if (isMobile) {
     await expect(panel).toBeInViewport();

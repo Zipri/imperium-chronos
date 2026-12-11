@@ -1,0 +1,837 @@
+{
+  "war-in-heaven": {
+    "src": "art/events/war-in-heaven-960.webp",
+    "caption": "Некроны. Иллюстрация из галереи армии.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/bwzknjdp/warhammer-art-through-the-years-necrons/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/art111_necrons-dec12-pic1-roajwknp6z.jpg",
+    "smallSrc": "art/events/war-in-heaven-480.webp",
+    "width": 960
+  },
+  "biotransference": {
+    "src": "art/events/biotransference-960.webp",
+    "caption": "Некроны после переноса сознания в механические тела.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/h2NwHfnF/starting-a-necron-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/58efa89b-78ca-425b-8856-d5738c7de11a/g5k8v66wojxu0us1.jpg",
+    "smallSrc": "art/events/biotransference-480.webp",
+    "width": 960
+  },
+  "necrons-turn-on-ctan": {
+    "src": "art/events/necrons-turn-on-ctan-960.webp",
+    "caption": "Осколок К’тан Несущего Ночь. Миниатюра.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/ivigo0zm/the-ctan-shard-of-the-nightbringer-rises-from-its-tomb/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/sizecomp-qaj5alqpz0.jpg",
+    "smallSrc": "art/events/necrons-turn-on-ctan-480.webp",
+    "width": 960
+  },
+  "great-sleep": {
+    "src": "art/events/great-sleep-960.webp",
+    "caption": "Древние сооружения некронов в иллюстрации из архива Warhammer.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/bwzknjdp/warhammer-art-through-the-years-necrons/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/art111_necrons-dec12-pic2-jxvgibovxe.jpg",
+    "smallSrc": "art/events/great-sleep-480.webp",
+    "width": 960
+  },
+  "aeldari-empire": {
+    "src": "art/events/aeldari-empire-960.webp",
+    "caption": "Эльдар — наследники древней галактической империи.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/s9vyktok/starting-an-aeldari-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/40k_aeldarifaction-image1_wide-bb1ytc1ynm.jpg",
+    "smallSrc": "art/events/aeldari-empire-480.webp",
+    "width": 960
+  },
+  "emperor-birth": {
+    "src": "art/events/emperor-birth-960.webp",
+    "caption": "Император Человечества в золотых доспехах.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/y7oihj6s/the-horus-heresy-explained-a-short-history-of-the-warmasters-betrayal/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/22-catchuplore-emp-pwblifcrbk.jpg",
+    "smallSrc": "art/events/emperor-birth-480.webp",
+    "width": 960
+  },
+  "first-pacification-luna": {
+    "src": "art/events/first-pacification-luna-960.webp",
+    "smallSrc": "art/events/first-pacification-luna-480.webp",
+    "width": 960,
+    "caption": "Лунные Волки, XVI легион. Художник — Филлип Сибберинг.",
+    "source": "https://wh40k.lexicanum.com/wiki/File:Lunawolveslegion.jpg",
+    "credit": "Lexicanum / Phillip Sibbering",
+    "original": "https://wh40k.lexicanum.com/mediawiki/images/9/9c/Lunawolveslegion.jpg"
+  },
+  "fall-of-aeldari": {
+    "src": "art/events/fall-of-aeldari-960.webp",
+    "caption": "Мир экзодитов, покинувших цивилизацию эльдар до Падения.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/nx7ifif4/reject-decadence-and-ride-dragons/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/articles/0-2026/july/wc20-07/kt_exoditeslore-jul23-exoditesarrivingwide-zhvn2rqo5w.jpg",
+    "smallSrc": "art/events/fall-of-aeldari-480.webp",
+    "width": 960
+  },
+  "dark-age-technology": {
+    "src": "art/events/dark-age-technology-960.webp",
+    "caption": "УР-025 — сохранившийся представитель Железных Людей.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/SHaOyccN/blackstone-fortress-choosing-your-explorer/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/gallery/all/blackstoneexplorers-nov7-robot10rg.jpg",
+    "smallSrc": "art/events/dark-age-technology-480.webp",
+    "width": 960
+  },
+  "great-crusade": {
+    "src": "art/events/great-crusade-960.webp",
+    "caption": "Примархи на триумфе Улланора, в конце Великого крестового похода.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/rxFKQljI/warhammer-40000-famous-crusades/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/gallery/all/prxuutumbacgspni.jpg",
+    "smallSrc": "art/events/great-crusade-480.webp",
+    "width": 960
+  },
+  "horus-named-warmaster": {
+    "src": "art/events/horus-named-warmaster-960.webp",
+    "caption": "Хорус Луперкаль в доспехах магистра войны. Миниатюра.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/71MXsCP4/legions-of-the-horus-heresy-the-sons-of-horus-are-the-real-first-legion/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/a2c64061-a8a3-4210-91d8-d54399a7ff25/m5e4xjqihb0jvy7b.jpg",
+    "smallSrc": "art/events/horus-named-warmaster-480.webp",
+    "width": 960
+  },
+  "monarchia-censure": {
+    "src": "art/events/monarchia-censure-960.webp",
+    "caption": "Лоргар, примарх Несущих Слово.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/HtuedR3Y/legions-of-the-horus-heresy-save-the-galaxys-soul-with-the-word-bearers/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/51edabd1-86b7-409d-abcb-3e72eec904ad/qgybarq6pzuosxhr.jpg",
+    "smallSrc": "art/events/monarchia-censure-480.webp",
+    "width": 960
+  },
+  "council-of-nikaea": {
+    "src": "art/events/council-of-nikaea-960.webp",
+    "caption": "Магнус Красный, чьи взгляды на псайкеров стали предметом спора.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/CgKQT7yy/legions-of-the-horus-heresy-the-thousand-sons-know-more-than-you/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/7bc8eb8a-1ec4-4795-a169-7b9fd0cdfa9d/kdc209joiggcnebh.jpg",
+    "smallSrc": "art/events/council-of-nikaea-480.webp",
+    "width": 960
+  },
+  "horus-fall-davin": {
+    "src": "art/events/horus-fall-davin-960.webp",
+    "caption": "Иллюстрация из рассказа об обращении Хоруса на Давине.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/OtgmU492/the-horus-heresy-how-davin-put-the-warmaster-on-the-path-to-heresy/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/6b677446-9ddc-47f0-82fe-27f58d38468b/9ppn6wh3xu6h9c8a.jpg",
+    "smallSrc": "art/events/horus-fall-davin-480.webp",
+    "width": 960
+  },
+  "horus-heresy": {
+    "src": "art/events/horus-heresy-960.webp",
+    "caption": "Воины легионов предателей времён Ереси.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/w3jmtzfv/traitor-lore-how-the-trap-was-set/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/thh_traitors-june27-2-share-8vsh2dy08j.jpg",
+    "smallSrc": "art/events/horus-heresy-480.webp",
+    "width": 960
+  },
+  "imperial-webway-breach": {
+    "src": "art/events/imperial-webway-breach-960.webp",
+    "caption": "Магнус Красный до превращения в демон-примарха. Миниатюра.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/CgKQT7yy/legions-of-the-horus-heresy-the-thousand-sons-know-more-than-you/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/7bc8eb8a-1ec4-4795-a169-7b9fd0cdfa9d/dkitjclk7ecyixwb.jpg",
+    "smallSrc": "art/events/imperial-webway-breach-480.webp",
+    "width": 960
+  },
+  "burning-prospero": {
+    "src": "art/events/burning-prospero-960.webp",
+    "caption": "Магнус и легион Тысячи Сынов в период Ереси.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/CgKQT7yy/legions-of-the-horus-heresy-the-thousand-sons-know-more-than-you/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/7bc8eb8a-1ec4-4795-a169-7b9fd0cdfa9d/xvwnqvaace5cpnz4.jpg",
+    "smallSrc": "art/events/burning-prospero-480.webp",
+    "width": 960
+  },
+  "istvaan-iii": {
+    "src": "art/events/istvaan-iii-960.webp",
+    "caption": "Легион Сынов Хоруса в годы Ереси.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/71MXsCP4/legions-of-the-horus-heresy-the-sons-of-horus-are-the-real-first-legion/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/a2c64061-a8a3-4210-91d8-d54399a7ff25/dslvqbwximvnx9o8.jpg",
+    "smallSrc": "art/events/istvaan-iii-480.webp",
+    "width": 960
+  },
+  "schism-of-mars": {
+    "src": "art/events/schism-of-mars-960.webp",
+    "caption": "Обложка книги о расколе Механикума «The Martian Civil War».",
+    "source": "https://www.warhammer-community.com/en-gb/articles/3qwr2U3J/decide-the-fate-of-mars-in-the-next-expansion-for-warhammer-the-horus-heresy/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/33bc503a-f1c9-40b1-81cb-40a35df581a9/efzzbdb0fnpqcfx3.jpg",
+    "smallSrc": "art/events/schism-of-mars-480.webp",
+    "width": 960
+  },
+  "istvaan-v": {
+    "src": "art/events/istvaan-v-960.webp",
+    "caption": "Высадка легионов на Исстване V.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/5b3wkzet/the-horus-heresy-the-tragic-tale-of-the-dropsite-massacre/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/24-isstvanvlore-wide2-fbqzbtqliu.jpg",
+    "smallSrc": "art/events/istvaan-v-480.webp",
+    "width": 960
+  },
+  "signus-prime": {
+    "src": "art/events/signus-prime-960.webp",
+    "caption": "Кровавые Ангелы времён Ереси Хоруса.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/dmskom6f/legions-of-the-horus-heresy-find-beauty-in-battle-with-the-blood-angels/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/0122fca6-57df-41a6-a3bd-3ae90ca7c57d/gqnfpht3hxot0dsn.jpg",
+    "smallSrc": "art/events/signus-prime-480.webp",
+    "width": 960
+  },
+  "betrayal-calth": {
+    "src": "art/events/betrayal-calth-960.webp",
+    "caption": "Несущие Слово — легион, напавший на Калт.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/w3jmtzfv/traitor-lore-how-the-trap-was-set/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/thh_traitors-june27-image8_worldbearers-z16zupnehf.jpg",
+    "smallSrc": "art/events/betrayal-calth-480.webp",
+    "width": 960
+  },
+  "shadow-crusade-ruinstorm": {
+    "src": "art/events/shadow-crusade-ruinstorm-960.webp",
+    "caption": "Несущие Слово в период Теневого крестового похода.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/HtuedR3Y/legions-of-the-horus-heresy-save-the-galaxys-soul-with-the-word-bearers/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/51edabd1-86b7-409d-abcb-3e72eec904ad/r4vpoqeqtjmsl5l2.jpg",
+    "smallSrc": "art/events/shadow-crusade-ruinstorm-480.webp",
+    "width": 960
+  },
+  "siege-of-terra": {
+    "src": "art/events/siege-of-terra-960.webp",
+    "caption": "Терра в осаде. Иллюстрация из истории боёв за тронный мир.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/hv8uLsT8/is-a-genestealer-cult-on-terra-the-death-knell-of-the-imperium/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/c221800e-0690-476c-803e-81e1b7cd17aa/ajl9qrufu1p0yrwf.jpg",
+    "smallSrc": "art/events/siege-of-terra-480.webp",
+    "width": 960
+  },
+  "emperor-golden-throne": {
+    "src": "art/events/emperor-golden-throne-960.webp",
+    "caption": "Император и Хорус в финале Ереси.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/y7oihj6s/the-horus-heresy-explained-a-short-history-of-the-warmasters-betrayal/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/22-catchuplore-horus-mo3iokmdyp.jpg",
+    "smallSrc": "art/events/emperor-golden-throne-480.webp",
+    "width": 960
+  },
+  "the-scouring": {
+    "src": "art/events/the-scouring-960.webp",
+    "caption": "Иллюстрация Black Library к серии об Очищении.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/xmlkha5o/the-scouring-timeline-how-the-warhammer-studio-worked-with-black-library-authors-on-the-new-series/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/bl_scouring-mar12-cover-tgnu3g7dxr.jpg",
+    "smallSrc": "art/events/the-scouring-480.webp",
+    "width": 960
+  },
+  "iron-cage": {
+    "src": "art/events/iron-cage-960.webp",
+    "caption": "Железные Воины — легион Пертурабо.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/w3jmtzfv/traitor-lore-how-the-trap-was-set/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/thh_traitors-june27-image2_ironwarriors-n198wg9c4k.jpg",
+    "smallSrc": "art/events/iron-cage-480.webp",
+    "width": 960
+  },
+  "destruction-of-caliban": {
+    "src": "art/events/destruction-of-caliban-960.webp",
+    "caption": "Скала Тёмных Ангелов — уцелевший фрагмент Калибана.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/MSy9Sbix/how-the-dark-angels-lost-a-homeworld-and-gained-the-rock/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/gallery/all/eotxgp4uaqcjq4lq.jpg",
+    "smallSrc": "art/events/destruction-of-caliban-480.webp",
+    "width": 960
+  },
+  "second-founding": {
+    "src": "art/events/second-founding-960.webp",
+    "caption": "Чёрные Храмовники — один из орденов Второго основания.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/rxFKQljI/warhammer-40000-famous-crusades/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/gallery/all/1gjfuztjxnglltjj.jpg",
+    "smallSrc": "art/events/second-founding-480.webp",
+    "width": 960
+  },
+  "rubric-of-ahriman": {
+    "src": "art/events/rubric-of-ahriman-960.webp",
+    "caption": "Тысяча Сынов в иллюстрации к истории легиона.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/jyv0zxf6/starting-a-thousand-sons-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/40k_tsfaction-image3_wide-pfvdlpkbuz.jpg",
+    "smallSrc": "art/events/rubric-of-ahriman-480.webp",
+    "width": 960
+  },
+  "first-black-crusade": {
+    "src": "art/events/first-black-crusade-960.webp",
+    "caption": "Абаддон Разоритель, предводитель Чёрных крестовых походов.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/cIZhIO0L/13-black-crusades-and-now-the-arks-of-omen-is-abaddon-warhammer-40000s-biggest-bad/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/0245da57-9c14-4d96-bbd2-76f02cb3780f/so8rjbsfr9afczsd.jpg",
+    "smallSrc": "art/events/first-black-crusade-480.webp",
+    "width": 960
+  },
+  "war-of-the-beast": {
+    "src": "art/events/war-of-the-beast-960.webp",
+    "caption": "Обложки аудиоцикла Black Library «The Beast Arises».",
+    "source": "https://www.warhammer-community.com/en-gb/articles/gq1wmtzs/saturday-pre-orders-return-to-the-underworlds/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/pre-orders-nov02-bl_08a-beastarises1-wqkhpfbhej.jpg",
+    "smallSrc": "art/events/war-of-the-beast-480.webp",
+    "width": 960
+  },
+  "age-of-apostasy": {
+    "src": "art/events/age-of-apostasy-941.webp",
+    "caption": "Имперский культ. Иллюстрация к главе об Эре Отступничества.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/hv8uLsT8/is-a-genestealer-cult-on-terra-the-death-knell-of-the-imperium/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/c221800e-0690-476c-803e-81e1b7cd17aa/battlesisterbulletinkeyevents-apr29-reignblood7wjce.jpg",
+    "smallSrc": "art/events/age-of-apostasy-480.webp",
+    "width": 941
+  },
+  "sororitas-founding": {
+    "src": "art/events/sororitas-founding-960.webp",
+    "caption": "Сёстры Битвы из Адепта Сороритас.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/PFyXcQCJ/starting-an-adepta-sororitas-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/81fafc6f-a0db-4fb4-b1c2-a543807ef6bb/gpdnhl7siidgvilp.jpg",
+    "smallSrc": "art/events/sororitas-founding-480.webp",
+    "width": 960
+  },
+  "tau-unification": {
+    "src": "art/events/tau-unification-960.webp",
+    "caption": "Армия объединённой Империи Тау.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/qx7ln8cU/starting-a-tau-empire-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/10a85cac-dc50-4b5a-8679-6b337202b820/8oxhorwpvdyndex7.jpg",
+    "smallSrc": "art/events/tau-unification-480.webp",
+    "width": 960
+  },
+  "krieg-civil-war": {
+    "src": "art/events/krieg-civil-war-960.webp",
+    "caption": "Корпус смерти Крига. Иллюстрация к истории мира.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/roh4y8dm/death-korps-lore-how-krieg-ended-up-as-a-human-sacrifice-factory/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/40k_krieglore-jan07-art1-dw2v23m4nq.jpg",
+    "smallSrc": "art/events/krieg-civil-war-480.webp",
+    "width": 960
+  },
+  "macharian-crusade": {
+    "src": "art/events/macharian-crusade-960.webp",
+    "caption": "Махарианский крестовый поход в подборке Warhammer Community.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/rxFKQljI/warhammer-40000-famous-crusades/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/gallery/all/0sfcondlomh8mefo.jpg",
+    "smallSrc": "art/events/macharian-crusade-480.webp",
+    "width": 960
+  },
+  "gothic-war": {
+    "src": "art/events/gothic-war-960.webp",
+    "caption": "Иллюстрация к хронике Чёрных крестовых походов Абаддона.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/cIZhIO0L/13-black-crusades-and-now-the-arks-of-omen-is-abaddon-warhammer-40000s-biggest-bad/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/0245da57-9c14-4d96-bbd2-76f02cb3780f/hipnm8zscd6ircyi.jpg",
+    "smallSrc": "art/events/gothic-war-480.webp",
+    "width": 960
+  },
+  "first-armageddon": {
+    "src": "art/events/first-armageddon-960.webp",
+    "caption": "Серые Рыцари — участники Первой войны за Армагеддон.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/sGFfbagf/warhammer-40000-faction-focus-grey-knights/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/287c340d-3e87-4d16-8600-bd3e151d5b27/cg6phsa0algjl7ja.jpg",
+    "smallSrc": "art/events/first-armageddon-480.webp",
+    "width": 960
+  },
+  "ymgarl": {
+    "src": "art/events/ymgarl-960.webp",
+    "caption": "Генокрад. Рисунок из истории контактов Империума с тиранидами.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/gsgP4Jht/a-brief-and-bloody-history-of-the-tyrannic-wars/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/feb0c3f9-3fe8-41b9-8b65-c3960a716c74/nirzlk3xpmr6jst7.jpg",
+    "smallSrc": "art/events/ymgarl-480.webp",
+    "width": 960
+  },
+  "damocles-crusade": {
+    "src": "art/events/damocles-crusade-960.webp",
+    "caption": "Войска Тау — противника Империума в Дамокловом походе.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/qx7ln8cU/starting-a-tau-empire-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/10a85cac-dc50-4b5a-8679-6b337202b820/8oxhorwpvdyndex7.jpg",
+    "smallSrc": "art/events/damocles-crusade-480.webp",
+    "width": 960
+  },
+  "farsight-enclaves": {
+    "src": "art/events/farsight-enclaves-960.webp",
+    "caption": "Командующий Фарсайт в боевом костюме.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/5NspqPvu/ethereals-hate-him-this-tau-commander-discovered-one-weird-trick-to-becoming-a-legend/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/c7f96c46-05af-40a2-aacd-4b34db8c3a37/pv1pfewjbrhm3yuf.jpg",
+    "smallSrc": "art/events/farsight-enclaves-480.webp",
+    "width": 960
+  },
+  "first-tyrannic-war": {
+    "src": "art/events/first-tyrannic-war-960.webp",
+    "caption": "Вторжение тиранидов. Иллюстрация к Первой Тиранической войне.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/gsgP4Jht/a-brief-and-bloody-history-of-the-tyrannic-wars/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/feb0c3f9-3fe8-41b9-8b65-c3960a716c74/wr91q7pmycchuao3.jpg",
+    "smallSrc": "art/events/first-tyrannic-war-480.webp",
+    "width": 960
+  },
+  "sabbat-worlds-crusade": {
+    "src": "art/events/sabbat-worlds-crusade-960.webp",
+    "caption": "Война за Миры Саббат в обзоре крестовых походов.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/rxFKQljI/warhammer-40000-famous-crusades/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/gallery/all/gxunf8h7qmfbphlk.jpg",
+    "smallSrc": "art/events/sabbat-worlds-crusade-480.webp",
+    "width": 960
+  },
+  "siege-of-vraks": {
+    "src": "art/events/siege-of-vraks-960.webp",
+    "caption": "Обложка романа «Siege of Vraks».",
+    "source": "https://www.warhammer-community.com/en-gb/articles/slk7tjof/death-korps-of-krieg-fiction-read-these-three-key-black-library-books/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/40k_kriegnovels-jan08-siegeofvraks-znoopyyjn6.jpg",
+    "smallSrc": "art/events/siege-of-vraks-480.webp",
+    "width": 960
+  },
+  "badab-war": {
+    "src": "art/events/badab-war-960.webp",
+    "caption": "«The Maelstrom: Lair of the Tyrant» — издание о Гуроне Чёрном Сердце.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/lke65sad/sunday-preview-huron-blackheart-sets-sail-from-the-maelstrom/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/sundaypreview-feb08-40k_01-maelstrom-4s6hqsdry4.jpg",
+    "smallSrc": "art/events/badab-war-480.webp",
+    "width": 960
+  },
+  "second-armageddon": {
+    "src": "art/events/second-armageddon-960.webp",
+    "caption": "Вторая война за Армагеддон в хронике Газгкулла.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/bvqWza8G/ghazghkull-thrakas-krumpiest-scraps-rated-by-the-warboss-himself/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/88b1ae8b-cef0-49f3-bba2-4037034bfde9/xvtuqfefxaq44n7n.jpg",
+    "smallSrc": "art/events/second-armageddon-480.webp",
+    "width": 960
+  },
+  "second-tyrannic-war": {
+    "src": "art/events/second-tyrannic-war-960.webp",
+    "caption": "Тираниды в иллюстрации ко вторжению флота-улья «Кракен».",
+    "source": "https://www.warhammer-community.com/en-gb/articles/gsgP4Jht/a-brief-and-bloody-history-of-the-tyrannic-wars/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/feb0c3f9-3fe8-41b9-8b65-c3960a716c74/jyb8hoqgsp2nfnx9.jpg",
+    "smallSrc": "art/events/second-tyrannic-war-480.webp",
+    "width": 960
+  },
+  "third-tyrannic-war": {
+    "src": "art/events/third-tyrannic-war-960.webp",
+    "caption": "Вторжение флота-улья «Левиафан».",
+    "source": "https://www.warhammer-community.com/en-gb/articles/gsgP4Jht/a-brief-and-bloody-history-of-the-tyrannic-wars/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/feb0c3f9-3fe8-41b9-8b65-c3960a716c74/hyivcc4hbx8s0y5o.jpg",
+    "smallSrc": "art/events/third-tyrannic-war-480.webp",
+    "width": 960
+  },
+  "octarius-war": {
+    "src": "art/events/octarius-war-960.webp",
+    "caption": "Война в Октарии в хронике Газгкулла.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/bvqWza8G/ghazghkull-thrakas-krumpiest-scraps-rated-by-the-warboss-himself/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/88b1ae8b-cef0-49f3-bba2-4037034bfde9/g8rqlyv9zlx6sxb1.jpg",
+    "smallSrc": "art/events/octarius-war-480.webp",
+    "width": 960
+  },
+  "third-armageddon": {
+    "src": "art/events/third-armageddon-960.webp",
+    "caption": "Третья война за Армагеддон в хронике Газгкулла.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/bvqWza8G/ghazghkull-thrakas-krumpiest-scraps-rated-by-the-warboss-himself/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/88b1ae8b-cef0-49f3-bba2-4037034bfde9/chzdr1ne615s63ef.jpg",
+    "smallSrc": "art/events/third-armageddon-480.webp",
+    "width": 960
+  },
+  "rise-of-ynnari": {
+    "src": "art/events/rise-of-ynnari-960.webp",
+    "caption": "Эльдар — народ, среди которого возникло движение Иннари.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/s9vyktok/starting-an-aeldari-army-in-warhammer-40000-everything-you-need-to-know-from-painting-to-lore/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/40k_aeldarifaction-image1_wide-bb1ytc1ynm.jpg",
+    "smallSrc": "art/events/rise-of-ynnari-480.webp",
+    "width": 960
+  },
+  "fall-of-cadia": {
+    "src": "art/events/fall-of-cadia-960.webp",
+    "caption": "Битва за Кадию в ретроспективе Warhammer Community.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/wvxehbcj/return-to-cadia-watch-the-trailer-and-catch-up-on-the-story-of-a-broken-world/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/wh-_returncadia2-jan15-5-atikygksli.jpg",
+    "smallSrc": "art/events/fall-of-cadia-480.webp",
+    "width": 960
+  },
+  "great-rift": {
+    "src": "art/events/great-rift-960.webp",
+    "caption": "Галактический разлом в иллюстрации о последствиях падения Кадии.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/wvxehbcj/return-to-cadia-watch-the-trailer-and-catch-up-on-the-story-of-a-broken-world/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/wh-_returncadia2-jan15-7-cmzybishus.jpg",
+    "smallSrc": "art/events/great-rift-480.webp",
+    "width": 960
+  },
+  "guilliman-return": {
+    "src": "art/events/guilliman-return-960.webp",
+    "caption": "Робаут Жиллиман после возвращения в Империум.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/1BHx3iuB/5-times-the-imperium-would-have-been-doomed-without-roboute-guilliman/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/92647ebb-d7a7-4f3c-a676-9eed643e4905/punzec35f8ibk953.jpg",
+    "smallSrc": "art/events/guilliman-return-480.webp",
+    "width": 960
+  },
+  "indomitus-crusade": {
+    "src": "art/events/indomitus-crusade-960.webp",
+    "caption": "Жиллиман, лорд-командующий Империума и предводитель похода.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/1BHx3iuB/5-times-the-imperium-would-have-been-doomed-without-roboute-guilliman/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/92647ebb-d7a7-4f3c-a676-9eed643e4905/nuyazsbh1osmks2w.jpg",
+    "smallSrc": "art/events/indomitus-crusade-480.webp",
+    "width": 960
+  },
+  "silent-king-public-return": {
+    "src": "art/events/silent-king-public-return-960.webp",
+    "caption": "«The Silent King» — роман цикла «Dawn of Fire».",
+    "source": "https://www.warhammer-community.com/en-gb/articles/3cpmyspp/the-silent-king-guy-haley-on-closing-out-the-epic-dawn-of-fire-saga/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/bl_dawnoffire-jun25-silentking-0a9bdmnbjj.jpg",
+    "smallSrc": "art/events/silent-king-public-return-480.webp",
+    "width": 960
+  },
+  "vigilus-war": {
+    "src": "art/events/vigilus-war-960.webp",
+    "caption": "Боевые действия на Вигилусе.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/udfayzi5/discover-the-very-bloody-history-of-vigilus-the-lynchpin-of-war-zone-nachmund/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/ee0d9180-a328-444b-b1be-e1b83a54c0e2/wtkqhugqn6wtbo3t.jpg",
+    "smallSrc": "art/events/vigilus-war-480.webp",
+    "width": 960
+  },
+  "plague-wars": {
+    "src": "art/events/plague-wars-960.webp",
+    "caption": "Жиллиман и Мортарион в иллюстрации к «Godblight».",
+    "source": "https://www.warhammer-community.com/en-gb/articles/51Co0AvV/dark-imperium-godblight-sees-guilliman-and-mortarion-clash-at-last-and-we-got-the-author-to-spill-the-beans/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/c2771524-ba39-44e9-9eb1-999cc37adddc/7fdtxfqzgdxzydmw.jpg",
+    "smallSrc": "art/events/plague-wars-480.webp",
+    "width": 960
+  },
+  "arks-of-omen": {
+    "src": "art/events/arks-of-omen-960.webp",
+    "caption": "Иллюстрация к финалу кампании «Ковчеги предзнаменования».",
+    "source": "https://www.warhammer-community.com/en-gb/articles/Xye5dRYB/spoiler-alert-what-happened-when-the-dark-angels-fought-vashtorr-in-the-final-chapter-of-the-arks-of-omen-saga/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/d83da4c5-3d54-481e-8929-98d5eb8c839e/8rnpgj5usgjkpvns.jpg",
+    "smallSrc": "art/events/arks-of-omen-480.webp",
+    "width": 960
+  },
+  "lion-return": {
+    "src": "art/events/lion-return-960.webp",
+    "caption": "«The Lion: Son of the Forest» — роман о возвращении Льва.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/OqbMl7vc/mike-brooks-interview-heretics-and-aliens-are-out-lion-eljonson-is-in/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/e993c713-f2f2-4996-a71e-3fb212d2fa82/oopenaaaxxrl9qjg.jpg",
+    "smallSrc": "art/events/lion-return-480.webp",
+    "width": 960
+  },
+  "fourth-tyrannic-war": {
+    "src": "art/events/fourth-tyrannic-war-960.webp",
+    "caption": "Тираниды в хронике Четвёртой Тиранической войны.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/gsgP4Jht/a-brief-and-bloody-history-of-the-tyrannic-wars/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/feb0c3f9-3fe8-41b9-8b65-c3960a716c74/bu14ve7s7katojms.jpg",
+    "smallSrc": "art/events/fourth-tyrannic-war-480.webp",
+    "width": 960
+  },
+  "ultramarian-reclamation": {
+    "src": "art/events/ultramarian-reclamation-960.webp",
+    "caption": "Капитан Тит и его соратники. Миниатюры серии «500 Worlds».",
+    "source": "https://www.warhammer-community.com/en-gb/articles/ubw3jaeg/sunday-preview-captain-titus-prepares-to-unify-the-500-worlds/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/sundaypreview-jan04-40k-titus-dva9gsxnql.jpg",
+    "smallSrc": "art/events/ultramarian-reclamation-480.webp",
+    "width": 960
+  },
+  "ghazghkull-armageddon-return": {
+    "src": "art/events/ghazghkull-armageddon-return-960.webp",
+    "caption": "Газгкулл Трака в доспехах.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/0gmcnp9x/lore-of-armageddon-part-3-ghazghkulls-grand-plan/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/40k_armageddonlore-apr21_art1wide-lmvvgtt82g.jpg",
+    "smallSrc": "art/events/ghazghkull-armageddon-return-480.webp",
+    "width": 960
+  },
+  "operation-imperator": {
+    "src": "art/events/operation-imperator-960.webp",
+    "caption": "Бои за Армагеддон. Иллюстрация к операции «Император».",
+    "source": "https://www.warhammer-community.com/en-gb/articles/hfd3qxcr/warhammer-40000-lore-what-is-operation-imperator/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/40k_operationimperatorlore-may05_art3wide-lohyjcpr1s.jpg",
+    "smallSrc": "art/events/operation-imperator-480.webp",
+    "width": 960
+  },
+  "age-of-terra": {
+    "src": "art/events/terra-960.webp",
+    "caption": "Земля на снимке экипажа «Аполлона-17», 1972 год.",
+    "source": "https://science.nasa.gov/resource/the-blue-marble/",
+    "credit": "NASA / Apollo 17",
+    "smallSrc": "art/events/terra-480.webp",
+    "original": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/i/IMG004849.jpg?w=1024&h=1024&fit=clip"
+  },
+  "unification-wars": {
+    "src": "art/events/unification-wars-960.webp",
+    "caption": "Обложка «Valdor: Birth of the Imperium», романа Криса Райта о завершении Объединительных войн.",
+    "source": "https://www.simonandschuster.com/books/Valdor-Birth-of-the-Imperium/Chris-Wraight/Horus-Heresy/9781804075104",
+    "credit": "Black Library",
+    "original": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781804075104/valdor-birth-of-the-imperium-9781804075104_hr.jpg",
+    "smallSrc": "art/events/unification-wars-480.webp",
+    "width": 960
+  },
+  "devastation-of-baal": {
+    "src": "art/events/devastation-of-baal-960.webp",
+    "caption": "Обложка романа Гая Хейли «The Devastation of Baal».",
+    "source": "https://wh40k.lexicanum.com/wiki/The_Devastation_of_Baal_(Novel)",
+    "credit": "Black Library",
+    "original": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781784965938/the-devastation-of-baal-9781784965938_hr.jpg",
+    "smallSrc": "art/events/devastation-of-baal-480.webp",
+    "width": 960
+  },
+  "pariah-nexus": {
+    "src": "art/events/pariah-nexus-960.webp",
+    "caption": "Иллюстрация к кампании боевой группы «Каллид» в Нексусе Парий.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/QIdVW6Hv/the-adeptus-mechanicus-have-their-ocular-arrays-fixed-on-the-pariah-nexus-in-the-upcoming-crusade-book/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/0b2ca892-c33b-4b09-8c7b-ef7063db1df3/9xlsnqcrpzsztpai.jpg",
+    "smallSrc": "art/events/pariah-nexus-480.webp",
+    "width": 960
+  },
+  "ultima-founding": {
+    "src": "art/events/ultima-founding-960.webp",
+    "caption": "Разворот White Dwarf о Серебряных Тамплиерах, ордене Основания Ультима.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/aV7XJH7V/white-dwarf-preview-issue-456/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/img/gallery/all/qmmv8iunhitdklq7.jpg",
+    "smallSrc": "art/events/ultima-founding-480.webp",
+    "width": 960
+  },
+  "treaty-of-mars": {
+    "src": "art/events/treaty-of-mars-960.webp",
+    "caption": "Боевая машина Механикума. Иллюстрация к истории марсианских сил.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/3qwr2U3J/decide-the-fate-of-mars-in-the-next-expansion-for-warhammer-the-horus-heresy/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/33bc503a-f1c9-40b1-81cb-40a35df581a9/9s2dujq1zx5ygprh.jpg",
+    "smallSrc": "art/events/treaty-of-mars-480.webp",
+    "width": 960
+  },
+  "reunion-horus": {
+    "src": "art/events/reunion-horus-960.webp",
+    "caption": "Миниатюра Forge World. Хорус Луперкаль.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/0flfqljl/we-asked-forge-world-how-they-designed-all-18-primarchs/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/689e6777-1473-484d-a8d5-1fa78bed2186/q9bhywzzn8mwwzqn.jpg",
+    "smallSrc": "art/events/reunion-horus-480.webp",
+    "width": 960
+  },
+  "reunion-russ": {
+    "src": "art/events/reunion-russ-960.webp",
+    "caption": "Миниатюра Forge World. Леман Русс.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/0flfqljl/we-asked-forge-world-how-they-designed-all-18-primarchs/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/689e6777-1473-484d-a8d5-1fa78bed2186/ndgumkwbuoqcnth1.jpg",
+    "smallSrc": "art/events/reunion-russ-480.webp",
+    "width": 960
+  },
+  "reunion-ferrus": {
+    "src": "art/events/reunion-ferrus-960.webp",
+    "caption": "Миниатюра Forge World. Феррус Манус.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/0flfqljl/we-asked-forge-world-how-they-designed-all-18-primarchs/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/689e6777-1473-484d-a8d5-1fa78bed2186/fa4frehlwodirhgj.jpg",
+    "smallSrc": "art/events/reunion-ferrus-480.webp",
+    "width": 960
+  },
+  "reunion-fulgrim": {
+    "src": "art/events/reunion-fulgrim-960.webp",
+    "caption": "Миниатюра Forge World. Фулгрим.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/0flfqljl/we-asked-forge-world-how-they-designed-all-18-primarchs/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/689e6777-1473-484d-a8d5-1fa78bed2186/d8vc5ui5mmpumxbz.jpg",
+    "smallSrc": "art/events/reunion-fulgrim-480.webp",
+    "width": 960
+  },
+  "reunion-vulkan": {
+    "src": "art/events/reunion-vulkan-960.webp",
+    "caption": "Миниатюра Forge World. Вулкан.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/0flfqljl/we-asked-forge-world-how-they-designed-all-18-primarchs/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/689e6777-1473-484d-a8d5-1fa78bed2186/ygnfn81wwo7misdn.jpg",
+    "smallSrc": "art/events/reunion-vulkan-480.webp",
+    "width": 960
+  },
+  "reunion-dorn": {
+    "src": "art/events/reunion-dorn-960.webp",
+    "caption": "Миниатюра Forge World. Рогал Дорн.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/0flfqljl/we-asked-forge-world-how-they-designed-all-18-primarchs/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/689e6777-1473-484d-a8d5-1fa78bed2186/r0bqycam7vvz0ufv.jpg",
+    "smallSrc": "art/events/reunion-dorn-480.webp",
+    "width": 960
+  },
+  "reunion-guilliman": {
+    "src": "art/events/reunion-guilliman-960.webp",
+    "caption": "Миниатюра Forge World. Робаут Жиллиман.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/0flfqljl/we-asked-forge-world-how-they-designed-all-18-primarchs/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/689e6777-1473-484d-a8d5-1fa78bed2186/qi6lmkrmz8udx0ip.jpg",
+    "smallSrc": "art/events/reunion-guilliman-480.webp",
+    "width": 960
+  },
+  "reunion-magnus": {
+    "src": "art/events/reunion-magnus-960.webp",
+    "caption": "Миниатюра Forge World. Магнус Красный.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/0flfqljl/we-asked-forge-world-how-they-designed-all-18-primarchs/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/689e6777-1473-484d-a8d5-1fa78bed2186/gnay10uylohedebb.jpg",
+    "smallSrc": "art/events/reunion-magnus-480.webp",
+    "width": 960
+  },
+  "reunion-sanguinius": {
+    "src": "art/events/reunion-sanguinius-960.webp",
+    "caption": "Миниатюра Forge World. Сангвиний.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/0flfqljl/we-asked-forge-world-how-they-designed-all-18-primarchs/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/689e6777-1473-484d-a8d5-1fa78bed2186/37eoslsrx9tinyoa.jpg",
+    "smallSrc": "art/events/reunion-sanguinius-480.webp",
+    "width": 960
+  },
+  "reunion-lion": {
+    "src": "art/events/reunion-lion-960.webp",
+    "caption": "Миниатюра Forge World. Лев Эль’Джонсон.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/0flfqljl/we-asked-forge-world-how-they-designed-all-18-primarchs/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/689e6777-1473-484d-a8d5-1fa78bed2186/wbsjlbd2kzn0dsoc.jpg",
+    "smallSrc": "art/events/reunion-lion-480.webp",
+    "width": 960
+  },
+  "reunion-perturabo": {
+    "src": "art/events/reunion-perturabo-960.webp",
+    "caption": "Миниатюра Forge World. Пертурабо.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/0flfqljl/we-asked-forge-world-how-they-designed-all-18-primarchs/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/689e6777-1473-484d-a8d5-1fa78bed2186/vnkvnmr6trxb3uvb.jpg",
+    "smallSrc": "art/events/reunion-perturabo-480.webp",
+    "width": 960
+  },
+  "reunion-mortarion": {
+    "src": "art/events/reunion-mortarion-960.webp",
+    "caption": "Миниатюра Forge World. Мортарион.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/0flfqljl/we-asked-forge-world-how-they-designed-all-18-primarchs/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/689e6777-1473-484d-a8d5-1fa78bed2186/qswqq2vccwglliw9.jpg",
+    "smallSrc": "art/events/reunion-mortarion-480.webp",
+    "width": 960
+  },
+  "reunion-lorgar": {
+    "src": "art/events/reunion-lorgar-960.webp",
+    "caption": "Миниатюра Forge World. Лоргар Аврелиан.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/0flfqljl/we-asked-forge-world-how-they-designed-all-18-primarchs/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/689e6777-1473-484d-a8d5-1fa78bed2186/3whhjnzn3pmzv6p5.jpg",
+    "smallSrc": "art/events/reunion-lorgar-480.webp",
+    "width": 960
+  },
+  "reunion-khan": {
+    "src": "art/events/reunion-khan-960.webp",
+    "caption": "Миниатюра Forge World. Джагатай Хан.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/0flfqljl/we-asked-forge-world-how-they-designed-all-18-primarchs/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/689e6777-1473-484d-a8d5-1fa78bed2186/x537m73dfhttczbd.jpg",
+    "smallSrc": "art/events/reunion-khan-480.webp",
+    "width": 960
+  },
+  "reunion-curze": {
+    "src": "art/events/reunion-curze-960.webp",
+    "caption": "Миниатюра Forge World. Конрад Кёрз.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/0flfqljl/we-asked-forge-world-how-they-designed-all-18-primarchs/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/689e6777-1473-484d-a8d5-1fa78bed2186/y85cizdhhp4tvjuf.jpg",
+    "smallSrc": "art/events/reunion-curze-480.webp",
+    "width": 960
+  },
+  "reunion-angron": {
+    "src": "art/events/reunion-angron-960.webp",
+    "caption": "Миниатюра Forge World. Ангрон.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/0flfqljl/we-asked-forge-world-how-they-designed-all-18-primarchs/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/689e6777-1473-484d-a8d5-1fa78bed2186/u3obhunzihtv8k7i.jpg",
+    "smallSrc": "art/events/reunion-angron-480.webp",
+    "width": 960
+  },
+  "reunion-corax": {
+    "src": "art/events/reunion-corax-960.webp",
+    "caption": "Миниатюра Forge World. Корвус Коракс.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/0flfqljl/we-asked-forge-world-how-they-designed-all-18-primarchs/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/689e6777-1473-484d-a8d5-1fa78bed2186/t1ks6ryp48qqbrlp.jpg",
+    "smallSrc": "art/events/reunion-corax-480.webp",
+    "width": 960
+  },
+  "reunion-alpharius": {
+    "src": "art/events/reunion-alpharius-960.webp",
+    "caption": "Миниатюра Forge World. Альфарий.",
+    "source": "https://www.warhammer-community.com/en-gb/articles/0flfqljl/we-asked-forge-world-how-they-designed-all-18-primarchs/",
+    "credit": "Warhammer Community",
+    "original": "https://assets.warhammer-community.com/articles/689e6777-1473-484d-a8d5-1fa78bed2186/fvjaxozcx0hvqqx4.jpg",
+    "smallSrc": "art/events/reunion-alpharius-480.webp",
+    "width": 960
+  },
+  "imperium-secundus": {
+    "src": "art/events/imperium-secundus-579.webp",
+    "caption": "Обложка «The Unremembered Empire». Художник — Нил Робертс.",
+    "source": "https://wh40k.lexicanum.com/wiki/File:Unremembered-Empire.jpg",
+    "credit": "Black Library / Lexicanum",
+    "original": "https://wh40k.lexicanum.com/mediawiki/images/8/80/Unremembered-Empire.jpg",
+    "smallSrc": "art/events/imperium-secundus-480.webp",
+    "width": 579
+  },
+  "battle-of-luna": {
+    "src": "art/events/earthrise-960.webp",
+    "caption": "Лунный горизонт и Земля. Снимок Уильяма Андерса с борта «Аполлона-8», 1968 год.",
+    "source": "https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/",
+    "credit": "NASA / Bill Anders",
+    "smallSrc": "art/events/earthrise-480.webp",
+    "original": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/solar/2023/09/a/as08-14-2383.jpg?w=1024&h=1024&fit=clip"
+  },
+  "liberation-of-mars": {
+    "src": "art/events/liberation-of-mars-960.webp",
+    "smallSrc": "art/events/liberation-of-mars-480.webp",
+    "width": 960,
+    "caption": "Марс и долины Маринера. Мозаика снимков орбитального аппарата «Викинг».",
+    "source": "https://science.nasa.gov/resource/mars-planet-globe/",
+    "credit": "NASA / JPL-Caltech",
+    "original": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/mars/resources/detail_files/6/6453_mars-globe-valles-marineris-enhanced-full2.jpg?w=1024&h=1024&fit=clip"
+  },
+  "age-of-strife": {
+    "src": "art/events/age-of-strife-960.webp",
+    "smallSrc": "art/events/age-of-strife-480.webp",
+    "width": 960,
+    "caption": "Громовой Воин. Художник — Маркус Тервола.",
+    "source": "https://www.artstation.com/artwork/qA8ldL",
+    "credit": "Markus Tervola / ArtStation",
+    "original": "https://artwork.40k.gallery/wp-content/uploads/2021/11/Thunder-Warrior.jpg"
+  }
+}

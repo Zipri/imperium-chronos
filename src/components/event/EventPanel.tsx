@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, type RefObject } from 'react';
+import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import { EventArt } from './EventArt';
 import { createPortal } from 'react-dom';
 import type { Chronology } from '../../lib/data/repository';
 import { dateTypeLabel, sourceUrl } from '../../lib/chronology/timeline';
@@ -25,6 +26,7 @@ type Props = {
 };
 
 export function EventPanel({ sourcesOpen, onPrevious, onNext, format, collapsed, chronology, selectedId, groupIds, closeButton, onClose, onSelect }: Props) {
+  const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 760px)').matches);
   const dialog = useRef<HTMLDialogElement>(null);
   const event = selectedId === null ? undefined : chronology.eventById.get(selectedId);
   const era = event && chronology.data.eras.find(e => e.id === event.era);
@@ -33,6 +35,7 @@ export function EventPanel({ sourcesOpen, onPrevious, onNext, format, collapsed,
   useLayoutEffect(() => {
     const media = window.matchMedia('(max-width: 760px)');
     const syncDialog = () => {
+      setMobile(media.matches);
       const element = dialog.current;
       if (!element) return;
       if (media.matches && !collapsed) {
@@ -66,6 +69,7 @@ export function EventPanel({ sourcesOpen, onPrevious, onNext, format, collapsed,
       <p className="eyebrow panel-era">{displayDate(era.title.ru, format)}</p>
       <h2>{event.title.ru}</h2><p className="english-title" lang="en">{event.title.en}</p>
       <div className={`event-date ${event.date.type === 'disputed' ? 'disputed' : ''}`}><Icon name="clock" size={19} /><div><span className="date-status">{dateTypeLabel(event)}</span>{event.date.axis && <p><AxisDate label={event.date.axis} format={format} /></p>}<p><DateLabel label={event.date.label} format={format} /></p></div></div>
+      <EventArt eventId={event.id} />
       <p className="event-description">{event.description.ru}</p>
       {event.date.note && <div className="date-note"><span>О датировке</span><p><DateLabel label={event.date.note} format={format} /></p></div>}
       {event.date.claims.length > 0 && <details className="claims"><summary>Версии датировки</summary><ul>{event.date.claims.map((claim, i) => <li key={i}><DateLabel label={claim.label} format={format} /><span>{chronology.sourceById.get(claim.sourceId)?.title}</span></li>)}</ul></details>}
@@ -89,11 +93,11 @@ export function EventPanel({ sourcesOpen, onPrevious, onNext, format, collapsed,
   );
 
   return <>
-    <aside id="event-panel" className="event-panel" aria-label="Карточка события" hidden={collapsed}>{heading(false)}{navigation}{content}<PanelResize side="panel" /></aside>
+    <aside id="event-panel" className="event-panel" aria-label="Карточка события" hidden={collapsed}>{heading(false)}{navigation}{!collapsed && !mobile && content}<PanelResize side="panel" /></aside>
     {createPortal(
       <dialog id="event-dialog" className="event-dialog" ref={dialog} aria-label="Карточка события"
         onCancel={e => { e.preventDefault(); onClose(); }} onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
-        <div className="dialog-inner">{heading(true)}{navigation}{content}</div>
+        <div className="dialog-inner">{heading(true)}{navigation}{!collapsed && mobile && content}</div>
       </dialog>, document.body)}
   </>;
 }

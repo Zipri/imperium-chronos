@@ -423,7 +423,7 @@
   bottom: 8px;
   right: 8px;
   color: white;
-  opacity: .5;
+  opacity: .25;
   font-size: 11px;
   line-height: 1;
   font-weight: 400;
@@ -440,3 +440,30 @@
 @media (prefers-reduced-motion: reduce) {
   .chronology-art[data-animate="true"] img { transition: none; }
 }
+
+.event-art { margin: 16px 0; min-width: 0; }
+.event-art-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  overflow: hidden;
+  background: linear-gradient(125deg, #21292b, #151b1d);
+}
+.event-art-frame img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+}
+.event-art-frame[data-ready="true"] img { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .event-art-frame[data-animate="true"] img { transition: opacity 150ms ease-out; }
+}
+.event-art figcaption { margin-top: 6px; color: #b7c1bc; font-size: .75rem; line-height: 1.5; }
+.event-art figcaption a { color: #d3bd96; text-decoration: underline; text-underline-offset: .15em; }
+.event-art-error { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .5rem; font-size: .85rem; text-align: center; }
+.event-art-error button { color: #d3bd96; padding: 5px 12px; border: 1px solid #57615b; border-radius: 4px; cursor: pointer; }
